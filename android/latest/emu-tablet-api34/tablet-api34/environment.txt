@@ -1,5 +1,0 @@
-android 14 (API 34)
-device sdk_gphone64_x86_64, abi x86_64
-screen Physical size: 2560x1600 density Physical density: 320
-  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
-    Valid package com.google.android.webview (versionName: 113.0.5672.136, versionCode: 567263637, targetSdkVersion: 34) is  installed/enabled for all users

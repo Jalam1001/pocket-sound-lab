@@ -1,1 +1,0 @@
-PASS  app starts with the native C engine (Google sdk_gphone_x86_64, Android 11, x86_64, WebView com.google.android.webview 83.0.4103.106)

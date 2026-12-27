@@ -1,3 +1,0 @@
-    primaryCpuAbi=x86_64
-    versionCode=1 minSdk=26 targetSdk=34
-    versionName=0.1.0

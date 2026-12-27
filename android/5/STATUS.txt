@@ -1,0 +1,2 @@
+run 5 commit e726e67733c6066cc7d9450fa6d36a17e9177e6c apk sha256 4868383c7c68c82a9101caab1dc11ea30180a1b5ac3727d7b6a34b05d451a2ef
+emulator result: cancelled
