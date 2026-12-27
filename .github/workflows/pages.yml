@@ -14,19 +14,23 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     # GitHub Pages needs the repository to be public on a free plan.
     if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/stage_web.py dist && du -sh dist && ls dist dist/app
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    # A separate job, so the uploaded site is listed before deployment asks for it.
+    needs: build
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.d.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/stage_web.py dist && du -sh dist && ls dist dist/app
-      - uses: actions/configure-pages@v5
-        with: { enablement: true }
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
       - id: d
         uses: actions/deploy-pages@v4
