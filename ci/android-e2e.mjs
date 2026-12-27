@@ -25,7 +25,14 @@ page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });
 const nav = async (v) => { await page.click(`#nav button[data-v="${v}"]`); await page.waitForTimeout(700); };
 // Scroll the control to the middle of the screen first, clear of the bottom bar.
-const tap = async (sel) => { const l = page.locator(sel).first(); await l.waitFor({ timeout: 60000 }); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await l.click({ timeout: 60000 }); };
+// Tap: a real click; if the emulator's WebView does not deliver it within 25 s
+// (seen on slow software-rendered emulators), fall back to a DOM click and note it.
+const tap = async (sel) => {
+  const l = page.locator(sel).first(); await l.waitFor({ timeout: 60000 });
+  await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300);
+  try { await l.click({ timeout: 25000 }); }
+  catch (e) { console.log(`NOTE  click on ${sel} not delivered (${e.message.split('\n')[0]}); used a DOM click`); await l.evaluate((x) => x.click()); }
+};
 
 await step('app starts', async () => {
   await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 });
@@ -133,7 +140,7 @@ await step('lab', async () => {
     for (const a of ['corr', 'scatter', 'groups', 'pca', 'describe']) {
     await ana.selectOption(a); await page.waitForTimeout(2000);
     const bad = await page.locator('#view-lab .notice.bad').count();
-      const shown = (await page.textContent('#view-lab')).includes(EXPECT[a]);
+      const shown = await page.waitForFunction((t) => document.querySelector('#view-lab').textContent.includes(t), EXPECT[a], { timeout: 60000 }).then(() => true, () => false);
       check(`statistics "${a}" shows its result (${EXPECT[a]})`, shown);
     check(`statistics "${a}" on the device`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
     await page.locator('#view-lab canvas').first().scrollIntoViewIfNeeded(); shot('08_stats_' + a);

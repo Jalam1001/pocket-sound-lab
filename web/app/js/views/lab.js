@@ -75,7 +75,7 @@ async function openProject(id) {
   if (id === '__new') { await createProject(); return; }
   st.project = await db.get('projects', id);
   await db.put('settings', id, 'lastProject');
-  st.cols = st.project.columns || null; st.vars = null; st.x = st.y = null; st.xChosen = st.yChosen = false;
+  st.cols = st.project.columns || null; st.vars = null; st.varsChosen = false; st.x = st.y = null; st.xChosen = st.yChosen = false;
   await rebuild();
 }
 function layout() { el.empty.style.display = st.project ? 'none' : ''; el.main.style.display = st.project ? '' : 'none'; }
@@ -354,8 +354,9 @@ function renderControls() {
   st.y = pick(st.y, [...own, 'f:spectral.centroid_hz', 'f:levels.rms_dbfs'], 1, st.yChosen);
   const a = st.analysis;
   if (a === 'corr' || a === 'pca') {
-    if (!st.vars) {
-      // Default: the usual acoustic variables that most observations have
+    if (!st.varsChosen || !st.vars || !st.vars.length) {
+      // Default (recomputed until the user picks variables, because more
+      // observations may have been analysed since): the usual acoustic variables that most observations have
       // (a variable missing for many sounds, like pitch for noise, would
       // remove those observations from PCA), plus the user's own variables.
       const an = R0.filter((r) => r.res).length || 1;
@@ -384,7 +385,7 @@ async function pickVars() {
   const groups = [['Acoustic (measured by the app)', nv.filter((v) => v.kind === 'acoustic')], ['Your measurements and conditions', nv.filter((v) => v.kind !== 'acoustic')]];
   const body = h('div', {}, ...groups.map(([t, list]) => h('div', {}, h('div', { class: 'label', style: { margin: '8px 0' } }, t.toUpperCase()), h('div', { style: { columns: '2 220px' } }, ...list.map((v) => h('label', { class: 'switch', style: { minHeight: '40px' } }, h('input', { type: 'checkbox', value: v.id, checked: cur.has(v.id) }), v.name))))));
   if ((await sheet('Variables to analyse', body, [['Cancel', null], ['Use these', 'ok', 'primary']])) !== 'ok') return;
-  st.vars = [...body.querySelectorAll('input:checked')].map((i) => i.value);
+  st.vars = [...body.querySelectorAll('input:checked')].map((i) => i.value); st.varsChosen = true;
   renderControls(); runStats();
 }
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : NaN);
