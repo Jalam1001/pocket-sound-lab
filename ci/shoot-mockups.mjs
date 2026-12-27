@@ -14,7 +14,15 @@ for (const [name, vp, dpr] of sizes) {
   for (const v of views) for (const theme of (v === 'live' || v === 'file' ? ['dark', 'light'] : ['dark'])) {
     await p.goto(`${base}?view=${v}&theme=${theme}`);
     await p.waitForSelector('body[data-ready="1"]', { timeout: 15000 });
-    await p.screenshot({ path: `${out}/${name}_${v}_${theme}.png`, fullPage: name === 'phone' });
+    if (name === 'phone') {
+      const H = await p.evaluate(() => document.documentElement.scrollHeight);
+      let i = 1;
+      for (let y = 0; ; y += vp.height - 160, i++) {
+        await p.evaluate(yy => window.scrollTo(0, yy), y); await p.waitForTimeout(150);
+        await p.screenshot({ path: `${out}/${name}_${v}_${theme}_${i}.png` });
+        if (y + vp.height >= H) break;
+      }
+    } else await p.screenshot({ path: `${out}/${name}_${v}_${theme}.png` });
     console.log('SHOT', name, v, theme);
   }
   if (errs.length) { console.log('PAGE ERRORS', errs); process.exitCode = 1; }

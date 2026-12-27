@@ -22,35 +22,35 @@ const kv = (rows) => `<div class="kv">${rows.map(([k, v, u, na]) => `<div class=
 const V = {};
 V.live = () => `<div class="cols two"><div class="stack">
  <section class="card">
-  <div class="row" style="justify-content:space-between"><span class="label">DIGITAL LEVEL (FAST, 125 ms)</span><span class="chip"><span class="dot" style="color:var(--bad)"></span>Measuring 00:01:24</span></div>
+  <div class="row" style="justify-content:space-between"><span class="label">DIGITAL LEVEL · FAST 125 ms</span><span class="chip"><span class="dot" style="color:var(--bad)"></span>00:01:24</span></div>
   <div class="big-readout"><span class="value">−31.6</span><span class="unit">dBFS</span></div>
   <div class="meterbar" style="margin:8px 0 12px"><i style="width:62%"></i></div>
   <div class="stats">
-   <div class="stat"><span class="label">MIN</span><div class="v">−58.2</div><span class="u">dBFS</span></div>
-   <div class="stat"><span class="label">MAX</span><div class="v">−12.4</div><span class="u">dBFS</span></div>
-   <div class="stat"><span class="label">Leq</span><div class="v">−29.8</div><span class="u">dBFS</span></div>
-   <div class="stat"><span class="label">PEAK FREQ</span><div class="v">1 240</div><span class="u">Hz</span></div>
+   <div class="stat"><span class="label">MIN</span><div class="v">−58.2 <span class="u">dBFS</span></div></div>
+   <div class="stat"><span class="label">MAX</span><div class="v">−12.4 <span class="u">dBFS</span></div></div>
+   <div class="stat"><span class="label">Leq</span><div class="v">−29.8 <span class="u">dBFS</span></div></div>
+   <div class="stat"><span class="label">DOMINANT</span><div class="v">1240 <span class="u">Hz</span></div></div>
   </div>
-  <p class="hint" style="margin:10px 0 0">dB SPL needs calibration. Open Settings to calibrate with a reference meter.</p>
+  <div class="row nowrap" style="margin-top:12px"><button class="btn go grow">${ICON.play}Start</button><button class="btn grow">${ICON.pause}Pause</button><button class="btn icon stop" aria-label="Stop">${ICON.stop}</button><button class="btn icon" aria-label="Reset">${ICON.reset}</button></div>
+  <p class="hint" style="margin:10px 0 0">dB SPL appears after calibration in Settings.</p>
  </section>
  <section class="card chart-card"><div class="chart-head">${sel('View', ['Scrolling spectrogram', 'Spectrum (FFT)', 'Waveform', 'Level over time'], true)}
    <button class="btn icon ghost" aria-label="Save picture">${ICON.image}</button></div>
   <div class="chart-box"><canvas data-draw="spectrogram"></canvas></div>
-  <div class="readline">Cursor: 0:48.2 · 2 480 Hz · −71 dB</div></section>
+  <div class="readline">Cursor: 0:48.2 · 2480 Hz · −71 dB</div></section>
  </div><div class="stack">
- <section class="card"><h2>Controls</h2>
-  <div class="row"><button class="btn go grow">${ICON.play}Start</button><button class="btn grow">${ICON.pause}Pause</button></div>
-  <div class="row" style="margin-top:10px"><button class="btn stop grow">${ICON.stop}Stop</button><button class="btn grow">${ICON.reset}Reset</button></div>
-  <div class="row" style="margin-top:14px;align-items:flex-end"><button class="btn rec" aria-pressed="false"><span class="recdot"></span>Record</button>${sel('Record length', ['30 seconds', '1 minute', '5 minutes', 'Until stopped'], true)}</div>
-  <div class="row" style="margin-top:10px">${sel('Update rate', ['10 per second', '4 per second', '1 per second'], true)}${sel('FFT size', ['4096', '2048', '8192'], true)}</div>
+ <section class="card"><h2>Recording and display</h2>
+  <div class="row" style="align-items:flex-end"><button class="btn rec" aria-pressed="false"><span class="recdot"></span>Record</button>${sel('Record length', ['30 seconds', '1 minute', '5 minutes', 'Until stopped'], true)}</div>
+  <div class="row" style="margin-top:10px">${sel('Updates', ['10 a second', '4 a second', '1 a second'], true)}${sel('FFT size', ['4096', '2048', '8192'], true)}</div>
  </section>
  <section class="card"><h2>Microphone</h2>
-  <p class="small" style="margin:0">Unprocessed source, 48 000 Hz, mono, 16-bit. Echo cancellation off, noise suppression off, automatic gain off.</p>
-  <p class="hint" style="margin:8px 0 0">Phones filter sound below about 50 Hz and above about 16 kHz differently. Levels are digital until calibrated.</p></section>
+  <p class="small" style="margin:0">Unprocessed source, 48000 Hz, mono, 16-bit. Echo cancellation off, noise suppression off, automatic gain off.</p>
+  <p class="hint" style="margin:8px 0 0">The app reports what the phone actually grants. A phone microphone is not equally sensitive at all frequencies, so levels stay digital until calibrated.</p></section>
  </div></div>`;
 
 V.file = () => `<div class="stack">
- <div class="row"><button class="btn primary">${ICON.open}Open MP3 or WAV</button>${sel('File', ['rain_on_roof.wav (1 of 3)', 'birdsong_dawn.mp3', 'tone_440.wav'], true)}<button class="btn icon" aria-label="Analysis settings">${ICON.tune}</button><button class="btn icon" aria-label="Export">${ICON.download}</button></div>
+ <div class="row nowrap"><button class="btn primary grow">${ICON.open}Open MP3 or WAV</button><button class="btn icon" aria-label="Analysis settings">${ICON.tune}</button><button class="btn icon" aria-label="Export">${ICON.download}</button></div>
+ ${sel('File (3 open)', ['rain_on_roof.wav · 1:30 · stereo 44.1 kHz', 'birdsong_dawn.mp3', 'tone_440.wav'], true)}
  <section class="card"><div class="player"><button class="btn icon primary" aria-label="Play">${ICON.play}</button>
    <input type="range" value="34" aria-label="Seek"><span class="timecode">0:31 / 1:30</span></div>
   <div class="row" style="margin-top:8px"><span class="chip">Segment 0:20.0 – 0:40.0</span><label class="switch"><input type="checkbox" checked> Loop segment</label><button class="btn ghost" style="margin-left:auto">Analyse segment</button></div></section>
