@@ -12,12 +12,12 @@ AMD EPYC 7763 64-Core Processor, 2 cores, Linux-7.0.0-1020-azure-x86_64-with-gli
 
 | Workload | Unit | Native C | WebAssembly | WebAssembly ÷ native | Peak memory native / WebAssembly incl. Node (MB) |
 |---|---|---|---|---|---|
-| One 4096-point FFT power spectrum | µs per FFT | 112.944 | 87.066 | 0.77 | 16 / 52 |
-| Correlation matrix 200 x 20 with p-values and FDR | ms | 3.197 | 10.917 | 3.41 | 16 / 64 |
-| Decode and fully analyse 60 s of 48 kHz WAV | ms | 2408.264 | 4827.027 | 2.00 | 27 / 95 |
-| Live analysis of 60 s audio, 600 snapshots | ms per 60 s of audio | 325.935 | 674.292 | 2.07 | 19 / 76 |
-| Decode a 4 s 192 kbit/s MP3 | ms | 3.290 | 6.434 | 1.96 | 16 / 61 |
-| Batch: open and analyse the 20 demonstration WAV files (4 s each) | ms total | 3025.572 | 4388.357 | 1.45 | 16 / 74 |
+| One 4096-point FFT power spectrum | µs per FFT | 57.565 | 79.447 | 1.38 | 16 / 54 |
+| Correlation matrix 200 x 20 with p-values and FDR | ms | 3.021 | 10.021 | 3.32 | 16 / 67 |
+| Decode and fully analyse 60 s of 48 kHz WAV | ms | 2150.175 | 2930.565 | 1.36 | 27 / 96 |
+| Live analysis of 60 s audio, 600 snapshots | ms per 60 s of audio | 285.277 | 617.639 | 2.17 | 19 / 76 |
+| Decode a 4 s 192 kbit/s MP3 | ms | 3.195 | 5.974 | 1.87 | 16 / 61 |
+| Batch: open and analyse the 20 demonstration WAV files (4 s each) | ms total | 2433.746 | 3397.953 | 1.40 | 16 / 74 |
 
 ## 3. Browser (headless Chromium on the CI runner, WebAssembly in a Web Worker)
 
@@ -25,39 +25,99 @@ Measured with the app's own benchmark in Settings. User agent: Mozilla/5.0 (X11;
 
 | Measure | WebAssembly |
 |---|---|
-| Decode and analyse 60 s of 48 kHz audio (ms) | 2230.50 |
-| Batch: 20 demonstration files (ms) | 2686.60 |
-| Live analysis of 60 s of audio (ms) | 449.70 |
-| Decode a 4 s MP3 (ms) | 5.19 |
-| One 4096-point FFT (µs) | 66.40 |
-| Correlation matrix 200 × 20 (ms) | 5.62 |
-| Analyse 10 s including results to the page (ms) | 399.50 |
-| JavaScript memory after (MB) | 16.31 |
+| Decode and analyse 60 s of 48 kHz audio (ms) | 2711.40 |
+| Batch: 20 demonstration files (ms) | 3291.30 |
+| Live analysis of 60 s of audio (ms) | 609.90 |
+| Decode a 4 s MP3 (ms) | 6.20 |
+| One 4096-point FFT (µs) | 84.44 |
+| Correlation matrix 200 × 20 (ms) | 8.76 |
+| Analyse 10 s including results to the page (ms) | 487.40 |
+| JavaScript memory after (MB) | 17.36 |
 | WebAssembly engine memory (MB) | 77.69 |
 
 ## 4. Android emulators (same device, native engine and WebAssembly in the app's WebView)
 
 Measured with the app's benchmark in Settings, which runs the identical workload on both engines in turn. Emulators run x86_64 Android on the CI machine with software graphics, so absolute times say little about phones; the ratio between the engines on the same device is the useful part.
 
+### phone-api30: Google sdk_gphone_x86_64, Android 11, x86_64, 2 cores, 4.1 GB, WebView com.google.android.webview 83.0.4103.106
+
+| Measure | Native C (NDK) | WebAssembly | WebAssembly ÷ native |
+|---|---|---|---|
+| Decode and analyse 60 s of 48 kHz audio (ms) | 2221.82 | 6889.7 | 3.10 |
+| Batch: 20 demonstration files (ms) | 3577.3 | 8449.4 | 2.36 |
+| Live analysis of 60 s of audio (ms) | 483.47 | 1428 | 2.95 |
+| Decode a 4 s MP3 (ms) | 11.26 | 11.36 | 1.01 |
+| One 4096-point FFT (µs) | 161.16 | 214.64 | 1.33 |
+| Correlation matrix 200 × 20 (ms) | 5.47 | 19.96 | 3.65 |
+| Analyse 10 s including results to the screen (ms) | 773.0 | 1366.8 | 1.77 |
+| App process CPU time (ms), native only | 10196 | — |  |
+| CPU use, % of one core, native only | 112.62 | — |  |
+| Native memory in use after (MB) | 38.56 | — |  |
+| WebAssembly engine memory (MB) | — | 73.31 |  |
+| Battery charge used (µAh) | 0 | 0 |  |
+
+Analysis of the 27 sample files on this emulator, total: native 15.2 s, WebAssembly 25.8 s.
+Demonstration study through the interface (20 files, native engine): 24.2 s.
+
+### phone-api34: Google sdk_gphone64_x86_64, Android 14, x86_64, 2 cores, 4.1 GB, WebView com.google.android.webview 113.0.5672.136
+
+| Measure | Native C (NDK) | WebAssembly | WebAssembly ÷ native |
+|---|---|---|---|
+| Decode and analyse 60 s of 48 kHz audio (ms) | 2198.44 | 3826.1 | 1.74 |
+| Batch: 20 demonstration files (ms) | 3524.9 | 6010.7 | 1.71 |
+| Live analysis of 60 s of audio (ms) | 363.87 | 806.1 | 2.22 |
+| Decode a 4 s MP3 (ms) | 13.26 | 17.6 | 1.33 |
+| One 4096-point FFT (µs) | 205.29 | 202.8 | 0.99 |
+| Correlation matrix 200 × 20 (ms) | 2.83 | 53.08 | 18.76 |
+| Analyse 10 s including results to the screen (ms) | 908.9 | 1167.6 | 1.28 |
+| App process CPU time (ms), native only | 8064 | — |  |
+| CPU use, % of one core, native only | 80.7 | — |  |
+| Native memory in use after (MB) | 23.4 | — |  |
+| WebAssembly engine memory (MB) | — | 73.31 |  |
+| Battery charge used (µAh) | 0 | 0 |  |
+
+Analysis of the 27 sample files on this emulator, total: native 12.6 s, WebAssembly 18.0 s.
+Demonstration study through the interface (20 files, native engine): 63.9 s.
+
+### phone-api35: Google sdk_gphone64_x86_64, Android 15, x86_64, 2 cores, 4.1 GB, WebView com.google.android.webview 124.0.6367.219
+
+| Measure | Native C (NDK) | WebAssembly | WebAssembly ÷ native |
+|---|---|---|---|
+| Decode and analyse 60 s of 48 kHz audio (ms) | 1818.84 | 2616.5 | 1.44 |
+| Batch: 20 demonstration files (ms) | 2981.1 | 3660.6 | 1.23 |
+| Live analysis of 60 s of audio (ms) | 253.56 | 595.3 | 2.35 |
+| Decode a 4 s MP3 (ms) | 10.97 | 15.56 | 1.42 |
+| One 4096-point FFT (µs) | 176.49 | 158.48 | 0.90 |
+| Correlation matrix 200 × 20 (ms) | 6.09 | 23.44 | 3.85 |
+| Analyse 10 s including results to the screen (ms) | 799.9 | 935.8 | 1.17 |
+| App process CPU time (ms), native only | 6692 | — |  |
+| CPU use, % of one core, native only | 78.89 | — |  |
+| Native memory in use after (MB) | 22.67 | — |  |
+| WebAssembly engine memory (MB) | — | 73.31 |  |
+| Battery charge used (µAh) | 0 | 0 |  |
+
+Analysis of the 27 sample files on this emulator, total: native 9.9 s, WebAssembly 14.9 s.
+Demonstration study through the interface (20 files, native engine): 30.1 s.
+
 ### tablet-api34: Google sdk_gphone64_x86_64, Android 14, x86_64, 2 cores, 4.1 GB, WebView com.google.android.webview 113.0.5672.136
 
 | Measure | Native C (NDK) | WebAssembly | WebAssembly ÷ native |
 |---|---|---|---|
-| Decode and analyse 60 s of 48 kHz audio (ms) | 2271.32 | 3867.5 | 1.70 |
-| Batch: 20 demonstration files (ms) | 3725.3 | 5416.9 | 1.45 |
-| Live analysis of 60 s of audio (ms) | 728.11 | 830.3 | 1.14 |
-| Decode a 4 s MP3 (ms) | 17.72 | 19.25 | 1.09 |
-| One 4096-point FFT (µs) | 250.73 | 237.7 | 0.95 |
-| Correlation matrix 200 × 20 (ms) | 3.22 | 55.36 | 17.22 |
-| Analyse 10 s including results to the screen (ms) | 909.3 | 1186.5 | 1.30 |
-| App process CPU time (ms), native only | 8632 | — |  |
-| CPU use, % of one core, native only | 79.17 | — |  |
-| Native memory in use after (MB) | 28.17 | — |  |
+| Decode and analyse 60 s of 48 kHz audio (ms) | 2589.39 | 3915.2 | 1.51 |
+| Batch: 20 demonstration files (ms) | 3673.5 | 5443.9 | 1.48 |
+| Live analysis of 60 s of audio (ms) | 360.61 | 948.1 | 2.63 |
+| Decode a 4 s MP3 (ms) | 15.52 | 16.47 | 1.06 |
+| One 4096-point FFT (µs) | 88.04 | 242.54 | 2.75 |
+| Correlation matrix 200 × 20 (ms) | 15.61 | 49.13 | 3.15 |
+| Analyse 10 s including results to the screen (ms) | 1045 | 1366.9 | 1.31 |
+| App process CPU time (ms), native only | 8387 | — |  |
+| CPU use, % of one core, native only | 77.32 | — |  |
+| Native memory in use after (MB) | 25.18 | — |  |
 | WebAssembly engine memory (MB) | — | 73.31 |  |
 | Battery charge used (µAh) | 0 | 0 |  |
 
-Analysis of the 27 sample files on this emulator, total: native 15.6 s, WebAssembly 16.2 s.
-Demonstration study through the interface (20 files, native engine): 45.7 s.
+Analysis of the 27 sample files on this emulator, total: native 15.4 s, WebAssembly 20.1 s.
+Demonstration study through the interface (20 files, native engine): 77.2 s.
 
 ## 5. What the measurements do not cover yet
 

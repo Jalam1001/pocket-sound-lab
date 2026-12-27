@@ -28,10 +28,10 @@ On Android emulators the NDK build was compared, on the same device, with the We
 
 | Emulator | Files | Feature values: native = WebAssembly | Chart data, peaks, onsets: native = WebAssembly | Native = host build |
 |---|---|---|---|---|
-| phone-api26 | — | not run (WebView too old or missing, see below) | | |
-| phone-api29 | — | not run (WebView too old or missing, see below) | | |
-| phone-api30 | — | not run (WebView too old or missing, see below) | | |
-| phone-api34 | — | not run (WebView too old or missing, see below) | | |
+| phone-api26 | — | not run: WebView too old or missing, see below | | |
+| phone-api29 | — | not run: WebView too old or missing, see below | | |
+| phone-api30 | 27 | 1635 of 1635 identical, 0 beyond rounding | 227,854 of 227,854 identical, 0 beyond rounding | 1635 of 1635 identical, 0 beyond rounding |
+| phone-api34 | 27 | 1635 of 1635 identical, 0 beyond rounding | 227,854 of 227,854 identical, 0 beyond rounding | 1635 of 1635 identical, 0 beyond rounding |
 | phone-api35 | 27 | 1635 of 1635 identical, 0 beyond rounding | 227,854 of 227,854 identical, 0 beyond rounding | 1635 of 1635 identical, 0 beyond rounding |
 | tablet-api34 | 27 | 1635 of 1635 identical, 0 beyond rounding | 227,854 of 227,854 identical, 0 beyond rounding | 1635 of 1635 identical, 0 beyond rounding |
 
@@ -41,11 +41,11 @@ Generated with fixed seeds by `tests/validate.py` into `tests/data/stats/`: know
 
 ## Reference check of the knowledge database
 
-74 of 74 references passed (checked 2026-12-27 05:26 UTC). DOIs were looked up in Crossref and the registered title and year compared; five official pages that refuse automated requests (EBU, ISO and NIOSH) were checked separately and are listed in `knowledge/manual-checks.json`.
+74 of 74 references passed (checked 2026-12-27 07:04 UTC). DOIs were looked up in Crossref and the registered title and year compared; five official pages that refuse automated requests (EBU, ISO and NIOSH) were checked separately and are listed in `knowledge/manual-checks.json`.
 
 ## Browser test of the web app
 
-Headless Chromium on GitHub Actions, phone (412 × 915) and tablet (1280 × 800) sizes: 62 of 62 checks passed, 0 script errors.
+Headless Chromium on GitHub Actions, phone (412 × 915) and tablet (1280 × 800) sizes: 80 of 80 checks passed, 0 script errors.
 
 - PASS: phone: app starts with the wasm engine
 - PASS: phone: live level shows a number (−106.8 dBFS) from Chromium's fake microphone
@@ -65,17 +65,26 @@ Headless Chromium on GitHub Actions, phone (412 × 915) and tablet (1280 × 800)
 - PASS: phone: knowledge search finds cochlea topics (3)
 - PASS: phone: topic opens with references
 - PASS: phone: demo study built and analysed (20 rows)
+- PASS: phone: statistics "corr" shows its result (All pairs, strongest first)
 - PASS: phone: statistics "corr" ran without error
+- PASS: phone: statistics "scatter" shows its result (Linear regression)
 - PASS: phone: statistics "scatter" ran without error
+- PASS: phone: statistics "groups" shows its result (Kruskal-Wallis (rank))
 - PASS: phone: statistics "groups" ran without error
+- PASS: phone: statistics "pca" shows its result (Explained variance by component)
 - PASS: phone: statistics "pca" ran without error
+- PASS: phone: statistics "describe" shows its result (Descriptive statistics)
 - PASS: phone: statistics "describe" ran without error
 - PASS: phone: HTML report made (194 KB) with all sections
 - PASS: phone: dataset CSV export
 - PASS: phone: report opens on its own, explorer works
 - PASS: phone: CSV of ratings imported as a variable
+- PASS: phone: sample template samples/datasets/human-responses-template.csv imports (Imported 20 rows, 5 new observations.)
 - PASS: phone: project ZIP export (7.6 MB)
 - PASS: phone: project ZIP import adds a project (2 listed)
+- PASS: phone: calibration profile with an offset typed by hand becomes active (Calibrated +100.0 dB)
+- PASS: phone: live level is shown in dB SPL when calibrated (77.5dB SPL)
+- PASS: phone: deleting the profile returns to uncalibrated (dBFS)
 - PASS: phone: light theme
 - PASS: tablet: app starts with the wasm engine
 - PASS: tablet: live level shows a number (−106.8 dBFS) from Chromium's fake microphone
@@ -95,17 +104,26 @@ Headless Chromium on GitHub Actions, phone (412 × 915) and tablet (1280 × 800)
 - PASS: tablet: knowledge search finds cochlea topics (3)
 - PASS: tablet: topic opens with references
 - PASS: tablet: demo study built and analysed (20 rows)
+- PASS: tablet: statistics "corr" shows its result (All pairs, strongest first)
 - PASS: tablet: statistics "corr" ran without error
+- PASS: tablet: statistics "scatter" shows its result (Linear regression)
 - PASS: tablet: statistics "scatter" ran without error
+- PASS: tablet: statistics "groups" shows its result (Kruskal-Wallis (rank))
 - PASS: tablet: statistics "groups" ran without error
+- PASS: tablet: statistics "pca" shows its result (Explained variance by component)
 - PASS: tablet: statistics "pca" ran without error
+- PASS: tablet: statistics "describe" shows its result (Descriptive statistics)
 - PASS: tablet: statistics "describe" ran without error
 - PASS: tablet: HTML report made (194 KB) with all sections
 - PASS: tablet: dataset CSV export
 - PASS: tablet: report opens on its own, explorer works
 - PASS: tablet: CSV of ratings imported as a variable
+- PASS: tablet: sample template samples/datasets/human-responses-template.csv imports (Imported 20 rows, 5 new observations.)
 - PASS: tablet: project ZIP export (7.6 MB)
 - PASS: tablet: project ZIP import adds a project (2 listed)
+- PASS: tablet: calibration profile with an offset typed by hand becomes active (Calibrated +100.0 dB)
+- PASS: tablet: live level is shown in dB SPL when calibrated (77.5dB SPL)
+- PASS: tablet: deleting the profile returns to uncalibrated (dBFS)
 - PASS: tablet: light theme
 - PASS: browser benchmark ran (WebAssembly in headless Chromium on the CI runner)
 - PASS: web app reloads and starts with the network off
@@ -123,7 +141,7 @@ screen Physical size: 1080x2400 density Physical density: 420
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 3000)
+- PASS App opens and keeps running (pid 3023)
 - NOTE This emulator's built-in WebView is older than version 80; the app shows its update message instead of the interface.
 - PASS Old WebView detected and the update message shown (no crash)
 
@@ -139,7 +157,7 @@ screen Physical size: 1080x2400 density Physical density: 420
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 3467)
+- PASS App opens and keeps running (pid 3415)
 - NOTE This emulator's built-in WebView is older than version 80; the app shows its update message instead of the interface.
 - PASS Old WebView detected and the update message shown (no crash)
 
@@ -155,7 +173,31 @@ screen Physical size: 1080x2400 density Physical density: 420
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 3572)
+- PASS App opens and keeps running (pid 3235)
+- PASS app starts with the native C engine (Google sdk_gphone_x86_64, Android 11, x86_64, WebView com.google.android.webview 83.0.4103.106)
+- PASS Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding: []
+- PASS Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding: []
+- PASS Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding: []
+- PASS native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.: −87.4
+- PASS live level updates (−87.4): −87.4
+- PASS recording saved as WAV and opened in File Analysis (recording_2026-12-27-07-08-58.wav: 0:04.4 · mono 48.0 kHz)
+- PASS stereo WAV analysed, 13 chart kinds
+- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-17.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-17.json
+- PASS demonstration study: 20 recordings analysed with the native engine in 24.2 s (20 rows)
+- PASS statistics "corr" shows its result (All pairs, strongest first)
+- PASS statistics "corr" on the device
+- PASS statistics "scatter" shows its result (Linear regression)
+- PASS statistics "scatter" on the device
+- PASS statistics "groups" shows its result (Kruskal-Wallis (rank))
+- PASS statistics "groups" on the device
+- PASS statistics "pca" shows its result (Explained variance by component)
+- PASS statistics "pca" on the device
+- PASS statistics "describe" shows its result (Descriptive statistics)
+- PASS statistics "describe" on the device
+- PASS knowledge search on the device
+- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly (no worker)"],["Decode and analyse 60 s of 48 kHz audio (ms)","2221.82","6889.70"],["Batch: 20 demonstration files (ms)","3577.30","8449.40"],["Live a
+- PASS Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
+- PASS No crash of the app in the log
 
 ### phone-api34
 
@@ -169,8 +211,30 @@ screen Physical size: 1080x2400 density Physical density: 420
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 2740)
-- FAIL Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
+- PASS App opens and keeps running (pid 2739)
+- PASS app starts with the native C engine (Google sdk_gphone64_x86_64, Android 14, x86_64, WebView com.google.android.webview 113.0.5672.136)
+- PASS Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding: []
+- PASS Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding: []
+- PASS Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding: []
+- PASS native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.: −78.2
+- PASS live level updates (−78.2): −78.2
+- PASS recording saved as WAV and opened in File Analysis (recording_2026-12-27-07-08-49.wav: 0:04.3 · mono 48.0 kHz)
+- PASS stereo WAV analysed, 13 chart kinds
+- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-11.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-11.json
+- PASS demonstration study: 20 recordings analysed with the native engine in 63.9 s (20 rows)
+- PASS statistics "corr" shows its result (All pairs, strongest first)
+- PASS statistics "corr" on the device
+- PASS statistics "scatter" shows its result (Linear regression)
+- PASS statistics "scatter" on the device
+- PASS statistics "groups" shows its result (Kruskal-Wallis (rank))
+- PASS statistics "groups" on the device
+- PASS statistics "pca" shows its result (Explained variance by component)
+- PASS statistics "pca" on the device
+- PASS statistics "describe" shows its result (Descriptive statistics)
+- PASS statistics "describe" on the device
+- PASS knowledge search on the device
+- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","2198.44","3826.10"],["Batch: 20 demonstration files (ms)","3524.90","6010.70"],["Live analysis of 6
+- PASS Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
 - PASS No crash of the app in the log
 
 ### phone-api35
@@ -185,26 +249,30 @@ screen Physical size: 1080x2400 density Physical density: 420
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 2043)
+- PASS App opens and keeps running (pid 2220)
 - PASS app starts with the native C engine (Google sdk_gphone64_x86_64, Android 15, x86_64, WebView com.google.android.webview 124.0.6367.219)
 - PASS Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding: []
 - PASS Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding: []
 - PASS Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding: []
 - PASS native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.: −∞
 - PASS live level updates (−∞): −∞
-- FAIL live: page.selectOption: Timeout 30000ms exceeded.
+- PASS recording saved as WAV and opened in File Analysis (recording_2026-12-27-07-08-46.wav: 0:04.6 · mono 48.0 kHz)
 - PASS stereo WAV analysed, 13 chart kinds
-- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-32-50.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-32-50.json
-- PASS demonstration study: 20 recordings analysed with the native engine in 30.3 s (20 rows)
+- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-05.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-05.json
+- PASS demonstration study: 20 recordings analysed with the native engine in 30.1 s (41 rows)
+- PASS statistics "corr" shows its result (All pairs, strongest first)
 - PASS statistics "corr" on the device
+- PASS statistics "scatter" shows its result (Linear regression)
 - PASS statistics "scatter" on the device
+- PASS statistics "groups" shows its result (Kruskal-Wallis (rank))
 - PASS statistics "groups" on the device
+- PASS statistics "pca" shows its result (Explained variance by component)
 - PASS statistics "pca" on the device
+- PASS statistics "describe" shows its result (Descriptive statistics)
 - PASS statistics "describe" on the device
 - PASS knowledge search on the device
-- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1844.88","2305.30"],["Batch: 20 demonstration files (ms)","2941.30","3328.60"],["Live analysis of 6
-- FAIL benchmark: locator.click: Timeout 15000ms exceeded.
-- FAIL Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
+- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1818.84","2616.50"],["Batch: 20 demonstration files (ms)","2981.10","3660.60"],["Live analysis of 6
+- PASS Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
 - PASS No crash of the app in the log
 
 ### tablet-api34
@@ -219,24 +287,29 @@ screen Physical size: 2560x1600 density Physical density: 320
 
 - PASS APK installs (adb install, permissions granted at install)
 - PASS App has no internet permission
-- PASS App opens and keeps running (pid 2526)
+- PASS App opens and keeps running (pid 3153)
 - PASS app starts with the native C engine (Google sdk_gphone64_x86_64, Android 14, x86_64, WebView com.google.android.webview 113.0.5672.136)
 - PASS Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding: []
 - PASS Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding: []
 - PASS Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding: []
-- PASS native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.: −78.1
-- PASS live level updates (−78.1): −78.1
-- FAIL live: locator.evaluate: Timeout 30000ms exceeded.
+- PASS native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.: −80.5
+- PASS live level updates (−80.5): −80.5
+- PASS recording saved as WAV and opened in File Analysis (recording_2026-12-27-07-09-50.wav: 0:15.0 · mono 48.0 kHz)
 - PASS stereo WAV analysed, 13 chart kinds
-- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-00.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-03.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-00.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-03.json
-- PASS demonstration study: 20 recordings analysed with the native engine in 45.7 s (20 rows)
+- PASS analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-10-21.json): Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-10-21.json
+- PASS demonstration study: 20 recordings analysed with the native engine in 77.2 s (20 rows)
+- PASS statistics "corr" shows its result (All pairs, strongest first)
 - PASS statistics "corr" on the device
+- PASS statistics "scatter" shows its result (Linear regression)
 - PASS statistics "scatter" on the device
+- PASS statistics "groups" shows its result (Kruskal-Wallis (rank))
 - PASS statistics "groups" on the device
+- PASS statistics "pca" shows its result (Explained variance by component)
 - PASS statistics "pca" on the device
+- PASS statistics "describe" shows its result (Descriptive statistics)
 - PASS statistics "describe" on the device
 - PASS knowledge search on the device
-- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","2271.32","3867.50"],["Batch: 20 demonstration files (ms)","3725.30","5416.90"],["Live analysis of 6
+- PASS native and WebAssembly benchmark measured on this device: [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","2589.39","3915.20"],["Batch: 20 demonstration files (ms)","3673.50","5443.90"],["Live analysis of 6
 - PASS Exports are in Download/SoundLab (report, dataset, analysis, benchmark)
 - PASS No crash of the app in the log
 
