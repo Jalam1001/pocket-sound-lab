@@ -166,7 +166,7 @@ async function runBench() {
     ['native_heap_mb', 'Native engine memory in use after (MB)'], ['wasm_memory_mb', 'WebAssembly engine memory (MB)'], ['js_heap_mb', 'JavaScript memory in use after (MB)'], ['battery_charge_used_uah', 'Battery charge used (µAh)'], ['analysis_checksum', 'Size of the 60 s result (characters)']];
   const tb = h('table', { class: 'data' }, h('thead', {}, h('tr', {}, h('th', {}, 'Measure'), ...results.map((r) => h('th', {}, r.engine)))),
     h('tbody', {}, ...rowsDef.filter(([k]) => results.some((r) => Number.isFinite(r[k]))).map(([k, l]) => h('tr', {}, h('td', {}, l), ...results.map((r) => h('td', { class: 'n' }, Number.isFinite(r[k]) ? r[k].toFixed(k === 'analysis_checksum' ? 0 : 2) : '—'))))));
-  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times. Battery figures need a phone that reports its charge counter, and a short test uses very little. CPU time is shown for the native engine only: WebAssembly runs in the browser engine's own process, which the app cannot measure.';
+  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times. Battery figures need a phone that reports its charge counter, and a short test uses very little. CPU time is shown for the native engine only: WebAssembly runs in a separate browser process, which the app cannot measure.';
   bar.parentElement.remove();
   el.bench.append(h('div', { class: 'table-wrap' }, tb), h('button', { class: 'btn', onclick: () => saveFile(`benchmark_${stamp()}.json`, 'application/json', JSON.stringify({ app: APP_VERSION, measured_at: new Date().toISOString(), device: info, results }, null, 1)) }, 'Save benchmark as JSON'));
 }
