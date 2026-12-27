@@ -11,15 +11,27 @@ const check = (name, ok, detail = '') => { log.checks.push({ name, result: ok ? 
 async function step(name, fn) { try { await fn(); } catch (e) { check(name, false, e.message.split('\n')[0]); shot('fail_' + name.replace(/\W+/g, '_')); } }
 const shot = (n) => { try { writeFileSync(`${OUT}/shots/${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 64e6 })); } catch (e) { /* ignore */ } };
 
-const [device] = await android.devices();
+// Every step of connecting to the WebView has its own time limit, because a
+// stuck DevTools connection on a slow emulator otherwise hangs with no output.
+const within = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`${what}: no answer in ${ms / 1000} s`)), ms))]);
+console.log('NOTE  looking for the emulator');
+const [device] = await within(android.devices(), 120000, 'adb device list');
 if (!device) { console.log('FAIL  no emulator found by adb'); process.exit(1); }
-let webview = null;
-for (let i = 0; i < 3 && !webview; i++) {
-  try { webview = await device.webView({ pkg: 'org.pocketlab.soundlab' }, { timeout: 90000 }); }
-  catch (e) { console.log('waiting for the WebView: ' + e.message.split('\n')[0]); await device.shell('am start -n org.pocketlab.soundlab/.MainActivity --ez ci_debug true'); }
+let page = null;
+for (let i = 0; i < 4 && !page; i++) {
+  try {
+    console.log(`NOTE  attaching to the app WebView (try ${i + 1})`);
+    const webview = await within(device.webView({ pkg: 'org.pocketlab.soundlab' }, { timeout: 90000 }), 100000, 'WebView attach');
+    page = await within(webview.page(), 60000, 'WebView page');
+    await within(page.evaluate(() => document.readyState), 30000, 'page script');
+  } catch (e) {
+    page = null; console.log('NOTE  ' + e.message.split('\n')[0] + '; restarting the app');
+    try { await within(device.shell('am force-stop org.pocketlab.soundlab'), 30000, 'stop'); await within(device.shell('am start -n org.pocketlab.soundlab/.MainActivity --ez ci_debug true'), 30000, 'start'); } catch { /* next try */ }
+    await new Promise((r) => setTimeout(r, 8000));
+  }
 }
-if (!webview) { console.log('FAIL  could not attach to the app WebView'); process.exit(1); }
-const page = await webview.page();
+if (!page) { console.log('FAIL  could not attach to the app WebView'); process.exit(1); }
+console.log('NOTE  attached');
 page.setDefaultTimeout(60000);
 page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });

@@ -161,6 +161,7 @@ for t in [
     "Full interface on Android 8 and 10: NOT TESTED on emulators, because those emulator images ship no WebView or one older than version 80 (only install, launch and the update message were checked). Phones on Android 8 to 10 that receive WebView updates from the Play Store should run the full interface; this is untested.",
     "Asking before overwriting an existing export: NOT TESTED automatically. Export names carry the date and time, so the tests never produced a name that already exists.",
     "Picking an export folder each time (Settings > Save exported files to > A folder I choose each time): NOT TESTED automatically, because the system folder picker cannot be driven by the test.",
+    "Phones held in landscape: NOT TESTED (the tablet tests, browser and emulator, ran in landscape; phones ran in portrait).",
     "Opening files shared from other apps (Share or Open with): NOT TESTED.",
     "Browsers other than Chromium (Firefox, Safari, Samsung Internet): NOT TESTED.",
     "Installing the web app from the browser menu: NOT TESTED (the offline start after the first visit was tested).",

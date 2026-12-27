@@ -295,9 +295,13 @@ export class Chart {
       }
     }
     g.fillStyle = css('--text-2'); g.font = `${Math.min(this.fs * 0.85, size * 0.45)}px system-ui`;
+    // Labels are shortened with an ellipsis to the room they have, so none is cut off at the edge.
+    const fit = (t, w) => { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+    const ang = Math.PI / 3.2, below = A.H - (8 + n * size) - 4;
     for (let i = 0; i < n; i++) {
-      g.textAlign = 'right'; g.fillText(m.labels[i].slice(0, 22), lab - 6, 4 + i * size + size / 2);
-      g.save(); g.translate(lab + i * size + size / 2, 8 + n * size); g.rotate(Math.PI / 3.2); g.textAlign = 'left'; g.fillText(m.labels[i].slice(0, 22), 0, 0); g.restore();
+      g.textAlign = 'right'; g.fillText(fit(m.labels[i], lab - 10), lab - 6, 4 + i * size + size / 2);
+      const x0 = lab + i * size + size / 2, room = Math.max(20, Math.min(below / Math.sin(ang), (A.W - x0 - 4) / Math.cos(ang)));
+      g.save(); g.translate(x0, 8 + n * size); g.rotate(ang); g.textAlign = 'left'; g.fillText(fit(m.labels[i], room), 0, 0); g.restore();
     }
   }
   // ---------- interaction ----------

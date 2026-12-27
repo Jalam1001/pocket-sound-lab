@@ -31,7 +31,7 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
   const siteShot = async (canvasSel, name) => {
     if (dev !== 'phone') return;
     await page.locator(canvasSel).first().evaluate((c) => { const card = c.closest('.card') || c; window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - 76); });
-    await page.waitForTimeout(500); await page.screenshot({ path: `${OUT}/site/${name}.png` });
+    await page.waitForTimeout(500); await page.evaluate(() => document.querySelectorAll('.toast').forEach((t) => t.remove())); await page.screenshot({ path: `${OUT}/site/${name}.png` });
   };
   const shot = async (n) => { await page.waitForTimeout(250); await page.screenshot({ path: `${OUT}/shots/${dev}_${n}.png`, fullPage: dev === 'tablet' }); };
   const nav = (v) => page.click(`#nav button[data-v="${v}"]`);
@@ -220,7 +220,7 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     await page.fill('.sheet input[type=number]', '100'); await page.fill('.sheet input[type=text]', 'Test offset');
     await page.click('.sheet button.primary'); await page.waitForTimeout(800);
     const chip = await page.textContent('header');
-    check(`${dev}: calibration profile with an offset typed by hand becomes active (${(chip.match(/Calibrated[^A-Z]*/) || [''])[0].trim()})`, /Calibrated \+100\.0 dB/.test(chip), chip);
+    check(`${dev}: calibration profile with an offset typed by hand becomes active (${(chip.match(/Calibrated [+\u2212-]?[\d.]+ dB/) || [''])[0]})`, /Calibrated \+100\.0 dB/.test(chip), chip);
     await nav('live'); await page.click('#view-live button:has-text("Start")'); await page.waitForTimeout(2500);
     const big = await page.textContent('#view-live .big-readout');
     check(`${dev}: live level is shown in dB SPL when calibrated (${big.replace(/\s+/g, ' ').trim()})`, /dB SPL/.test(big), big);
