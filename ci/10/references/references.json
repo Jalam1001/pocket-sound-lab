@@ -1,0 +1,990 @@
+{
+ "checked": "2026-12-27 05:56 UTC",
+ "results": [
+  {
+   "key": "cooley1965",
+   "doi": "10.1090/S0025-5718-1965-0178586-1",
+   "url": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+   "our_title": "An algorithm for the machine calculation of complex Fourier series",
+   "our_year": 1965,
+   "registered_title": "An algorithm for the machine calculation of complex Fourier series",
+   "registered_years": [
+    1965
+   ],
+   "title_similarity": 1.0,
+   "container": "Mathematics of Computation",
+   "status": "PASS"
+  },
+  {
+   "key": "welch1967",
+   "doi": "10.1109/TAU.1967.1161901",
+   "url": "https://doi.org/10.1109/TAU.1967.1161901",
+   "our_title": "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms",
+   "our_year": 1967,
+   "registered_title": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms",
+   "registered_years": [
+    1967
+   ],
+   "title_similarity": 1.0,
+   "container": "IEEE Transactions on Audio and Electroacoustics",
+   "status": "PASS"
+  },
+  {
+   "key": "harris1978",
+   "doi": "10.1109/PROC.1978.10837",
+   "url": "https://doi.org/10.1109/PROC.1978.10837",
+   "our_title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+   "our_year": 1978,
+   "registered_title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+   "registered_years": [
+    1978
+   ],
+   "title_similarity": 1.0,
+   "container": "Proceedings of the IEEE",
+   "status": "PASS"
+  },
+  {
+   "key": "shannon1949",
+   "doi": "10.1109/JRPROC.1949.232969",
+   "url": "https://doi.org/10.1109/JRPROC.1949.232969",
+   "our_title": "Communication in the presence of noise",
+   "our_year": 1949,
+   "registered_title": "Communication in the Presence of Noise",
+   "registered_years": [
+    1949
+   ],
+   "title_similarity": 1.0,
+   "container": "Proceedings of the IRE",
+   "status": "PASS"
+  },
+  {
+   "key": "rossing2014",
+   "doi": "10.1007/978-1-4939-0755-7",
+   "url": "https://doi.org/10.1007/978-1-4939-0755-7",
+   "our_title": "Springer Handbook of Acoustics, 2nd edition",
+   "our_year": 2014,
+   "registered_title": "Springer Handbook of Acoustics",
+   "registered_years": [
+    2014
+   ],
+   "title_similarity": 0.833,
+   "container": "Springer Handbooks",
+   "status": "PASS"
+  },
+  {
+   "key": "decheveigne2002",
+   "doi": "10.1121/1.1458024",
+   "url": "https://doi.org/10.1121/1.1458024",
+   "our_title": "YIN, a fundamental frequency estimator for speech and music",
+   "our_year": 2002,
+   "registered_title": "YIN, a fundamental frequency estimator for speech and music",
+   "registered_years": [
+    2002
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of the Acoustical Society of America",
+   "status": "PASS"
+  },
+  {
+   "key": "boersma1993",
+   "doi": null,
+   "url": "https://www.fon.hum.uva.nl/paul/papers/Proceedings_1993.pdf",
+   "our_title": "Accurate short-term analysis of the fundamental frequency and the harmonics-to-noise ratio of a sampled sound",
+   "our_year": 1993,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "peeters2011",
+   "doi": "10.1121/1.3642604",
+   "url": "https://doi.org/10.1121/1.3642604",
+   "our_title": "The Timbre Toolbox: extracting audio descriptors from musical signals",
+   "our_year": 2011,
+   "registered_title": "The Timbre Toolbox: Extracting audio descriptors from musical signals",
+   "registered_years": [
+    2011
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of the Acoustical Society of America",
+   "status": "PASS"
+  },
+  {
+   "key": "bello2005",
+   "doi": "10.1109/TSA.2005.851998",
+   "url": "https://doi.org/10.1109/TSA.2005.851998",
+   "our_title": "A tutorial on onset detection in music signals",
+   "our_year": 2005,
+   "registered_title": "A tutorial on onset detection in music signals",
+   "registered_years": [
+    2005
+   ],
+   "title_similarity": 1.0,
+   "container": "IEEE Transactions on Speech and Audio Processing",
+   "status": "PASS"
+  },
+  {
+   "key": "itu1770",
+   "doi": null,
+   "url": "https://www.itu.int/rec/R-REC-BS.1770",
+   "our_title": "Recommendation ITU-R BS.1770-5: Algorithms to measure audio programme loudness and true-peak audio level",
+   "our_year": 2023,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "ebur128",
+   "doi": null,
+   "url": "https://tech.ebu.ch/docs/r/r128v4_0.pdf",
+   "our_title": "EBU R 128: Loudness normalisation and permitted maximum level of audio signals",
+   "our_year": 2020,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "ebu3342",
+   "doi": null,
+   "url": "https://tech.ebu.ch/docs/tech/tech3342.pdf",
+   "our_title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation (version 4)",
+   "our_year": 2023,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "iec61672",
+   "doi": null,
+   "url": "https://webstore.iec.ch/en/publication/5708",
+   "our_title": "IEC 61672-1:2013 Electroacoustics - Sound level meters - Part 1: Specifications",
+   "our_year": 2013,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "iso226",
+   "doi": null,
+   "url": "https://www.iso.org/standard/83117.html",
+   "our_title": "ISO 226:2023 Acoustics - Normal equal-loudness-level contours",
+   "our_year": 2023,
+   "http": 403,
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on iso.org: ISO 226:2023 Normal equal-loudness-level contours"
+  },
+  {
+   "key": "iso12913",
+   "doi": null,
+   "url": "https://www.iso.org/standard/52161.html",
+   "our_title": "ISO 12913-1:2014 Acoustics - Soundscape - Part 1: Definition and conceptual framework",
+   "our_year": 2014,
+   "http": 403,
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on iso.org: ISO 12913-1:2014 Soundscape definition and conceptual framework"
+  },
+  {
+   "key": "fletcher1933",
+   "doi": "10.1121/1.1915637",
+   "url": "https://doi.org/10.1121/1.1915637",
+   "our_title": "Loudness, its definition, measurement and calculation",
+   "our_year": 1933,
+   "registered_title": "Loudness, Its Definition, Measurement and Calculation",
+   "registered_years": [
+    1933,
+    2005
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of the Acoustical Society of America",
+   "status": "PASS"
+  },
+  {
+   "key": "kardous2014",
+   "doi": "10.1121/1.4865269",
+   "url": "https://doi.org/10.1121/1.4865269",
+   "our_title": "Evaluation of smartphone sound measurement applications",
+   "our_year": 2014,
+   "registered_title": "Evaluation of smartphone sound measurement applications",
+   "registered_years": [
+    2014
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of the Acoustical Society of America",
+   "status": "PASS"
+  },
+  {
+   "key": "murphy2016",
+   "doi": "10.1016/j.apacoust.2015.12.012",
+   "url": "https://doi.org/10.1016/j.apacoust.2015.12.012",
+   "our_title": "Testing the accuracy of smartphones and sound level meter applications for measuring environmental noise",
+   "our_year": 2016,
+   "registered_title": "Testing the accuracy of smartphones and sound level meter applications for measuring environmental noise",
+   "registered_years": [
+    2016
+   ],
+   "title_similarity": 1.0,
+   "container": "Applied Acoustics",
+   "status": "PASS"
+  },
+  {
+   "key": "robles2001",
+   "doi": "10.1152/physrev.2001.81.3.1305",
+   "url": "https://doi.org/10.1152/physrev.2001.81.3.1305",
+   "our_title": "Mechanics of the mammalian cochlea",
+   "our_year": 2001,
+   "registered_title": "Mechanics of the Mammalian Cochlea",
+   "registered_years": [
+    2001
+   ],
+   "title_similarity": 1.0,
+   "container": "Physiological Reviews",
+   "status": "PASS"
+  },
+  {
+   "key": "glasberg1990",
+   "doi": "10.1016/0378-5955(90)90170-T",
+   "url": "https://doi.org/10.1016/0378-5955(90)90170-T",
+   "our_title": "Derivation of auditory filter shapes from notched-noise data",
+   "our_year": 1990,
+   "registered_title": "Derivation of auditory filter shapes from notched-noise data",
+   "registered_years": [
+    1990
+   ],
+   "title_similarity": 1.0,
+   "container": "Hearing Research",
+   "status": "PASS"
+  },
+  {
+   "key": "zwicker2007",
+   "doi": "10.1007/978-3-540-68888-4",
+   "url": "https://doi.org/10.1007/978-3-540-68888-4",
+   "our_title": "Psychoacoustics: Facts and Models, 3rd edition",
+   "our_year": 2007,
+   "registered_title": "Psychoacoustics",
+   "registered_years": [
+    2007
+   ],
+   "title_similarity": 0.508,
+   "container": "",
+   "status": "PASS"
+  },
+  {
+   "key": "gates2005",
+   "doi": "10.1016/S0140-6736(05)67423-5",
+   "url": "https://doi.org/10.1016/S0140-6736(05)67423-5",
+   "our_title": "Presbycusis",
+   "our_year": 2005,
+   "registered_title": "Presbycusis",
+   "registered_years": [
+    2005
+   ],
+   "title_similarity": 1.0,
+   "container": "The Lancet",
+   "status": "PASS"
+  },
+  {
+   "key": "kujawa2009",
+   "doi": "10.1523/JNEUROSCI.2845-09.2009",
+   "url": "https://doi.org/10.1523/JNEUROSCI.2845-09.2009",
+   "our_title": "Adding insult to injury: cochlear nerve degeneration after 'temporary' noise-induced hearing loss",
+   "our_year": 2009,
+   "registered_title": "Adding Insult to Injury: Cochlear Nerve Degeneration after “Temporary” Noise-Induced Hearing Loss",
+   "registered_years": [
+    2009
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "plomp1965",
+   "doi": "10.1121/1.1909741",
+   "url": "https://doi.org/10.1121/1.1909741",
+   "our_title": "Tonal consonance and critical bandwidth",
+   "our_year": 1965,
+   "registered_title": "Tonal Consonance and Critical Bandwidth",
+   "registered_years": [
+    1965
+   ],
+   "title_similarity": 1.0,
+   "container": "The Journal of the Acoustical Society of America",
+   "status": "PASS"
+  },
+  {
+   "key": "mcdermott2010",
+   "doi": "10.1016/j.cub.2010.04.019",
+   "url": "https://doi.org/10.1016/j.cub.2010.04.019",
+   "our_title": "Individual differences reveal the basis of consonance",
+   "our_year": 2010,
+   "registered_title": "Individual Differences Reveal the Basis of Consonance",
+   "registered_years": [
+    2010
+   ],
+   "title_similarity": 1.0,
+   "container": "Current Biology",
+   "status": "PASS"
+  },
+  {
+   "key": "basner2014",
+   "doi": "10.1016/S0140-6736(13)61613-X",
+   "url": "https://doi.org/10.1016/S0140-6736(13)61613-X",
+   "our_title": "Auditory and non-auditory effects of noise on health",
+   "our_year": 2014,
+   "registered_title": "Auditory and non-auditory effects of noise on health",
+   "registered_years": [
+    2014
+   ],
+   "title_similarity": 1.0,
+   "container": "The Lancet",
+   "status": "PASS"
+  },
+  {
+   "key": "munzel2014",
+   "doi": "10.1093/eurheartj/ehu030",
+   "url": "https://doi.org/10.1093/eurheartj/ehu030",
+   "our_title": "Cardiovascular effects of environmental noise exposure",
+   "our_year": 2014,
+   "registered_title": "Cardiovascular effects of environmental noise exposure",
+   "registered_years": [
+    2014
+   ],
+   "title_similarity": 1.0,
+   "container": "European Heart Journal",
+   "status": "PASS"
+  },
+  {
+   "key": "who2018",
+   "doi": null,
+   "url": "https://www.who.int/europe/publications/i/item/9789289053563",
+   "our_title": "Environmental Noise Guidelines for the European Region",
+   "our_year": 2018,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "who2022",
+   "doi": null,
+   "url": "https://www.who.int/publications/i/item/9789240043114",
+   "our_title": "WHO global standard for safe listening venues and events",
+   "our_year": 2022,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "niosh1998",
+   "doi": null,
+   "url": "https://stacks.cdc.gov/view/cdc/6376",
+   "our_title": "Criteria for a Recommended Standard: Occupational Noise Exposure (DHHS publication 98-126)",
+   "our_year": 1998,
+   "http": 403,
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on stacks.cdc.gov: Criteria for a Recommended Standard: Occupational Noise Exposure, Revised Criteria 1998"
+  },
+  {
+   "key": "dillard2022",
+   "doi": "10.1136/bmjgh-2022-010501",
+   "url": "https://doi.org/10.1136/bmjgh-2022-010501",
+   "our_title": "Prevalence and global estimates of unsafe listening practices in adolescents and young adults: a systematic review and meta-analysis",
+   "our_year": 2022,
+   "registered_title": "Prevalence and global estimates of unsafe listening practices in adolescents and young adults: a systematic review and meta-analysis",
+   "registered_years": [
+    2022
+   ],
+   "title_similarity": 1.0,
+   "container": "BMJ Global Health",
+   "status": "PASS"
+  },
+  {
+   "key": "blood2001",
+   "doi": "10.1073/pnas.191355898",
+   "url": "https://doi.org/10.1073/pnas.191355898",
+   "our_title": "Intensely pleasurable responses to music correlate with activity in brain regions implicated in reward and emotion",
+   "our_year": 2001,
+   "registered_title": "Intensely pleasurable responses to music correlate with activity in brain regions implicated in reward and emotion",
+   "registered_years": [
+    2001
+   ],
+   "title_similarity": 1.0,
+   "container": "Proceedings of the National Academy of Sciences",
+   "status": "PASS"
+  },
+  {
+   "key": "salimpoor2011",
+   "doi": "10.1038/nn.2726",
+   "url": "https://doi.org/10.1038/nn.2726",
+   "our_title": "Anatomically distinct dopamine release during anticipation and experience of peak emotion to music",
+   "our_year": 2011,
+   "registered_title": "Anatomically distinct dopamine release during anticipation and experience of peak emotion to music",
+   "registered_years": [
+    2011
+   ],
+   "title_similarity": 1.0,
+   "container": "Nature Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "juslin2008",
+   "doi": "10.1017/S0140525X08005293",
+   "url": "https://doi.org/10.1017/S0140525X08005293",
+   "our_title": "Emotional responses to music: the need to consider underlying mechanisms",
+   "our_year": 2008,
+   "registered_title": "Emotional responses to music: The need to consider underlying mechanisms",
+   "registered_years": [
+    2008
+   ],
+   "title_similarity": 1.0,
+   "container": "Behavioral and Brain Sciences",
+   "status": "PASS"
+  },
+  {
+   "key": "koelsch2014",
+   "doi": "10.1038/nrn3666",
+   "url": "https://doi.org/10.1038/nrn3666",
+   "our_title": "Brain correlates of music-evoked emotions",
+   "our_year": 2014,
+   "registered_title": "Brain correlates of music-evoked emotions",
+   "registered_years": [
+    2014
+   ],
+   "title_similarity": 1.0,
+   "container": "Nature Reviews Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "zentner2008",
+   "doi": "10.1037/1528-3542.8.4.494",
+   "url": "https://doi.org/10.1037/1528-3542.8.4.494",
+   "our_title": "Emotions evoked by the sound of music: characterization, classification, and measurement",
+   "our_year": 2008,
+   "registered_title": "Emotions evoked by the sound of music: Characterization, classification, and measurement.",
+   "registered_years": [
+    2008
+   ],
+   "title_similarity": 1.0,
+   "container": "Emotion",
+   "status": "PASS"
+  },
+  {
+   "key": "bernardi2006",
+   "doi": "10.1136/hrt.2005.064600",
+   "url": "https://doi.org/10.1136/hrt.2005.064600",
+   "our_title": "Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence",
+   "our_year": 2006,
+   "registered_title": "Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence",
+   "registered_years": [
+    2005,
+    2006
+   ],
+   "title_similarity": 1.0,
+   "container": "Heart",
+   "status": "PASS"
+  },
+  {
+   "key": "large1999",
+   "doi": "10.1037/0033-295X.106.1.119",
+   "url": "https://doi.org/10.1037/0033-295X.106.1.119",
+   "our_title": "The dynamics of attending: how people track time-varying events",
+   "our_year": 1999,
+   "registered_title": "The dynamics of attending: How people track time-varying events.",
+   "registered_years": [
+    1999
+   ],
+   "title_similarity": 1.0,
+   "container": "Psychological Review",
+   "status": "PASS"
+  },
+  {
+   "key": "grahn2007",
+   "doi": "10.1162/jocn.2007.19.5.893",
+   "url": "https://doi.org/10.1162/jocn.2007.19.5.893",
+   "our_title": "Rhythm and beat perception in motor areas of the brain",
+   "our_year": 2007,
+   "registered_title": "Rhythm and Beat Perception in Motor Areas of the Brain",
+   "registered_years": [
+    2007
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of Cognitive Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "kraus2010",
+   "doi": "10.1038/nrn2882",
+   "url": "https://doi.org/10.1038/nrn2882",
+   "our_title": "Music training for the development of auditory skills",
+   "our_year": 2010,
+   "registered_title": "Music training for the development of auditory skills",
+   "registered_years": [
+    2010
+   ],
+   "title_similarity": 1.0,
+   "container": "Nature Reviews Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "alvarsson2010",
+   "doi": "10.3390/ijerph7031036",
+   "url": "https://doi.org/10.3390/ijerph7031036",
+   "our_title": "Stress recovery during exposure to nature sound and environmental noise",
+   "our_year": 2010,
+   "registered_title": "Stress Recovery during Exposure to Nature Sound and Environmental Noise",
+   "registered_years": [
+    2010
+   ],
+   "title_similarity": 1.0,
+   "container": "International Journal of Environmental Research and Public Health",
+   "status": "PASS"
+  },
+  {
+   "key": "buxton2021",
+   "doi": "10.1073/pnas.2013097118",
+   "url": "https://doi.org/10.1073/pnas.2013097118",
+   "our_title": "A synthesis of health benefits of natural sounds and their distribution in national parks",
+   "our_year": 2021,
+   "registered_title": "A synthesis of health benefits of natural sounds and their distribution in national parks",
+   "registered_years": [
+    2021
+   ],
+   "title_similarity": 1.0,
+   "container": "Proceedings of the National Academy of Sciences",
+   "status": "PASS"
+  },
+  {
+   "key": "ratcliffe2021",
+   "doi": "10.3389/fpsyg.2021.570563",
+   "url": "https://doi.org/10.3389/fpsyg.2021.570563",
+   "our_title": "Sound and soundscape in restorative natural environments: a narrative literature review",
+   "our_year": 2021,
+   "registered_title": "Sound and Soundscape in Restorative Natural Environments: A Narrative Literature Review",
+   "registered_years": [
+    2021
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "thoma2013",
+   "doi": "10.1371/journal.pone.0070156",
+   "url": "https://doi.org/10.1371/journal.pone.0070156",
+   "our_title": "The effect of music on the human stress response",
+   "our_year": 2013,
+   "registered_title": "The Effect of Music on the Human Stress Response",
+   "registered_years": [
+    2013
+   ],
+   "title_similarity": 1.0,
+   "container": "PLoS ONE",
+   "status": "PASS"
+  },
+  {
+   "key": "dewitte2020",
+   "doi": "10.1080/17437199.2019.1627897",
+   "url": "https://doi.org/10.1080/17437199.2019.1627897",
+   "our_title": "Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses",
+   "our_year": 2020,
+   "registered_title": "Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses",
+   "registered_years": [
+    2019,
+    2020
+   ],
+   "title_similarity": 1.0,
+   "container": "Health Psychology Review",
+   "status": "PASS"
+  },
+  {
+   "key": "bradt2013",
+   "doi": "10.1002/14651858.CD006908.pub2",
+   "url": "https://doi.org/10.1002/14651858.CD006908.pub2",
+   "our_title": "Music interventions for preoperative anxiety",
+   "our_year": 2013,
+   "registered_title": "Music interventions for preoperative anxiety",
+   "registered_years": [
+    2013
+   ],
+   "title_similarity": 1.0,
+   "container": "Cochrane Database of Systematic Reviews",
+   "status": "PASS"
+  },
+  {
+   "key": "aalbers2017",
+   "doi": "10.1002/14651858.CD004517.pub3",
+   "url": "https://doi.org/10.1002/14651858.CD004517.pub3",
+   "our_title": "Music therapy for depression",
+   "our_year": 2017,
+   "registered_title": "Music therapy for depression",
+   "registered_years": [
+    2017
+   ],
+   "title_similarity": 1.0,
+   "container": "Cochrane Database of Systematic Reviews",
+   "status": "PASS"
+  },
+  {
+   "key": "garcia2019",
+   "doi": "10.1007/s00426-018-1066-8",
+   "url": "https://doi.org/10.1007/s00426-018-1066-8",
+   "our_title": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+   "our_year": 2019,
+   "registered_title": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+   "registered_years": [
+    2018,
+    2019
+   ],
+   "title_similarity": 1.0,
+   "container": "Psychological Research",
+   "status": "PASS"
+  },
+  {
+   "key": "chaieb2015",
+   "doi": "10.3389/fpsyt.2015.00070",
+   "url": "https://doi.org/10.3389/fpsyt.2015.00070",
+   "our_title": "Auditory beat stimulation and its effects on cognition and mood states",
+   "our_year": 2015,
+   "registered_title": "Auditory Beat Stimulation and its Effects on Cognition and Mood States",
+   "registered_years": [
+    2015
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Psychiatry",
+   "status": "PASS"
+  },
+  {
+   "key": "calamassi2019",
+   "doi": "10.1016/j.explore.2019.04.001",
+   "url": "https://doi.org/10.1016/j.explore.2019.04.001",
+   "our_title": "Music tuned to 440 Hz versus 432 Hz and the health effects: a double-blind cross-over pilot study",
+   "our_year": 2019,
+   "registered_title": "Music Tuned to 440 Hz Versus 432 Hz and the Health Effects: A Double-blind Cross-over Pilot Study",
+   "registered_years": [
+    2019
+   ],
+   "title_similarity": 1.0,
+   "container": "EXPLORE",
+   "status": "PASS"
+  },
+  {
+   "key": "tang2015",
+   "doi": "10.1038/nrn3916",
+   "url": "https://doi.org/10.1038/nrn3916",
+   "our_title": "The neuroscience of mindfulness meditation",
+   "our_year": 2015,
+   "registered_title": "The neuroscience of mindfulness meditation",
+   "registered_years": [
+    2015
+   ],
+   "title_similarity": 1.0,
+   "container": "Nature Reviews Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "shaffer2017",
+   "doi": "10.3389/fpubh.2017.00258",
+   "url": "https://doi.org/10.3389/fpubh.2017.00258",
+   "our_title": "An overview of heart rate variability metrics and norms",
+   "our_year": 2017,
+   "registered_title": "An Overview of Heart Rate Variability Metrics and Norms",
+   "registered_years": [
+    2017
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Public Health",
+   "status": "PASS"
+  },
+  {
+   "key": "laborde2017",
+   "doi": "10.3389/fpsyg.2017.00213",
+   "url": "https://doi.org/10.3389/fpsyg.2017.00213",
+   "our_title": "Heart rate variability and cardiac vagal tone in psychophysiological research: recommendations for experiment planning, data analysis, and data reporting",
+   "our_year": 2017,
+   "registered_title": "Heart Rate Variability and Cardiac Vagal Tone in Psychophysiological Research – Recommendations for Experiment Planning, Data Analysis, and Data Reporting",
+   "registered_years": [
+    2017
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "boucsein2012",
+   "doi": "10.1111/j.1469-8986.2012.01384.x",
+   "url": "https://doi.org/10.1111/j.1469-8986.2012.01384.x",
+   "our_title": "Publication recommendations for electrodermal measurements",
+   "our_year": 2012,
+   "registered_title": "Publication recommendations for electrodermal measurements",
+   "registered_years": [
+    2012
+   ],
+   "title_similarity": 1.0,
+   "container": "Psychophysiology",
+   "status": "PASS"
+  },
+  {
+   "key": "bradley1994",
+   "doi": "10.1016/0005-7916(94)90063-9",
+   "url": "https://doi.org/10.1016/0005-7916(94)90063-9",
+   "our_title": "Measuring emotion: the Self-Assessment Manikin and the semantic differential",
+   "our_year": 1994,
+   "registered_title": "Measuring emotion: The self-assessment manikin and the semantic differential",
+   "registered_years": [
+    1994
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of Behavior Therapy and Experimental Psychiatry",
+   "status": "PASS"
+  },
+  {
+   "key": "russell1980",
+   "doi": "10.1037/h0077714",
+   "url": "https://doi.org/10.1037/h0077714",
+   "our_title": "A circumplex model of affect",
+   "our_year": 1980,
+   "registered_title": "A circumplex model of affect.",
+   "registered_years": [
+    1980
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of Personality and Social Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "spearman1904",
+   "doi": "10.2307/1412159",
+   "url": "https://doi.org/10.2307/1412159",
+   "our_title": "The proof and measurement of association between two things",
+   "our_year": 1904,
+   "registered_title": "The Proof and Measurement of Association between Two Things",
+   "registered_years": [
+    1904
+   ],
+   "title_similarity": 1.0,
+   "container": "The American Journal of Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "fisher1915",
+   "doi": "10.2307/2331838",
+   "url": "https://doi.org/10.2307/2331838",
+   "our_title": "Frequency distribution of the values of the correlation coefficient in samples from an indefinitely large population",
+   "our_year": 1915,
+   "registered_title": "Frequency Distribution of the Values of the Correlation Coefficient in Samples from an Indefinitely Large Population",
+   "registered_years": [
+    1915
+   ],
+   "title_similarity": 1.0,
+   "container": "Biometrika",
+   "status": "PASS"
+  },
+  {
+   "key": "welch1947",
+   "doi": "10.1093/biomet/34.1-2.28",
+   "url": "https://doi.org/10.1093/biomet/34.1-2.28",
+   "our_title": "The generalization of 'Student's' problem when several different population variances are involved",
+   "our_year": 1947,
+   "registered_title": "THE GENERALIZATION OF ‘STUDENT'S’ PROBLEM WHEN SEVERAL DIFFERENT POPULATION VARLANCES ARE INVOLVED",
+   "registered_years": [
+    1947
+   ],
+   "title_similarity": 0.99,
+   "container": "Biometrika",
+   "status": "PASS"
+  },
+  {
+   "key": "mann1947",
+   "doi": "10.1214/aoms/1177730491",
+   "url": "https://doi.org/10.1214/aoms/1177730491",
+   "our_title": "On a test of whether one of two random variables is stochastically larger than the other",
+   "our_year": 1947,
+   "registered_title": "On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other",
+   "registered_years": [
+    1947
+   ],
+   "title_similarity": 1.0,
+   "container": "The Annals of Mathematical Statistics",
+   "status": "PASS"
+  },
+  {
+   "key": "kruskal1952",
+   "doi": "10.1080/01621459.1952.10483441",
+   "url": "https://doi.org/10.1080/01621459.1952.10483441",
+   "our_title": "Use of ranks in one-criterion variance analysis",
+   "our_year": 1952,
+   "registered_title": "Use of Ranks in One-Criterion Variance Analysis",
+   "registered_years": [
+    1952,
+    2012
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of the American Statistical Association",
+   "status": "PASS"
+  },
+  {
+   "key": "brown1974",
+   "doi": "10.1080/01621459.1974.10482955",
+   "url": "https://doi.org/10.1080/01621459.1974.10482955",
+   "our_title": "Robust tests for the equality of variances",
+   "our_year": 1974,
+   "registered_title": "Robust Tests for the Equality of Variances",
+   "registered_years": [
+    1974
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of the American Statistical Association",
+   "status": "PASS"
+  },
+  {
+   "key": "benjamini1995",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+   "our_title": "Controlling the false discovery rate: a practical and powerful approach to multiple testing",
+   "our_year": 1995,
+   "registered_title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+   "registered_years": [
+    1995,
+    2018
+   ],
+   "title_similarity": 1.0,
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "status": "PASS"
+  },
+  {
+   "key": "holm1979",
+   "doi": null,
+   "url": "https://www.jstor.org/stable/4615733",
+   "our_title": "A simple sequentially rejective multiple test procedure",
+   "our_year": 1979,
+   "http": 200,
+   "status": "PASS"
+  },
+  {
+   "key": "jolliffe2016",
+   "doi": "10.1098/rsta.2015.0202",
+   "url": "https://doi.org/10.1098/rsta.2015.0202",
+   "our_title": "Principal component analysis: a review and recent developments",
+   "our_year": 2016,
+   "registered_title": "Principal component analysis: a review and recent developments",
+   "registered_years": [
+    2016
+   ],
+   "title_similarity": 1.0,
+   "container": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+   "status": "PASS"
+  },
+  {
+   "key": "lakens2013",
+   "doi": "10.3389/fpsyg.2013.00863",
+   "url": "https://doi.org/10.3389/fpsyg.2013.00863",
+   "our_title": "Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs",
+   "our_year": 2013,
+   "registered_title": "Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs",
+   "registered_years": [
+    2013
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "wasserstein2016",
+   "doi": "10.1080/00031305.2016.1154108",
+   "url": "https://doi.org/10.1080/00031305.2016.1154108",
+   "our_title": "The ASA statement on p-values: context, process, and purpose",
+   "our_year": 2016,
+   "registered_title": "The ASA Statement on\n                    <i>p</i>\n                    -Values: Context, Process, and Purpose",
+   "registered_years": [
+    2016
+   ],
+   "title_similarity": 0.966,
+   "container": "The American Statistician",
+   "status": "PASS"
+  },
+  {
+   "key": "button2013",
+   "doi": "10.1038/nrn3475",
+   "url": "https://doi.org/10.1038/nrn3475",
+   "our_title": "Power failure: why small sample size undermines the reliability of neuroscience",
+   "our_year": 2013,
+   "registered_title": "Power failure: why small sample size undermines the reliability of neuroscience",
+   "registered_years": [
+    2013
+   ],
+   "title_similarity": 1.0,
+   "container": "Nature Reviews Neuroscience",
+   "status": "PASS"
+  },
+  {
+   "key": "osc2015",
+   "doi": "10.1126/science.aac4716",
+   "url": "https://doi.org/10.1126/science.aac4716",
+   "our_title": "Estimating the reproducibility of psychological science",
+   "our_year": 2015,
+   "registered_title": "Estimating the reproducibility of psychological science",
+   "registered_years": [
+    2015
+   ],
+   "title_similarity": 1.0,
+   "container": "Science",
+   "status": "PASS"
+  },
+  {
+   "key": "simmons2011",
+   "doi": "10.1177/0956797611417632",
+   "url": "https://doi.org/10.1177/0956797611417632",
+   "our_title": "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant",
+   "our_year": 2011,
+   "registered_title": "False-Positive Psychology Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant",
+   "registered_years": [
+    2011
+   ],
+   "title_similarity": 1.0,
+   "container": "Psychological Science",
+   "status": "PASS"
+  },
+  {
+   "key": "nosek2018",
+   "doi": "10.1073/pnas.1708274114",
+   "url": "https://doi.org/10.1073/pnas.1708274114",
+   "our_title": "The preregistration revolution",
+   "our_year": 2018,
+   "registered_title": "The preregistration revolution",
+   "registered_years": [
+    2018
+   ],
+   "title_similarity": 1.0,
+   "container": "Proceedings of the National Academy of Sciences",
+   "status": "PASS"
+  },
+  {
+   "key": "bakdash2017",
+   "doi": "10.3389/fpsyg.2017.00456",
+   "url": "https://doi.org/10.3389/fpsyg.2017.00456",
+   "our_title": "Repeated measures correlation",
+   "our_year": 2017,
+   "registered_title": "Repeated Measures Correlation",
+   "registered_years": [
+    2017
+   ],
+   "title_similarity": 1.0,
+   "container": "Frontiers in Psychology",
+   "status": "PASS"
+  },
+  {
+   "key": "altman1995",
+   "doi": "10.1136/bmj.311.7003.485",
+   "url": "https://doi.org/10.1136/bmj.311.7003.485",
+   "our_title": "Absence of evidence is not evidence of absence",
+   "our_year": 1995,
+   "registered_title": "Statistics notes: Absence of evidence is not evidence of absence",
+   "registered_years": [
+    1995
+   ],
+   "title_similarity": 0.844,
+   "container": "BMJ",
+   "status": "PASS"
+  },
+  {
+   "key": "hernan2020",
+   "doi": null,
+   "url": "https://miguelhernan.org/whatifbook",
+   "our_title": "Causal Inference: What If",
+   "our_year": 2020,
+   "http": 200,
+   "status": "PASS"
+  }
+ ]
+}

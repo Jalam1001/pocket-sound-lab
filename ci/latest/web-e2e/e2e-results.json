@@ -1,5 +1,5 @@
 {
- "started": "2026-12-27T05:48:38.859Z",
+ "started": "2026-12-27T05:55:57.789Z",
  "checks": [
   {
    "name": "phone: app starts with the wasm engine",
@@ -24,7 +24,7 @@
   {
    "name": "phone: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-05-49-22.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-05-56-40.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "phone: MP3 analysed, result groups shown",
@@ -94,7 +94,7 @@
   {
    "name": "phone: statistics \"corr\" shows its result (All pairs, strongest first)",
    "result": "FAIL",
-   "detail": ""
+   "detail": "Choose at least two variables. || controls: Variables (0)"
   },
   {
    "name": "phone: statistics \"corr\" ran without error",
@@ -124,7 +124,7 @@
   {
    "name": "phone: statistics \"pca\" shows its result (Explained variance by component)",
    "result": "FAIL",
-   "detail": ""
+   "detail": "Choose at least two variables. || controls: Variables (0)"
   },
   {
    "name": "phone: statistics \"pca\" ran without error",
@@ -160,6 +160,11 @@
    "name": "phone: CSV of ratings imported as a variable",
    "result": "PASS",
    "detail": ""
+  },
+  {
+   "name": "phone: human-response CSV import",
+   "result": "FAIL",
+   "detail": "ENOENT: no such file or directory, stat 'samples/datasets/human-responses-template.csv'"
   },
   {
    "name": "phone: project ZIP export (7.6 MB)",
@@ -199,7 +204,7 @@
   {
    "name": "tablet: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-05-50-55.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-06-00-14.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "tablet: MP3 analysed, result groups shown",
@@ -269,7 +274,7 @@
   {
    "name": "tablet: statistics \"corr\" shows its result (All pairs, strongest first)",
    "result": "FAIL",
-   "detail": ""
+   "detail": "Choose at least two variables. || controls: Variables (0)"
   },
   {
    "name": "tablet: statistics \"corr\" ran without error",
@@ -299,7 +304,7 @@
   {
    "name": "tablet: statistics \"pca\" shows its result (Explained variance by component)",
    "result": "FAIL",
-   "detail": ""
+   "detail": "Choose at least two variables. || controls: Variables (0)"
   },
   {
    "name": "tablet: statistics \"pca\" ran without error",
@@ -337,6 +342,11 @@
    "detail": ""
   },
   {
+   "name": "tablet: human-response CSV import",
+   "result": "FAIL",
+   "detail": "ENOENT: no such file or directory, stat 'samples/datasets/human-responses-template.csv'"
+  },
+  {
    "name": "tablet: project ZIP export (7.6 MB)",
    "result": "PASS",
    "detail": ""
@@ -354,7 +364,7 @@
   {
    "name": "browser benchmark ran (WebAssembly in headless Chromium on the CI runner)",
    "result": "PASS",
-   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":60.48,\"corr_200x20_ms\":5.44,\"analysis_60s_ms\":1955.1,\"analysis_checksum\":454531,\"live_60s_ms\":403,\"mp3_decode_4s_ms\":4.318,\"batch_ms\":2397.5,\"batch_files\":20,\"roundtrip_10s_ms\":353.9000000000233,\"result_json_kb\":222.3212890625,\"wall_ms\":5903.199999"
+   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":59.1,\"corr_200x20_ms\":5.14,\"analysis_60s_ms\":1935.9,\"analysis_checksum\":454531,\"live_60s_ms\":381.2,\"mp3_decode_4s_ms\":4.174,\"batch_ms\":2332.8000000000466,\"batch_files\":20,\"roundtrip_10s_ms\":351.19999999995343,\"result_json_kb\":222.3212890625,\"wall_m"
   },
   {
    "name": "web app reloads and starts with the network off",
@@ -365,7 +375,7 @@
  "errors": [],
  "benchmark": {
   "app": "0.1.0",
-  "measured_at": "2026-12-27T05:51:56.769Z",
+  "measured_at": "2026-12-27T06:03:15.343Z",
   "device": {
    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
    "cores": 2,
@@ -375,26 +385,26 @@
    {
     "engine": "WebAssembly",
     "kind": "wasm",
-    "fft4096_us": 60.48,
-    "corr_200x20_ms": 5.44,
-    "analysis_60s_ms": 1955.1,
+    "fft4096_us": 59.1,
+    "corr_200x20_ms": 5.14,
+    "analysis_60s_ms": 1935.9,
     "analysis_checksum": 454531,
-    "live_60s_ms": 403,
-    "mp3_decode_4s_ms": 4.318,
-    "batch_ms": 2397.5,
+    "live_60s_ms": 381.2,
+    "mp3_decode_4s_ms": 4.174,
+    "batch_ms": 2332.8000000000466,
     "batch_files": 20,
-    "roundtrip_10s_ms": 353.9000000000233,
+    "roundtrip_10s_ms": 351.19999999995343,
     "result_json_kb": 222.3212890625,
-    "wall_ms": 5903.199999999953,
+    "wall_ms": 5757.199999999953,
     "wasm_memory_mb": 77.6875,
     "js_heap_mb": 16.307830810546875
    }
   ]
  },
- "finished": "2026-12-27T05:52:00.505Z",
+ "finished": "2026-12-27T06:03:19.176Z",
  "summary": {
   "pass": 68,
-  "fail": 4,
+  "fail": 6,
   "page_errors": 0
  }
 }
