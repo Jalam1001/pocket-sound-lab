@@ -1,0 +1,27 @@
+name: mockups
+on:
+  push:
+    paths: ['web/mockups/**', 'web/app/css/**', 'web/app/js/icons.js', 'ci/shoot-mockups.mjs', '.github/workflows/mockups.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  shoot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8099 >/dev/null 2>&1 &
+          sleep 1
+          node ci/shoot-mockups.mjs
+      - name: Push pictures to the ci-evidence branch
+        run: |
+          git fetch origin ci-evidence:ci-evidence 2>/dev/null || true
+          mkdir -p /tmp/ev && cp -r evidence/mockups /tmp/ev/
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          if git rev-parse --verify ci-evidence >/dev/null 2>&1; then git switch ci-evidence; else git switch --orphan ci-evidence; git rm -rf --quiet . || true; fi
+          rm -rf mockups && cp -r /tmp/ev/mockups mockups
+          git add mockups && git commit -qm "Mock-up pictures for ${GITHUB_SHA}" && git push origin ci-evidence
