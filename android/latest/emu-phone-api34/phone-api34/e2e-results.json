@@ -23,15 +23,15 @@
   {
    "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
    "result": "PASS",
-   "detail": "−78.1"
+   "detail": "−77.9"
   },
   {
-   "name": "live level updates (−78.1)",
+   "name": "live level updates (−77.9)",
    "result": "PASS",
-   "detail": "−78.1"
+   "detail": "−77.9"
   },
   {
-   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-29-45.wav · 0:06.7 · mono 48.0 kHz)",
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-57-57.wav · 0:08.4 · mono 48.0 kHz)",
    "result": "PASS",
    "detail": ""
   },
@@ -41,12 +41,12 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-58-21.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-58-21.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 60.4 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 52.0 s (20 rows)",
    "result": "PASS",
    "detail": ""
   },
@@ -108,7 +108,7 @@
   {
    "name": "native and WebAssembly benchmark measured on this device",
    "result": "PASS",
-   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1860.08\",\"3016.80\"],[\"Batch: 20 demonstration files (ms)\",\"2995.40\",\"4047.50\"],[\"Live analysis of 60 s of audio (ms)\",\"459.83\",\"685.90\"]]"
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1947.84\",\"3383.00\"],[\"Batch: 20 demonstration files (ms)\",\"3139.00\",\"5079.20\"],[\"Live analysis of 60 s of audio (ms)\",\"672.25\",\"632.90\"]]"
   }
  ],
  "errors": [],
@@ -129,7 +129,7 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36"
  },
- "batch_seconds": 60.386,
+ "batch_seconds": 51.998,
  "benchmark_table": [
   [
    "Measure",
@@ -138,52 +138,52 @@
   ],
   [
    "Decode and analyse 60 s of 48 kHz audio (ms)",
-   "1860.08",
-   "3016.80"
+   "1947.84",
+   "3383.00"
   ],
   [
    "Batch: 20 demonstration files (ms)",
-   "2995.40",
-   "4047.50"
+   "3139.00",
+   "5079.20"
   ],
   [
    "Live analysis of 60 s of audio (ms)",
-   "459.83",
-   "685.90"
+   "672.25",
+   "632.90"
   ],
   [
    "Decode a 4 s MP3 (ms)",
-   "14.00",
-   "15.75"
+   "18.05",
+   "15.71"
   ],
   [
    "One 4096-point FFT (µs)",
-   "201.12",
-   "220.36"
+   "214.05",
+   "190.06"
   ],
   [
    "Correlation matrix, 200 × 20 (ms)",
-   "2.06",
-   "13.82"
+   "2.20",
+   "52.41"
   ],
   [
    "Analyse 10 s including results to screen (ms)",
-   "960.80",
-   "1124.10"
+   "752.40",
+   "1199.60"
   ],
   [
    "Process CPU time (ms)",
-   "6709.00",
+   "6890.00",
    "—"
   ],
   [
    "CPU use during the test (% of one core)",
-   "74.73",
+   "72.88",
    "—"
   ],
   [
    "Native engine memory in use after (MB)",
-   "23.59",
+   "23.88",
    "—"
   ],
   [
