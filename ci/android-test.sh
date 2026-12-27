@@ -24,12 +24,12 @@ check "APK installs (adb install, permissions granted at install)" "adb install 
 adb shell dumpsys package $PKG | grep -E "versionName|versionCode|primaryCpuAbi|targetSdk" | tr -d '\r' > "$OUT/package.txt"
 check "App has no internet permission" "! adb shell dumpsys package $PKG | grep -q 'android.permission.INTERNET'"
 adb logcat -c
-adb shell am start -W -n $PKG/.MainActivity --ez ci_debug true > "$OUT/launch.txt" 2>&1
+timeout 90 adb shell am start -W -n $PKG/.MainActivity --ez ci_debug true > "$OUT/launch.txt" 2>&1
 sleep 10
-adb exec-out screencap -p > "$OUT/shots/00_launch.png"
+timeout 30 adb exec-out screencap -p > "$OUT/shots/00_launch.png"
 PID=$(adb shell pidof $PKG | tr -d '\r')
 check "App opens and keeps running (pid $PID)" "[ -n '$PID' ]"
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/launch-ui.xml" >/dev/null 2>&1
+timeout 60 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && timeout 30 adb pull /sdcard/ui.xml "$OUT/launch-ui.xml" >/dev/null 2>&1
 if grep -q -E "needs a newer Android System WebView|needs Android System WebView" "$OUT/launch-ui.xml" 2>/dev/null; then
   echo "NOTE  This emulator's built-in WebView is older than version 80; the app shows its update message instead of the interface." | tee -a "$R"
   pass "Old WebView detected and the update message shown (no crash)"
@@ -38,7 +38,7 @@ if grep -q -E "needs a newer Android System WebView|needs Android System WebView
 fi
 if [ -n "$PID" ]; then
   make -s build/psl_cli >/dev/null 2>&1 || true
-  node ci/android-e2e.mjs "$OUT" 2>&1 | tee "$OUT/e2e-log.txt"
+  timeout 1500 node ci/android-e2e.mjs "$OUT" 2>&1 | tee "$OUT/e2e-log.txt"
   E=${PIPESTATUS[0]}
   grep -E "^(PASS|FAIL)" "$OUT/e2e-log.txt" >> "$R"
   [ "$E" = "0" ] || FAILS=$((FAILS+1))

@@ -31,6 +31,7 @@ class WorkerEngine {
       const p = this.pending.get(m.id);
       if (!p) return;
       if (m.type === 'progress') { p.onProgress && p.onProgress(m.f); return; }
+      if (m.type === 'mem') { this.pending.delete(m.id); p.res(m.bytes); return; }
       this.pending.delete(m.id);
       if (m.type === 'error') p.rej(new Error(m.error)); else p.res(m.result);
     };
@@ -49,6 +50,7 @@ class WorkerEngine {
       } else this.w.postMessage(msg);
     });
   }
+  async memoryBytes() { await this.ready; const id = ++this.seq; return new Promise((res, rej) => { this.pending.set(id, { res, rej }); this.w.postMessage({ type: 'mem', id }); }); }
   // Cancelling a computation inside WebAssembly is done by restarting the
   // worker; open files are reopened on demand from their stored bytes.
   cancel() {
@@ -108,6 +110,7 @@ class PageEngine {
     await new Promise((r) => setTimeout(r, 0));
     return this.eng.call(op, handle, args, data ? (data instanceof Uint8Array ? data : new Uint8Array(data)) : null);
   }
+  async memoryBytes() { await this.ready; return this.eng.memoryBytes(); }
   cancel() { /* cannot interrupt work on the page thread */ }
 }
 function wasmEngine() {
@@ -120,6 +123,7 @@ function wasmEngine() {
   const proxy = { kind: 'wasm', label: 'WebAssembly', epoch: 1 };
   proxy.ready = fallback.then((e) => { proxy.impl = e; proxy.label = e.label; });
   proxy.call = async (...a) => { await proxy.ready; const r = await proxy.impl.call(...a); proxy.epoch = proxy.impl.epoch; return r; };
+  proxy.memoryBytes = async () => { await proxy.ready; return proxy.impl.memoryBytes ? proxy.impl.memoryBytes() : null; };
   proxy.cancel = () => { if (proxy.impl) { proxy.impl.cancel(); proxy.epoch = proxy.impl.epoch; } };
   Object.defineProperty(proxy, 'epoch', { get: () => (proxy.impl ? proxy.impl.epoch : 1), set: () => {} });
   return proxy;

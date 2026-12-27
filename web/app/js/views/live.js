@@ -126,7 +126,7 @@ function onSnap(s) {
   last = s;
   const cal = s.calibrated;
   const lvl = cal ? s.fast_db_spl : s.fast_dbfs;
-  el.big.textContent = f1(lvl);
+  el.big.textContent = lvl == null && s.duration_s > 0 && !cal ? '−∞' : f1(lvl); // digital silence
   el.unit.textContent = cal ? 'dB SPL' : 'dBFS';
   el.kind.textContent = cal ? 'SOUND LEVEL · FAST 125 ms · Z' : 'DIGITAL LEVEL · FAST 125 ms';
   const u = cal ? 'dB' : 'dBFS';

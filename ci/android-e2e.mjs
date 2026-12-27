@@ -18,6 +18,8 @@ const page = await webview.page();
 page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });
 const nav = async (v) => { await page.click(`#nav button[data-v="${v}"]`); await page.waitForTimeout(700); };
+// Scroll the control to the middle of the screen first, clear of the bottom bar.
+const tap = async (sel) => { const l = page.locator(sel).first(); await l.waitFor({ timeout: 30000 }); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(150); await l.click({ timeout: 15000 }); };
 
 await step('app starts', async () => {
   await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 });
@@ -40,7 +42,8 @@ await step('engine consistency', async () => {
         const o = await e.call(OP.DECODE_OPEN, 0, [], b);
         const t = performance.now(); const r = await e.call(OP.ANALYZE, o.handle, []); const ms = performance.now() - t;
         await e.call(OP.DECODE_CLOSE, o.handle);
-        out[kind][f] = { ms, engine: r.engine, features: r.features, bands: r.bands, sha: r.source.sha256 };
+        delete r.viz.spectrogram.b64;
+        out[kind][f] = { ms, engine: r.engine, features: r.features, bands: r.bands, viz: r.viz, peaks: r.peaks, harmonics: r.harmonics, onsets: r.onsets, sha: r.source.sha256, len: JSON.stringify(r).length };
       }
     }
     return out;
@@ -49,7 +52,10 @@ await step('engine consistency', async () => {
   // host build of the same engine
   const flat = (r) => { const o = {}; for (const [g, x] of Object.entries(r.features)) for (const [k, v] of Object.entries(x)) o[g + '.' + k] = v.v; for (const b of r.bands.preset || []) o['band.' + b.name] = b.dbfs ?? b.db ?? null; return o; };
   const cmp = (A, B) => { let n = 0, same = 0, big = []; for (const k of Object.keys(A)) { const a = A[k], b = B[k]; if (typeof a !== 'number' || typeof b !== 'number') { if (a !== b) big.push([k, a, b]); continue; } n++; if (a === b) same++; else if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(a), Math.abs(b))) big.push([k, a, b]); } return { n, same, big }; };
-  const report = { files: [] }; let tot = 0, totSame = 0, totBig = 0, totNW = 0, totNWsame = 0, totNWbig = 0;
+  const walk = (a, b, path, acc) => { if (a && typeof a === 'object') { for (const k of Object.keys(a)) if (b && k in b) walk(a[k], b[k], path + '.' + k, acc); } else if (typeof a === 'number' && typeof b === 'number') { acc.n++; if (a === b) acc.same++; else if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(a), Math.abs(b))) acc.big.push([path, a, b]); } };
+  const all = { n: 0, same: 0, big: [] };
+  for (const f of idx) walk({ v: res.native[f].viz, p: res.native[f].peaks, h: res.native[f].harmonics, o: res.native[f].onsets }, { v: res.wasm[f].viz, p: res.wasm[f].peaks, h: res.wasm[f].harmonics, o: res.wasm[f].onsets }, f, all);
+  const report = { files: [], chart_and_list_numbers: { numbers: all.n, identical: all.same, beyond_rounding: all.big.length, examples: all.big.slice(0, 20) } }; let tot = 0, totSame = 0, totBig = 0, totNW = 0, totNWsame = 0, totNWbig = 0;
   for (const f of idx) {
     const host = existsSync('build/psl_cli') ? JSON.parse(execFileSync('build/psl_cli', ['analyze', 'samples/audio/' + f], { maxBuffer: 64e6 }).toString()) : null;
     const N = flat(res.native[f]), W = flat(res.wasm[f]);
@@ -61,25 +67,26 @@ await step('engine consistency', async () => {
   report.summary = { native_vs_wasm: { numbers: totNW, identical: totNWsame, beyond_rounding: totNWbig }, native_vs_host: { numbers: tot, identical: totSame, beyond_rounding: totBig } };
   writeFileSync(`${OUT}/engine-consistency.json`, JSON.stringify(report, null, 1));
   check(`Android native engine (${res.native[idx[0]].engine.build}) and WebAssembly agree on ${idx.length} files: ${totNWsame} of ${totNW} feature values identical, ${totNWbig} beyond rounding`, totNWbig === 0, JSON.stringify(report.files.filter((x) => x.native_vs_wasm.big.length).slice(0, 3).map((x) => [x.file, x.native_vs_wasm.big.slice(0, 3)])));
+  check(`Android native and WebAssembly chart data, peaks, harmonics and onsets: ${all.same} of ${all.n} numbers identical, ${all.big.length} beyond rounding`, all.big.length === 0, JSON.stringify(all.big.slice(0, 3)));
   check(`Android native engine and the host build agree: ${totSame} of ${tot} identical, ${totBig} beyond rounding`, tot > 0 && totBig === 0, JSON.stringify(report.files.filter((x) => x.native_vs_host && x.native_vs_host.big.length).slice(0, 3).map((x) => [x.file, x.native_vs_host.big.slice(0, 3)])));
 });
 
 // ---- Live with the native microphone
 await step('live', async () => {
   await nav('live');
-  await page.click('#view-live button:has-text("Start")');
+  await tap('#view-live button:has-text("Start")');
   await page.waitForTimeout(5000);
   const big = await page.textContent('#view-live .big-readout .value');
   const mic = await page.textContent('#view-live .card:has(h2:text("Microphone")) p');
   shot('02_live_running');
   check(`native microphone runs and reports its configuration: ${mic}`, /AudioRecord/.test(mic) && /Hz/.test(mic), big);
-  check(`live level updates (${big})`, big && big.trim() !== '—' || /−∞|-inf/i.test(big), big);
+  check(`live level updates (${big})`, !!big && big.trim() !== '—', big);
   for (const v of ['spectrum', 'waveform', 'level']) { await page.selectOption('#view-live .chart-head select', v); await page.waitForTimeout(900); shot('03_live_' + v); }
   await page.selectOption('#view-live .chart-head select', 'spectrogram');
-  await page.click('#view-live button[aria-label="Stop"]');
+  await tap('#view-live button[aria-label="Stop"]');
   // record
-  await page.click('#view-live button.rec'); await page.click('#view-live button:has-text("Start")'); await page.waitForTimeout(3500);
-  await page.click('#view-live button[aria-label="Stop"]');
+  await tap('#view-live button.rec'); await tap('#view-live button:has-text("Start")'); await page.waitForTimeout(3500);
+  await tap('#view-live button[aria-label="Stop"]');
   await page.waitForFunction(() => location.hash === '#file', null, { timeout: 20000 });
   await page.waitForSelector('#view-file .kv', { timeout: 30000 });
   const opt = await page.textContent('#view-file select[aria-label="Open file"]');
@@ -95,8 +102,8 @@ await step('files', async () => {
   const kinds = await page.$$eval('#view-file select[aria-label="Chart"] option', (o) => o.map((x) => x.value));
   for (const k of ['spectrogram', 'spectrum', 'bands', 'stereo', 'pitch']) { await page.selectOption('#view-file select[aria-label="Chart"]', k); await page.waitForTimeout(600); shot('05_chart_' + k); }
   check(`stereo WAV analysed, ${kinds.length} chart kinds`, kinds.length >= 12);
-  await page.click('#view-file button[aria-label="Export and more"]'); await page.click('.menu button:has-text("CSV")'); await page.waitForTimeout(1500);
-  await page.click('#view-file button[aria-label="Export and more"]'); await page.click('.menu button:has-text("JSON")'); await page.waitForTimeout(1500);
+  await tap('#view-file button[aria-label="Export and more"]'); await page.click('.menu button:has-text("CSV")'); await page.waitForTimeout(1500);
+  await tap('#view-file button[aria-label="Export and more"]'); await page.click('.menu button:has-text("JSON")'); await page.waitForTimeout(1500);
   const t = await page.evaluate(() => [...document.querySelectorAll('.toast')].map((x) => x.textContent).join(' | '));
   check(`analysis CSV and JSON saved (${t})`, /Download\/SoundLab/.test(t), t);
   await page.evaluate(() => window.scrollTo(0, 600)); shot('06_results');
@@ -121,8 +128,8 @@ await step('lab', async () => {
     check(`statistics "${a}" on the device`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
     await page.locator('#view-lab canvas').first().scrollIntoViewIfNeeded(); shot('08_stats_' + a);
   }
-  await page.click('#view-lab button:has-text("HTML report")'); await page.waitForTimeout(6000);
-  await page.click('#view-lab button:has-text("Dataset CSV")'); await page.waitForTimeout(2000);
+  await tap('#view-lab button:has-text("HTML report")'); await page.waitForTimeout(6000);
+  await tap('#view-lab button:has-text("Dataset CSV")'); await page.waitForTimeout(2000);
 });
 
 await step('knowledge and settings', async () => {
@@ -138,12 +145,12 @@ await step('knowledge and settings', async () => {
 
 await step('benchmark', async () => {
   await nav('settings');
-  await page.click('#view-settings button:has-text("benchmark")');
+  await tap('#view-settings button:has-text("benchmark")');
   await page.waitForSelector('#view-settings button:has-text("Save benchmark")', { timeout: 600000 });
   const table = await page.$$eval('#view-settings .table-wrap table tr', (tr) => tr.map((r) => [...r.children].map((c) => c.textContent)));
   log.benchmark_table = table;
   check('native and WebAssembly benchmark measured on this device', table.length > 5 && table[0].length === 3, JSON.stringify(table.slice(0, 4)));
-  await page.click('#view-settings button:has-text("Save benchmark")'); await page.waitForTimeout(1500);
+  await tap('#view-settings button:has-text("Save benchmark")'); await page.waitForTimeout(1500);
   await page.locator('#view-settings .table-wrap').scrollIntoViewIfNeeded(); shot('14_benchmark');
 });
 

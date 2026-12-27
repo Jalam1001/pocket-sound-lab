@@ -5,6 +5,7 @@ const eng = await createEngine(await (await fetch(new URL('../engine/psl.wasm', 
   (f) => postMessage({ type: 'progress', id: current, f }));
 postMessage({ type: 'ready', version: eng.call(OP.VERSION) });
 self.onmessage = (ev) => {
+  if (ev.data && ev.data.type === 'mem') { postMessage({ type: 'mem', id: ev.data.id, bytes: eng.memoryBytes() }); return; }
   const { id, op, handle, args, data } = ev.data;
   current = id;
   try {

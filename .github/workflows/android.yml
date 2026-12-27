@@ -1,7 +1,9 @@
 name: android
 # Builds the signed APK (shared C engine compiled with the NDK for four ABIs),
 # then installs and drives it on Android emulators: phones on Android 8, 10,
-# 14 and 15, and a tablet on Android 14. Evidence goes to the ci-evidence
+# 11, 14 and 15, and a tablet on Android 14. (The Android 8 and 10 emulator
+# images ship no WebView or one older than version 80, so there only install,
+# launch and the WebView message can be checked.) Evidence goes to the ci-evidence
 # branch under android/<run number>/. When every emulator run passes, the
 # tested APK is committed to apk/ so that a release ships exactly that file.
 on:
@@ -44,6 +46,7 @@ jobs:
         include:
           - { name: phone-api26, api: 26, target: default, profile: pixel_6 }
           - { name: phone-api29, api: 29, target: default, profile: pixel_6 }
+          - { name: phone-api30, api: 30, target: google_apis, profile: pixel_6 }
           - { name: phone-api34, api: 34, target: google_apis, profile: pixel_6 }
           - { name: phone-api35, api: 35, target: google_apis, profile: pixel_6 }
           - { name: tablet-api34, api: 34, target: google_apis, profile: pixel_tablet }

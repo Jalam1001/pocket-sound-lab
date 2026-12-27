@@ -150,9 +150,11 @@ async function runBench() {
     r.roundtrip_10s_ms = performance.now() - t2; r.result_json_kb = JSON.stringify(an).length / 1024; tick();
     r.wall_ms = performance.now() - w0;
     const p1 = perf();
-    if (p1.cpu_ms != null && p0.cpu_ms != null) { r.process_cpu_ms = p1.cpu_ms - p0.cpu_ms; r.cpu_utilisation_pct = r.process_cpu_ms / r.wall_ms * 100; }
-    if (p1.native_heap_mb != null) r.native_heap_mb = p1.native_heap_mb;
-    if (p1.java_heap_mb != null) r.java_heap_mb = p1.java_heap_mb;
+    // On Android the app process runs the native engine; WebAssembly runs in the
+    // WebView's own renderer process, whose CPU time the app cannot read.
+    if (k === 'native' && p1.cpu_ms != null && p0.cpu_ms != null) { r.process_cpu_ms = p1.cpu_ms - p0.cpu_ms; r.cpu_utilisation_pct = r.process_cpu_ms / r.wall_ms * 100; }
+    if (k === 'native' && p1.native_heap_mb != null) r.native_heap_mb = p1.native_heap_mb;
+    if (k === 'wasm' && eng.memoryBytes) { const m = await eng.memoryBytes(); if (m) r.wasm_memory_mb = m / 1048576; }
     if (p1.js_heap_mb != null) r.js_heap_mb = p1.js_heap_mb;
     if (p1.charge_uah != null && p0.charge_uah != null) r.battery_charge_used_uah = p0.charge_uah - p1.charge_uah;
     if (p1.battery_pct != null) r.battery_pct_after = p1.battery_pct;
@@ -161,10 +163,10 @@ async function runBench() {
   S.eng = getEngine(S.settings.engine);
   const rowsDef = [['analysis_60s_ms', 'Decode and analyse 60 s of 48 kHz audio (ms)'], ['batch_ms', `Batch: ${demo.length} demonstration files (ms)`], ['live_60s_ms', 'Live analysis of 60 s of audio (ms)'], ['mp3_decode_4s_ms', 'Decode a 4 s MP3 (ms)'],
     ['fft4096_us', 'One 4096-point FFT (µs)'], ['corr_200x20_ms', 'Correlation matrix, 200 × 20 (ms)'], ['roundtrip_10s_ms', 'Analyse 10 s including results to screen (ms)'], ['process_cpu_ms', 'Process CPU time (ms)'], ['cpu_utilisation_pct', 'CPU use during the test (% of one core)'],
-    ['native_heap_mb', 'Native memory in use after (MB)'], ['js_heap_mb', 'JavaScript memory in use after (MB)'], ['battery_charge_used_uah', 'Battery charge used (µAh)'], ['analysis_checksum', 'Result check (equal = same results)']];
+    ['native_heap_mb', 'Native engine memory in use after (MB)'], ['wasm_memory_mb', 'WebAssembly engine memory (MB)'], ['js_heap_mb', 'JavaScript memory in use after (MB)'], ['battery_charge_used_uah', 'Battery charge used (µAh)'], ['analysis_checksum', 'Size of the 60 s result (characters)']];
   const tb = h('table', { class: 'data' }, h('thead', {}, h('tr', {}, h('th', {}, 'Measure'), ...results.map((r) => h('th', {}, r.engine)))),
     h('tbody', {}, ...rowsDef.filter(([k]) => results.some((r) => Number.isFinite(r[k]))).map(([k, l]) => h('tr', {}, h('td', {}, l), ...results.map((r) => h('td', { class: 'n' }, Number.isFinite(r[k]) ? r[k].toFixed(k === 'analysis_checksum' ? 0 : 2) : '—'))))));
-  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times. Battery figures need a phone that reports its charge counter, and a short test uses very little.';
+  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times. Battery figures need a phone that reports its charge counter, and a short test uses very little. CPU time is shown for the native engine only: WebAssembly runs in the browser engine's own process, which the app cannot measure.';
   bar.parentElement.remove();
   el.bench.append(h('div', { class: 'table-wrap' }, tb), h('button', { class: 'btn', onclick: () => saveFile(`benchmark_${stamp()}.json`, 'application/json', JSON.stringify({ app: APP_VERSION, measured_at: new Date().toISOString(), device: info, results }, null, 1)) }, 'Save benchmark as JSON'));
 }
