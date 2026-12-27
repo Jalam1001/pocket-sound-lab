@@ -9,7 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   engine:
     runs-on: ubuntu-24.04
