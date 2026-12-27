@@ -6,6 +6,8 @@ two documents comes from a results file, which is named next to it."""
 import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "evidence")
+CI = sys.argv[2] if len(sys.argv) > 2 else "latest"      # run folder under ci/
+AN = sys.argv[3] if len(sys.argv) > 3 else "latest"      # run folder under android/
 J = lambda p: json.load(open(p, encoding="utf-8"))
 def first(*paths):
     for p in paths:
@@ -14,13 +16,13 @@ def first(*paths):
     return None
 
 # ---------------- validation ----------------
-vn = J(first(f"{EV}/ci/latest/engine-results/validation-native-ci.json"))
-vw = J(first(f"{EV}/ci/latest/engine-results/validation-wasm-ci.json"))
-cmp = J(first(f"{EV}/ci/latest/engine-results/compare-native-ci-wasm-ci.json"))
-web = J(first(f"{EV}/ci/latest/web-e2e/e2e-results.json"))
-refs = J(first(f"{EV}/ci/latest/references/references.json"))
+vn = J(first(f"{EV}/ci/{CI}/engine-results/validation-native-ci.json"))
+vw = J(first(f"{EV}/ci/{CI}/engine-results/validation-wasm-ci.json"))
+cmp = J(first(f"{EV}/ci/{CI}/engine-results/compare-native-ci-wasm-ci.json"))
+web = J(first(f"{EV}/ci/{CI}/web-e2e/e2e-results.json"))
+refs = J(first(f"{EV}/ci/{CI}/references/references.json"))
 emu = {}
-for d in sorted(glob.glob(f"{EV}/android/latest/emu-*/*/")):
+for d in sorted(glob.glob(f"{EV}/android/{AN}/emu-*/*/")):
     name = os.path.basename(os.path.dirname(d))
     e = dict(name=name, results=open(d + "results.txt").read() if os.path.exists(d + "results.txt") else "", env=open(d + "environment.txt").read() if os.path.exists(d + "environment.txt") else "")
     if os.path.exists(d + "engine-consistency.json"): e["consistency"] = J(d + "engine-consistency.json")
@@ -46,7 +48,9 @@ if emu:
           "| Emulator | Files | Feature values: native = WebAssembly | Chart data, peaks, onsets: native = WebAssembly | Native = host build |", "|---|---|---|---|---|"]
     for n, e in emu.items():
         c = e.get("consistency")
-        if not c: L.append(f"| {n} | — | not run (WebView too old or missing, see below) | | |"); continue
+        if not c:
+            why = "not run: WebView too old or missing, see below" if "older than version 80" in e["results"] or "no WebView" in e["results"] else "not completed in this run (see the emulator results below)"
+            L.append(f"| {n} | — | {why} | | |"); continue
         s = c["summary"]; ch = c.get("chart_and_list_numbers", {})
         L.append(f"| {n} | {len(c['files'])} | {s['native_vs_wasm']['identical']} of {s['native_vs_wasm']['numbers']} identical, {s['native_vs_wasm']['beyond_rounding']} beyond rounding | " + (f"{ch['identical']:,} of {ch['numbers']:,} identical, {ch['beyond_rounding']} beyond rounding" if ch else "—") + f" | {s['native_vs_host']['identical']} of {s['native_vs_host']['numbers']} identical, {s['native_vs_host']['beyond_rounding']} beyond rounding |")
 L += ["", "## Statistical validation datasets", "", "Generated with fixed seeds by `tests/validate.py` into `tests/data/stats/`: known positive and negative correlations, uncorrelated variables, a monotone curved relation (Spearman 1, Pearson below 1), known regression coefficients, missing values, an outlier, a constant variable, three groups with known means, and a dataset for descriptive statistics and PCA. Each statistic was compared with SciPy (pearsonr, spearmanr, linregress, ttest_ind with unequal variances, mannwhitneyu, f_oneway, kruskal, levene with median centre, describe, linalg.eigh) and with the false-discovery-rate and Holm adjustments.", "",
@@ -60,7 +64,7 @@ L += ["", "## Android emulator tests", ""]
 for n, e in emu.items():
     L += [f"### {n}", "", "```", e["env"].strip(), "```", ""]
     for line in e["results"].splitlines():
-        if line.startswith(("PASS", "FAIL", "NOTE")): L.append("- " + re.sub(r"\s+", " ", line, 1).replace(" · ", ": ", 1)[:400])
+        if line.startswith(("PASS", "FAIL", "NOTE")): L.append("- " + re.sub(r"\s+", " ", line, count=1).replace(" · ", ": ", 1)[:400])
     L.append("")
 L += ["## Tolerances and every check", "", "Tolerances are stated per check: absolute (±) or relative (%). The full list from the native run:", "", "| Result | Area | Check | Expected | Actual | Tolerance | Reference |", "|---|---|---|---|---|---|---|"]
 for c in vn["checks"]:
@@ -71,7 +75,7 @@ L += ["", "## Not tested", "", "- Real phones and tablets: not tested by the dev
 open(os.path.join(ROOT, "docs", "VALIDATION.md"), "w").write("\n".join(L) + "\n")
 
 # ---------------- benchmarks ----------------
-hb = J(first(f"{EV}/ci/latest/engine-results/benchmark-host-ci-runner.json"))
+hb = J(first(f"{EV}/ci/{CI}/engine-results/benchmark-host-ci-runner.json"))
 B = ["# Native C and WebAssembly: comparative study", "",
      "Both builds compile the same C sources with the same flags. Every figure below was measured; the result files are named with each table. Timings on emulators and shared CI machines are indicative only: they vary between runs, and real phones will differ. Real-phone measurements are not yet available (see the end).", "",
      "## 1. Numerical accuracy and consistency", "", "See VALIDATION.md: both builds pass the same validation checks, and their outputs match bit for bit except for last-digit rounding of values that are practically zero.", "",

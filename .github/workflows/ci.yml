@@ -65,7 +65,7 @@ jobs:
         with: { name: web-e2e, path: evidence/web/ }
   evidence:
     needs: [engine, references, web-e2e]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

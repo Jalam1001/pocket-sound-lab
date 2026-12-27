@@ -156,10 +156,10 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     for (const a of ['corr', 'scatter', 'groups', 'pca', 'describe']) {
       await ana.selectOption(a); await page.waitForTimeout(1500);
       const bad = await page.locator('#view-lab .notice.bad').count();
-      const shown = (await page.textContent('#view-lab')).includes(EXPECT[a]);
-      check(`${dev}: statistics "${a}" shows its result (${EXPECT[a]})`, shown);
+      const shown = await page.waitForFunction((t) => document.querySelector('#view-lab').textContent.includes(t), EXPECT[a], { timeout: 60000 }).then(() => true, () => false);
+      check(`${dev}: statistics "${a}" shows its result (${EXPECT[a]})`, shown, shown ? '' : (await page.locator('#view-lab .notice').allTextContents()).join(' | ').slice(0, 600) + ' || controls: ' + ((await page.locator('#view-lab button:has-text("Variables")').allTextContents()).join(',')));
       check(`${dev}: statistics "${a}" ran without error`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
-      await shot('14_stats_' + a);
+      await page.locator('#view-lab h2').last().scrollIntoViewIfNeeded().catch(() => {}); await shot('14_stats_' + a);
     }
     const rep = await dl(() => page.click('#view-lab button:has-text("HTML report")'), 'report.html');
     const html = readFileSync(rep, 'utf8');
@@ -186,6 +186,12 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     const txt = await page.textContent('#view-lab');
     check(`${dev}: CSV of ratings imported as a variable`, /Pleasantness/.test(txt));
     await shot('19_after_import');
+    await page.setInputFiles('#view-lab input[type=file][accept*="csv"]', 'samples/datasets/human-responses-template.csv');
+    await page.waitForTimeout(600);
+    const prim2 = page.locator('.sheet button.primary'); if (await prim2.count()) await prim2.click();
+    const toastTxt = await page.locator('.toast').last().textContent({ timeout: 5000 }).catch(() => '');
+    await page.waitForTimeout(1200);
+    check(`${dev}: sample template samples/datasets/human-responses-template.csv imports (${toastTxt.trim()})`, /Imported 20 rows/.test(toastTxt) && /heart_rate_bpm/.test(await page.textContent('#view-lab')), toastTxt);
   });
 
   // ---- Projects ----

@@ -24,4 +24,4 @@ jobs:
           git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
           if git rev-parse --verify ci-evidence >/dev/null 2>&1; then git switch ci-evidence; else git switch --orphan ci-evidence; git rm -rf --quiet . || true; fi
           rm -rf mockups && cp -r /tmp/ev/mockups mockups
-          git add mockups && git commit -qm "Mock-up pictures for ${GITHUB_SHA}" && git push origin ci-evidence
+          git add mockups; if git diff --cached --quiet; then echo "Pictures unchanged"; else git commit -qm "Mock-up pictures for ${GITHUB_SHA}" && git push origin ci-evidence; fi
