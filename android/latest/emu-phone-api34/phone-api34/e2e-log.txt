@@ -4,10 +4,10 @@ PASS  Android native and WebAssembly chart data, peaks, harmonics and onsets: 22
 PASS  Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding · []
 PASS  native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source. · −78.1
 PASS  live level updates (−78.1) · −78.1
-PASS  recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-37.wav · 0:04.8 · mono 48.0 kHz)
+PASS  recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-29-45.wav · 0:06.7 · mono 48.0 kHz)
 PASS  stereo WAV analysed, 13 chart kinds
-PASS  analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json) · Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json
-PASS  demonstration study: 20 recordings analysed with the native engine in 39.1 s (20 rows)
+PASS  analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json) · Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json
+PASS  demonstration study: 20 recordings analysed with the native engine in 60.4 s (20 rows)
 PASS  statistics "corr" shows its result (All pairs, strongest first)
 PASS  statistics "corr" on the device
 PASS  statistics "scatter" shows its result (Linear regression)
@@ -19,6 +19,6 @@ PASS  statistics "pca" on the device
 PASS  statistics "describe" shows its result (Descriptive statistics)
 PASS  statistics "describe" on the device
 PASS  knowledge search on the device
-PASS  native and WebAssembly benchmark measured on this device · [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1553.80","2568.70"],["Batch: 20 demonstration files (ms)","2582.60","3475.80"],["Live analysis of 6
+PASS  native and WebAssembly benchmark measured on this device · [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1860.08","3016.80"],["Batch: 20 demonstration files (ms)","2995.40","4047.50"],["Live analysis of 6
 NOTE  click on #view-settings button:has-text("Save benchmark") not delivered (locator.click: Timeout 25000ms exceeded.); used a DOM click
 SUMMARY {"pass":22,"fail":0,"page_errors":0}

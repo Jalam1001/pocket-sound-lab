@@ -1,0 +1,4 @@
+android 8.0.0 (API 26)
+device Android SDK built for x86_64, abi x86_64
+screen Physical size: 1080x2400 density Physical density: 420
+  Current WebView package is null

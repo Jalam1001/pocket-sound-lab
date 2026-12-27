@@ -31,7 +31,7 @@
    "detail": "−78.1"
   },
   {
-   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-37.wav · 0:04.8 · mono 48.0 kHz)",
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-29-45.wav · 0:06.7 · mono 48.0 kHz)",
    "result": "PASS",
    "detail": ""
   },
@@ -41,12 +41,12 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-30-05.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 39.1 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 60.4 s (20 rows)",
    "result": "PASS",
    "detail": ""
   },
@@ -108,7 +108,7 @@
   {
    "name": "native and WebAssembly benchmark measured on this device",
    "result": "PASS",
-   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1553.80\",\"2568.70\"],[\"Batch: 20 demonstration files (ms)\",\"2582.60\",\"3475.80\"],[\"Live analysis of 60 s of audio (ms)\",\"551.06\",\"560.00\"]]"
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1860.08\",\"3016.80\"],[\"Batch: 20 demonstration files (ms)\",\"2995.40\",\"4047.50\"],[\"Live analysis of 60 s of audio (ms)\",\"459.83\",\"685.90\"]]"
   }
  ],
  "errors": [],
@@ -129,7 +129,7 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36"
  },
- "batch_seconds": 39.138,
+ "batch_seconds": 60.386,
  "benchmark_table": [
   [
    "Measure",
@@ -138,52 +138,52 @@
   ],
   [
    "Decode and analyse 60 s of 48 kHz audio (ms)",
-   "1553.80",
-   "2568.70"
+   "1860.08",
+   "3016.80"
   ],
   [
    "Batch: 20 demonstration files (ms)",
-   "2582.60",
-   "3475.80"
+   "2995.40",
+   "4047.50"
   ],
   [
    "Live analysis of 60 s of audio (ms)",
-   "551.06",
-   "560.00"
+   "459.83",
+   "685.90"
   ],
   [
    "Decode a 4 s MP3 (ms)",
-   "10.21",
-   "15.28"
+   "14.00",
+   "15.75"
   ],
   [
    "One 4096-point FFT (µs)",
-   "142.97",
-   "177.64"
+   "201.12",
+   "220.36"
   ],
   [
    "Correlation matrix, 200 × 20 (ms)",
-   "9.11",
-   "10.06"
+   "2.06",
+   "13.82"
   ],
   [
    "Analyse 10 s including results to screen (ms)",
-   "674.60",
-   "902.00"
+   "960.80",
+   "1124.10"
   ],
   [
    "Process CPU time (ms)",
-   "5830.00",
+   "6709.00",
    "—"
   ],
   [
    "CPU use during the test (% of one core)",
-   "77.76",
+   "74.73",
    "—"
   ],
   [
    "Native engine memory in use after (MB)",
-   "23.49",
+   "23.59",
    "—"
   ],
   [

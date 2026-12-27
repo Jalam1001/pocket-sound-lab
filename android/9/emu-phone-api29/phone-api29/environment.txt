@@ -1,0 +1,5 @@
+android 10 (API 29)
+device Android SDK built for x86_64, abi x86_64
+screen Physical size: 1080x2400 density Physical density: 420
+  Current WebView package (name, version): (com.android.webview, 74.0.3729.185)
+    Valid package com.android.webview (versionName: 74.0.3729.185, versionCode: 373018565, targetSdkVersion: 29) is  installed/enabled for all users

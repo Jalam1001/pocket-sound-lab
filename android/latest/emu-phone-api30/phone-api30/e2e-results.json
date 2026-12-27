@@ -6,22 +6,32 @@
    "detail": ""
   },
   {
-   "name": "engine consistency",
-   "result": "FAIL",
-   "detail": "page.evaluate: TypeError: wasm function signature contains illegal type"
+   "name": "Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
   },
   {
    "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
    "result": "PASS",
-   "detail": "−84.2"
+   "detail": "−87.0"
   },
   {
-   "name": "live level updates (−84.2)",
+   "name": "live level updates (−87.0)",
    "result": "PASS",
-   "detail": "−84.2"
+   "detail": "−87.0"
   },
   {
-   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-20.wav · 0:05.1 · mono 48.0 kHz)",
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-29-26.wav · 0:04.2 · mono 48.0 kHz)",
    "result": "PASS",
    "detail": ""
   },
@@ -31,12 +41,12 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-40.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-29-41.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-40.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-29-41.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 30.2 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 23.5 s (41 rows)",
    "result": "PASS",
    "detail": ""
   },
@@ -96,14 +106,12 @@
    "detail": ""
   },
   {
-   "name": "benchmark",
-   "result": "FAIL",
-   "detail": "page.waitForSelector: Timeout 600000ms exceeded."
+   "name": "native and WebAssembly benchmark measured on this device",
+   "result": "PASS",
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly (no worker)\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1725.71\",\"5547.90\"],[\"Batch: 20 demonstration files (ms)\",\"2957.40\",\"6478.90\"],[\"Live analysis of 60 s of audio (ms)\",\"420.53\",\"1112.20\"]]"
   }
  ],
- "errors": [
-  "pageerror: wasm function signature contains illegal type"
- ],
+ "errors": [],
  "device": {
   "kind": "native",
   "dev": {
@@ -121,10 +129,82 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36"
  },
- "batch_seconds": 30.218,
+ "batch_seconds": 23.523,
+ "benchmark_table": [
+  [
+   "Measure",
+   "Native C (Android NDK)",
+   "WebAssembly (no worker)"
+  ],
+  [
+   "Decode and analyse 60 s of 48 kHz audio (ms)",
+   "1725.71",
+   "5547.90"
+  ],
+  [
+   "Batch: 20 demonstration files (ms)",
+   "2957.40",
+   "6478.90"
+  ],
+  [
+   "Live analysis of 60 s of audio (ms)",
+   "420.53",
+   "1112.20"
+  ],
+  [
+   "Decode a 4 s MP3 (ms)",
+   "12.00",
+   "9.03"
+  ],
+  [
+   "One 4096-point FFT (µs)",
+   "171.46",
+   "157.94"
+  ],
+  [
+   "Correlation matrix, 200 × 20 (ms)",
+   "5.91",
+   "15.50"
+  ],
+  [
+   "Analyse 10 s including results to screen (ms)",
+   "767.00",
+   "1098.80"
+  ],
+  [
+   "Process CPU time (ms)",
+   "9368.00",
+   "—"
+  ],
+  [
+   "CPU use during the test (% of one core)",
+   "114.64",
+   "—"
+  ],
+  [
+   "Native engine memory in use after (MB)",
+   "39.19",
+   "—"
+  ],
+  [
+   "WebAssembly engine memory (MB)",
+   "—",
+   "73.31"
+  ],
+  [
+   "Battery charge used (µAh)",
+   "0.00",
+   "0.00"
+  ],
+  [
+   "Size of the 60 s result (characters)",
+   "454536",
+   "454531"
+  ]
+ ],
  "summary": {
-  "pass": 18,
-  "fail": 2,
-  "page_errors": 1
+  "pass": 22,
+  "fail": 0,
+  "page_errors": 0
  }
 }
