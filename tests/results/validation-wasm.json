@@ -5,7 +5,7 @@
   "checks": 284,
   "passed": 284,
   "failed": 0,
-  "seconds": 19.81,
+  "seconds": 17.17,
   "numpy": "2.5.3",
   "scipy": "1.18.1",
   "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",

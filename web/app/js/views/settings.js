@@ -117,40 +117,53 @@ async function wipe() {
 async function runBench() {
   el.bench.innerHTML = '';
   const kinds = engineChoices().map((c) => c[0]);
+  const N = window.PSLNative;
+  const info = N && N.deviceInfo ? JSON.parse(N.deviceInfo()) : { userAgent: navigator.userAgent, cores: navigator.hardwareConcurrency, memory_gb: navigator.deviceMemory || null };
+  const perf = () => (N && N.perfStats ? JSON.parse(N.perfStats()) : (performance.memory ? { js_heap_mb: performance.memory.usedJSHeapSize / 1048576 } : {}));
+  const line = h('p', { class: 'small' }, 'Running…'); const bar = h('i');
+  el.bench.append(line, h('div', { class: 'progress' }, bar));
+  let idx = null, mp3 = null, demo = [];
+  try {
+    idx = await (await fetch('samples/index.json')).json();
+    mp3 = new Uint8Array(await (await fetch('samples/birds_chorus.mp3')).arrayBuffer());
+    for (const f of idx.files.filter((x) => x.demo)) demo.push(new Uint8Array(await (await fetch('samples/' + f.file)).arrayBuffer()));
+  } catch (e) { line.textContent = 'Sample files missing: ' + e.message; }
+  const steps = kinds.length * 7; let done = 0; const tick = () => { bar.style.width = (++done / steps * 100).toFixed(0) + '%'; };
   const results = [];
-  const info = window.PSLNative && window.PSLNative.deviceInfo ? JSON.parse(window.PSLNative.deviceInfo()) : { userAgent: navigator.userAgent, cores: navigator.hardwareConcurrency };
-  const line = h('p', { class: 'small' }, 'Running…');
-  el.bench.append(line);
   for (const k of kinds) {
-    const eng = getEngine(k);
-    await eng.ready;
-    const r = { engine: eng.label };
-    line.textContent = `Running on ${eng.label}…`;
-    const t = performance.now();
-    const sig = await eng.call(OP.SIGNAL, 0, [4, 48000, 60, 1, 16, 0.1, 7]);
-    r.signal_ms = performance.now() - t;
-    const bytes = await eng.call(OP.GET_BYTES, sig.handle);
-    await eng.call(OP.DECODE_CLOSE, sig.handle);
-    const u8 = Uint8Array.from(atob(bytes.b64), (c) => c.charCodeAt(0));
-    let t1 = performance.now();
-    const o = await eng.call(OP.DECODE_OPEN, 0, [], u8);
-    r.open_ms = performance.now() - t1;
-    t1 = performance.now();
-    const a = await eng.call(OP.ANALYZE, o.handle, [4096, 1, 0.5, 20, 0, 0, 0, 0, 800, -60, 50, 2000, 0, 0, 512, 0]);
-    r.analysis_60s_ms = performance.now() - t1;
-    r.analysis_checksum = a.features.loudness.integrated_lufs.v;
-    await eng.call(OP.DECODE_CLOSE, o.handle);
-    const f = await eng.call(OP.BENCH, 0, [0, 4096, 2000]);
-    r.fft4096_us = f.per_rep_ms * 1000;
-    const c = await eng.call(OP.BENCH, 0, [1, 200, 20]);
-    r.corr_200x20_ms = c.per_rep_ms;
+    const eng = getEngine(k); await eng.ready;
+    const r = { engine: eng.label, kind: k }; const p0 = perf(), w0 = performance.now();
+    line.textContent = `Measuring ${eng.label}…`;
+    let o = await eng.call(OP.BENCH, 0, [0, 4096, 5000]); r.fft4096_us = o.per_rep_ms * 1000; tick();
+    o = await eng.call(OP.BENCH, 0, [1, 200, 10]); r.corr_200x20_ms = o.per_rep_ms; tick();
+    o = await eng.call(OP.BENCH, 0, [2, 60, 1]); r.analysis_60s_ms = o.per_rep_ms; r.analysis_checksum = o.checksum; tick();
+    o = await eng.call(OP.BENCH, 0, [3, 60, 1]); r.live_60s_ms = o.per_rep_ms; tick();
+    if (mp3) { o = await eng.call(OP.BENCH, 0, [4, 0, 50], mp3); r.mp3_decode_4s_ms = o.per_rep_ms; } tick();
+    if (demo.length) {
+      const t = performance.now();
+      for (const b of demo) { const d = await eng.call(OP.DECODE_OPEN, 0, [], b); await eng.call(OP.ANALYZE, d.handle, []); await eng.call(OP.DECODE_CLOSE, d.handle); }
+      r.batch_ms = performance.now() - t; r.batch_files = demo.length;
+    } tick();
+    // whole round trip of one analysis through the app's bridge (includes copying results to the interface)
+    const t2 = performance.now(); const sig = await eng.call(OP.SIGNAL, 0, [4, 48000, 10, 1, 16, 0.1, 7]); const an = await eng.call(OP.ANALYZE, sig.handle, []); await eng.call(OP.DECODE_CLOSE, sig.handle);
+    r.roundtrip_10s_ms = performance.now() - t2; r.result_json_kb = JSON.stringify(an).length / 1024; tick();
+    r.wall_ms = performance.now() - w0;
+    const p1 = perf();
+    if (p1.cpu_ms != null && p0.cpu_ms != null) { r.process_cpu_ms = p1.cpu_ms - p0.cpu_ms; r.cpu_utilisation_pct = r.process_cpu_ms / r.wall_ms * 100; }
+    if (p1.native_heap_mb != null) r.native_heap_mb = p1.native_heap_mb;
+    if (p1.java_heap_mb != null) r.java_heap_mb = p1.java_heap_mb;
+    if (p1.js_heap_mb != null) r.js_heap_mb = p1.js_heap_mb;
+    if (p1.charge_uah != null && p0.charge_uah != null) r.battery_charge_used_uah = p0.charge_uah - p1.charge_uah;
+    if (p1.battery_pct != null) r.battery_pct_after = p1.battery_pct;
     results.push(r);
   }
-  getEngine(S.settings.engine);
   S.eng = getEngine(S.settings.engine);
+  const rowsDef = [['analysis_60s_ms', 'Decode and analyse 60 s of 48 kHz audio (ms)'], ['batch_ms', `Batch: ${demo.length} demonstration files (ms)`], ['live_60s_ms', 'Live analysis of 60 s of audio (ms)'], ['mp3_decode_4s_ms', 'Decode a 4 s MP3 (ms)'],
+    ['fft4096_us', 'One 4096-point FFT (µs)'], ['corr_200x20_ms', 'Correlation matrix, 200 × 20 (ms)'], ['roundtrip_10s_ms', 'Analyse 10 s including results to screen (ms)'], ['process_cpu_ms', 'Process CPU time (ms)'], ['cpu_utilisation_pct', 'CPU use during the test (% of one core)'],
+    ['native_heap_mb', 'Native memory in use after (MB)'], ['js_heap_mb', 'JavaScript memory in use after (MB)'], ['battery_charge_used_uah', 'Battery charge used (µAh)'], ['analysis_checksum', 'Result check (equal = same results)']];
   const tb = h('table', { class: 'data' }, h('thead', {}, h('tr', {}, h('th', {}, 'Measure'), ...results.map((r) => h('th', {}, r.engine)))),
-    h('tbody', {}, ...[['analysis_60s_ms', 'Analyse 60 s of 48 kHz audio (ms)'], ['open_ms', 'Open 5.8 MB WAV (ms)'], ['fft4096_us', 'One 4096-point FFT (µs)'], ['corr_200x20_ms', 'Correlation matrix, 200 × 20 (ms)'], ['analysis_checksum', 'Integrated loudness (check, LUFS)']]
-      .map(([k, l]) => h('tr', {}, h('td', {}, l), ...results.map((r) => h('td', { class: 'n' }, Number.isFinite(r[k]) ? r[k].toFixed(k === 'analysis_checksum' ? 4 : 2) : '—'))))));
-  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times.';
+    h('tbody', {}, ...rowsDef.filter(([k]) => results.some((r) => Number.isFinite(r[k]))).map(([k, l]) => h('tr', {}, h('td', {}, l), ...results.map((r) => h('td', { class: 'n' }, Number.isFinite(r[k]) ? r[k].toFixed(k === 'analysis_checksum' ? 0 : 2) : '—'))))));
+  line.textContent = 'Measured on this device just now. Timings vary between runs; repeat a few times. Battery figures need a phone that reports its charge counter, and a short test uses very little.';
+  bar.parentElement.remove();
   el.bench.append(h('div', { class: 'table-wrap' }, tb), h('button', { class: 'btn', onclick: () => saveFile(`benchmark_${stamp()}.json`, 'application/json', JSON.stringify({ app: APP_VERSION, measured_at: new Date().toISOString(), device: info, results }, null, 1)) }, 'Save benchmark as JSON'));
 }

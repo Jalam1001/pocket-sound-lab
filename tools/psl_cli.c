@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
 static uint8_t *slurp(const char *f, size_t *n) {
   FILE *fp = fopen(f, "rb"); if (!fp) { perror(f); exit(2); }
   fseek(fp, 0, SEEK_END); long l = ftell(fp); fseek(fp, 0, SEEK_SET);
@@ -31,6 +32,28 @@ int main(int argc, char **argv) {
     for (int i = 3; i < argc && na < 64; i++) a[na++] = atof(argv[i]);
     o = psl_dispatch(PSL_OP_ANALYZE, h, a, na, NULL, 0);
     puts(o); psl_free(o); return 0;
+  }
+  if (!strcmp(cmd, "decodebench")) { /* decodebench FILE REPS */
+    size_t n; uint8_t *b = slurp(argv[2], &n); double a[3] = { 4, 0, argc > 3 ? atof(argv[3]) : 10 };
+    char *o = psl_dispatch(PSL_OP_BENCH, 0, a, 3, b, n); puts(o); psl_free(o); free(b); return 0;
+  }
+  if (!strcmp(cmd, "batch")) { /* batch FILE... : open + analyse each file in this process, report times */
+    struct timespec a0, a1, a2; double dec = 0, ana = 0;
+    printf("{\"ok\":true,\"files\":[");
+    for (int i = 2; i < argc; i++) {
+      size_t n; uint8_t *b = slurp(argv[i], &n);
+      clock_gettime(CLOCK_MONOTONIC, &a0);
+      char *o = psl_dispatch(PSL_OP_DECODE_OPEN, 0, NULL, 0, b, n); free(b);
+      int64_t h = handle_of(o); psl_free(o);
+      clock_gettime(CLOCK_MONOTONIC, &a1);
+      o = psl_dispatch(PSL_OP_ANALYZE, h, NULL, 0, NULL, 0); size_t L = strlen(o); psl_free(o);
+      clock_gettime(CLOCK_MONOTONIC, &a2);
+      o = psl_dispatch(PSL_OP_DECODE_CLOSE, h, NULL, 0, NULL, 0); psl_free(o);
+      double d1 = (a1.tv_sec - a0.tv_sec) * 1e3 + (a1.tv_nsec - a0.tv_nsec) / 1e6, d2 = (a2.tv_sec - a1.tv_sec) * 1e3 + (a2.tv_nsec - a1.tv_nsec) / 1e6;
+      dec += d1; ana += d2;
+      printf("%s{\"file\":\"%s\",\"open_ms\":%.3f,\"analyze_ms\":%.3f,\"json_bytes\":%zu}", i > 2 ? "," : "", argv[i], d1, d2, L);
+    }
+    printf("],\"open_ms\":%.3f,\"analyze_ms\":%.3f}\n", dec, ana); return 0;
   }
   if (!strcmp(cmd, "gen")) {
     double a[64]; int na = 0;

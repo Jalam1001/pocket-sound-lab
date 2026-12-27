@@ -80,7 +80,8 @@ async function boot() {
   mods.forEach((m, i) => { S.views[ids[i]] = m; m.init($('#view-' + ids[i])); });
   const start = (location.hash || '').slice(1);
   go(TITLES[start] ? start : 'live');
-  if ('serviceWorker' in navigator && !isAndroidApp && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && !isAndroidApp && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.__psl = { S, go };
   document.body.dataset.ready = '1';
 }
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (TITLES[v] && v !== S.current) go(v); });

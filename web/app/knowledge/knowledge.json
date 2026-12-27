@@ -1,0 +1,1325 @@
+{
+ "version": "1.0.0",
+ "built": "2026-12-27",
+ "note": "Plain-language summaries written for Pocket Sound Lab. Evidence labels: established, preliminary, hypothesis. Every reference has a DOI or official URL.",
+ "domains": [
+  {
+   "id": "physics",
+   "title": "Physics of sound",
+   "intro": "What sound is and how it is measured and turned into numbers.",
+   "topics": [
+    {
+     "id": "waves",
+     "title": "Acoustic waves, frequency and wavelength",
+     "evidence": "established",
+     "summary": "Sound is a pressure wave travelling through air at about 343 m/s at 20 °C. Frequency is how many cycles pass each second; wavelength is speed divided by frequency.",
+     "body": [
+      "A vibrating object pushes and pulls on the air, creating small rises and falls in pressure that travel outwards. In air at 20 °C the speed is about 343 metres per second, so a 343 Hz tone has a wavelength of about 1 m, and a 20 kHz tone about 1.7 cm.",
+      "Human hearing is usually given as 20 Hz to 20 kHz for young adults, with the upper limit falling with age. Amplitude is the size of the pressure change; it is measured in pascals (Pa)."
+     ],
+     "refs": [
+      "rossing2014"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "decibels",
+     "title": "Sound pressure and decibels",
+     "evidence": "established",
+     "summary": "Decibels compare a quantity to a reference on a logarithmic scale. Sound pressure level uses 20 µPa as its reference; digital levels (dBFS) use the largest value a file can hold.",
+     "body": [
+      "Sound pressure level is L = 20·log10(p / p0) with p0 = 20 µPa, roughly the quietest 1 kHz tone a young listener can hear. A tenfold rise in pressure adds 20 dB; doubling the energy adds about 3 dB.",
+      "A digital recording stores numbers, not pascals. Its levels are given in dBFS, relative to full scale. Turning dBFS into dB SPL needs calibration with a known sound, because the conversion depends on the microphone, its settings and the phone.",
+      "In this app RMS levels use 20·log10(RMS), so a full-scale sine wave reads −3.01 dBFS. Some meters add 3 dB so that a full-scale sine reads 0 dBFS (AES17 convention); the documentation states which convention every number uses."
+     ],
+     "refs": [
+      "rossing2014",
+      "iec61672"
+     ],
+     "in_app": "levels.rms_dbfs"
+    },
+    {
+     "id": "harmonics",
+     "title": "Harmonics, timbre and resonance",
+     "evidence": "established",
+     "summary": "Most pitched sounds contain a fundamental frequency and harmonics at whole-number multiples of it. Their relative strengths are a large part of what makes instruments and voices sound different.",
+     "body": [
+      "A string or air column vibrating at 220 Hz also vibrates at 440, 660, 880 Hz and so on. The pattern of these harmonics, and how it changes over time, shapes timbre. Resonance is the strong response of an object to vibrations near its natural frequencies, as in the body of a guitar or the vocal tract.",
+      "Timbre descriptors such as spectral centroid, spectral flatness and harmonic ratios summarise these patterns numerically; their definitions differ between toolboxes, so this app documents its own exactly."
+     ],
+     "refs": [
+      "rossing2014",
+      "peeters2011"
+     ],
+     "in_app": "pitch.harmonic_count"
+    },
+    {
+     "id": "fourier",
+     "title": "Fourier analysis and the FFT",
+     "evidence": "established",
+     "summary": "Any recorded signal can be described as a sum of sine waves. The fast Fourier transform (FFT) computes this description efficiently for blocks of samples.",
+     "body": [
+      "The discrete Fourier transform turns N samples into N frequency components spaced fs/N apart. The FFT (Cooley and Tukey, 1965) does this in about N·log N steps instead of N².",
+      "Before the transform each block is multiplied by a window (Hann, Hamming, Blackman...) to reduce leakage, the spreading of a tone into neighbouring frequencies. Each window trades frequency resolution against leakage.",
+      "A longer block gives finer frequency detail but blurs timing: with 4096 samples at 44.1 kHz, bins are 10.8 Hz apart and each block covers 93 ms."
+     ],
+     "refs": [
+      "cooley1965",
+      "harris1978"
+     ],
+     "in_app": "spectral.dominant_hz"
+    },
+    {
+     "id": "psd",
+     "title": "Power spectral density (Welch's method)",
+     "evidence": "established",
+     "summary": "Welch's method averages the spectra of many overlapping windowed blocks, giving a steadier estimate of how signal power is spread over frequency.",
+     "body": [
+      "A single FFT of a noisy signal fluctuates strongly from bin to bin. Averaging the spectra of overlapping blocks (for example 50% overlap with a Hann window) reduces this variance at the cost of frequency resolution. The result, in power per hertz, integrates to the signal's mean square.",
+      "This app's averaged spectrum matches SciPy's welch() to within 0.01 dB on the validation signals (see the validation report)."
+     ],
+     "refs": [
+      "welch1967",
+      "harris1978"
+     ],
+     "in_app": "spectral.centroid_hz"
+    },
+    {
+     "id": "sampling",
+     "title": "Digital sampling and the Nyquist limit",
+     "evidence": "established",
+     "summary": "A recording sampled at fs samples per second can only represent frequencies below fs/2, the Nyquist frequency.",
+     "body": [
+      "At 44.1 kHz the limit is 22.05 kHz; at 16 kHz (common for speech) it is 8 kHz. Frequencies above the limit must be filtered out before sampling, or they fold back as false lower frequencies (aliasing).",
+      "Bit depth sets the smallest step between sample values: 16-bit audio has a theoretical dynamic range of about 96 dB. MP3 and other lossy codecs remove content judged inaudible, often everything above 16 kHz at lower bitrates, which changes high-frequency measurements."
+     ],
+     "refs": [
+      "shannon1949",
+      "rossing2014"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "dsp",
+     "title": "Digital signal processing in this app",
+     "evidence": "established",
+     "summary": "Every measure is computed directly from the decoded samples, without hidden resampling, filtering or normalisation, using one shared C engine for the Android app and the browser.",
+     "body": [
+      "Loudness follows ITU-R BS.1770 (K-weighting, 400 ms blocks, gating) and EBU Tech 3342 for loudness range. Pitch uses the YIN method. Onsets use spectral flux. Frequency weighting A and C follow the analogue definitions of IEC 61672-1, applied to the spectrum.",
+      "All definitions, units and limits are listed in docs/FEATURES.md, and the validation report compares the results with NumPy, SciPy and FFmpeg."
+     ],
+     "refs": [
+      "itu1770",
+      "ebur128",
+      "ebu3342",
+      "decheveigne2002",
+      "boersma1993",
+      "bello2005",
+      "iec61672"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "calibration",
+     "title": "Acoustic measurement and calibration",
+     "evidence": "established",
+     "summary": "A phone can report sound pressure level only after calibration against a reference, and even then it is not a certified sound level meter.",
+     "body": [
+      "Calibration compares the phone's digital level with a reference: an acoustic calibrator (often 94 dB SPL at 1 kHz) or a sound level meter placed at the same point. The difference is the offset added to every reading.",
+      "A single offset is correct only at the calibration frequency and level, for the same phone, microphone, input setting and sample rate. Phone microphones and their processing are not flat over frequency and may limit at high levels.",
+      "Independent tests of smartphone sound apps found some within about ±2 dB of a reference meter after calibration, and many uncalibrated apps far outside that."
+     ],
+     "refs": [
+      "iec61672",
+      "kardous2014",
+      "murphy2016"
+     ],
+     "in_app": "weighted.leq_db_spl"
+    }
+   ]
+  },
+  {
+   "id": "auditory",
+   "title": "Auditory physiology",
+   "intro": "How the ear and brain turn pressure waves into hearing.",
+   "topics": [
+    {
+     "id": "ear",
+     "title": "The human auditory system",
+     "evidence": "established",
+     "summary": "The outer ear collects sound, the middle-ear bones match it into the fluid-filled cochlea, and hair cells there turn vibration into nerve signals.",
+     "body": [
+      "The ear canal resonates near 3 kHz, which boosts sensitivity there. The eardrum and three middle-ear bones (malleus, incus, stapes) transfer vibration to the oval window of the cochlea.",
+      "Inside the cochlea, sound sets up a travelling wave on the basilar membrane. Outer hair cells amplify weak sounds; inner hair cells release transmitter onto auditory nerve fibres."
+     ],
+     "refs": [
+      "robles2001",
+      "rossing2014"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "cochlea",
+     "title": "Cochlear frequency analysis",
+     "evidence": "established",
+     "summary": "The cochlea separates frequencies by place: high frequencies peak near its base, low frequencies near its apex, acting like a bank of overlapping filters.",
+     "body": [
+      "Each point on the basilar membrane responds best to one frequency. Psychoacoustic measurements describe this as auditory filters whose width grows with centre frequency (the equivalent rectangular bandwidth, about 130 Hz at 1 kHz).",
+      "This is one reason octave and third-octave bands, which also widen with frequency, are used to summarise spectra."
+     ],
+     "refs": [
+      "robles2001",
+      "glasberg1990",
+      "zwicker2007"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "loudness",
+     "title": "Loudness perception and equal-loudness contours",
+     "evidence": "established",
+     "summary": "Perceived loudness depends on frequency as well as level: at moderate levels, low and very high tones must be stronger to sound as loud as 1-4 kHz tones.",
+     "body": [
+      "Equal-loudness contours (Fletcher and Munson, 1933; now ISO 226:2023) show this. The A-weighting of sound level meters roughly follows the 40-phon contour; C-weighting is flatter and suits loud sound.",
+      "Broadcast loudness (LUFS, ITU-R BS.1770) uses a simpler K-weighting and gating designed to match listener judgments of programme loudness."
+     ],
+     "refs": [
+      "fletcher1933",
+      "iso226",
+      "iec61672",
+      "itu1770"
+     ],
+     "in_app": "loudness.integrated_lufs"
+    },
+    {
+     "id": "pitch",
+     "title": "Pitch and frequency perception",
+     "evidence": "established",
+     "summary": "Pitch is the perceived height of a sound. For harmonic sounds it usually matches the fundamental frequency, even when the fundamental itself is missing.",
+     "body": [
+      "Listeners can tell apart tones differing by well under 1% in frequency in the mid range. Pitch is heard on a roughly logarithmic scale: each doubling of frequency is one octave, divided into 12 semitones of 100 cents.",
+      "Algorithms such as YIN estimate the repetition period of the waveform; they can make octave errors and report nothing useful for noisy sounds."
+     ],
+     "refs": [
+      "decheveigne2002",
+      "zwicker2007"
+     ],
+     "in_app": "pitch.f0_median_hz"
+    },
+    {
+     "id": "consonance",
+     "title": "Roughness and consonance",
+     "evidence": "preliminary",
+     "summary": "Tones close in frequency beat and sound rough. Why some intervals sound pleasant is still debated; harmonicity, roughness and familiarity all play roles.",
+     "body": [
+      "Plomp and Levelt linked dissonance to tones falling within the same critical band. Later work found that preference for consonant chords tracked preference for harmonic spectra more closely than avoidance of beating, and that it varies between listeners and with musical experience."
+     ],
+     "refs": [
+      "plomp1965",
+      "mcdermott2010"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "ageing",
+     "title": "Age-related hearing changes",
+     "evidence": "established",
+     "summary": "Hearing at high frequencies declines with age (presbycusis), and noise exposure can add damage, including to nerve connections not shown by an ordinary hearing test.",
+     "body": [
+      "Presbycusis typically affects high frequencies first and both ears alike. It involves loss of hair cells, the cochlea's energy supply and auditory nerve fibres.",
+      "Animal studies show that noise causing only a temporary threshold shift can still destroy synapses between hair cells and nerve fibres ('hidden hearing loss'); how much this applies to humans is an active research question."
+     ],
+     "refs": [
+      "gates2005",
+      "kujawa2009"
+     ],
+     "in_app": null
+    }
+   ]
+  },
+  {
+   "id": "cognition",
+   "title": "Sound, cognition and emotion",
+   "intro": "What is known about how sound affects attention, emotion and stress, and what is not.",
+   "topics": [
+    {
+     "id": "psychoacoustics",
+     "title": "Psychoacoustics",
+     "evidence": "established",
+     "summary": "Psychoacoustics links physical properties of sound to what people hear: loudness, pitch, sharpness, roughness and fluctuation strength.",
+     "body": [
+      "These models are well developed for simple sounds in the laboratory. For complex everyday sounds, perception also depends on meaning, context and expectation, which acoustic measures do not capture."
+     ],
+     "refs": [
+      "zwicker2007",
+      "iso12913"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "music-emotion",
+     "title": "Emotional responses to music",
+     "evidence": "established",
+     "summary": "Music reliably evokes emotions and engages the brain's reward system; the mechanisms are many and listener-dependent.",
+     "body": [
+      "Intensely pleasurable music activates reward regions, and dopamine release has been measured during anticipation and peak moments. Juslin and Västfjäll describe several mechanisms, from brainstem reflexes to musical expectancy and episodic memory.",
+      "Because the same piece can affect people differently, studies need to measure responses per listener rather than assume them from acoustic properties."
+     ],
+     "refs": [
+      "blood2001",
+      "salimpoor2011",
+      "juslin2008",
+      "koelsch2014",
+      "zentner2008"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "rhythm",
+     "title": "Rhythm, attention and the motor system",
+     "evidence": "preliminary",
+     "summary": "Regular rhythms help people predict when events happen and engage motor areas of the brain even without movement.",
+     "body": [
+      "Dynamic attending theory proposes that attention oscillates in time with regular sound patterns. Imaging shows beat perception engages the basal ganglia and supplementary motor area. Effects of rhythm on broader attention or performance are less consistent."
+     ],
+     "refs": [
+      "large1999",
+      "grahn2007"
+     ],
+     "in_app": "temporal.rhythm_regularity"
+    },
+    {
+     "id": "nature",
+     "title": "Natural sound environments",
+     "evidence": "preliminary",
+     "summary": "Natural sounds such as water and birdsong are often rated as pleasant and linked with faster stress recovery, but studies are small and varied.",
+     "body": [
+      "In a laboratory study, recovery of skin conductance after stress was faster with nature sounds than with traffic noise. A synthesis of studies found associations of natural sounds with lower stress and annoyance and better mood, with wide differences in methods.",
+      "Meaning matters: the same broadband noise can be judged pleasant as 'rain' and unpleasant as 'machinery'."
+     ],
+     "refs": [
+      "alvarsson2010",
+      "buxton2021",
+      "ratcliffe2021",
+      "iso12913"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "stress",
+     "title": "Stress, relaxation and listening",
+     "evidence": "preliminary",
+     "summary": "Listening to music can reduce self-reported stress and some physiological stress markers on average, but effects vary widely.",
+     "body": [
+      "A meta-analysis of music interventions found small to moderate average effects on physiological and psychological stress outcomes, with large differences between studies. A laboratory study found that relaxing music changed some stress-system responses but not others.",
+      "Heart rate and breathing tend to follow musical tempo, and short silences between pieces produced the strongest relaxation in one study."
+     ],
+     "refs": [
+      "dewitte2020",
+      "thoma2013",
+      "bernardi2006"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "individual",
+     "title": "Individual differences in auditory response",
+     "evidence": "established",
+     "summary": "Musical training, hearing ability, age, culture, mood and familiarity all change how a sound is perceived and felt.",
+     "body": [
+      "Musicians show enhanced neural encoding of sound. Preferences for consonance and for genres vary between people. Research designs should therefore record participant characteristics and, where possible, compare each person with their own baseline."
+     ],
+     "refs": [
+      "kraus2010",
+      "mcdermott2010",
+      "zentner2008"
+     ],
+     "in_app": null
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "title": "Sound and health",
+   "intro": "Benefits, risks, and the strength of the evidence.",
+   "topics": [
+    {
+     "id": "noise",
+     "title": "Noise exposure and hearing damage",
+     "evidence": "established",
+     "summary": "Long or repeated exposure to loud sound damages the inner ear. Risk depends on level and duration together.",
+     "body": [
+      "NIOSH recommends a limit of 85 dB(A) averaged over 8 hours with a 3 dB exchange rate: every 3 dB increase halves the allowed time, so 94 dB(A) is reached in 1 hour. Very loud impulses can cause damage at once.",
+      "Unsafe listening through personal devices and at venues is common among young people worldwide. A phone app gives an estimate only; occupational decisions need a certified sound level meter or dosimeter."
+     ],
+     "refs": [
+      "niosh1998",
+      "basner2014",
+      "dillard2022",
+      "who2022"
+     ],
+     "in_app": "weighted.niosh_dose_pct"
+    },
+    {
+     "id": "nonauditory",
+     "title": "Non-auditory effects of noise",
+     "evidence": "preliminary",
+     "summary": "Environmental noise, especially at night, is associated with annoyance, sleep disturbance and cardiovascular disease.",
+     "body": [
+      "The WHO guidelines set recommended limits for road, rail and aircraft noise based on systematic reviews; the certainty of evidence differs between outcomes. Proposed pathways include stress hormones and disrupted sleep."
+     ],
+     "refs": [
+      "basner2014",
+      "munzel2014",
+      "who2018"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "protection",
+     "title": "Hearing protection",
+     "evidence": "established",
+     "summary": "Reducing level, reducing time and increasing distance all lower exposure. Ear plugs and muffs help when fitted correctly.",
+     "body": [
+      "Doubling the distance from a small source lowers the level by about 6 dB in open space. The real-world attenuation of hearing protectors is often well below the labelled value because of poor fit."
+     ],
+     "refs": [
+      "niosh1998",
+      "who2022"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "music-therapy",
+     "title": "Music therapy",
+     "evidence": "preliminary",
+     "summary": "Music therapy delivered by trained therapists shows benefits for some conditions, such as depressive symptoms, in systematic reviews, usually with low to moderate certainty.",
+     "body": [
+      "A Cochrane review found that music therapy added to usual care probably reduces depressive symptoms in the short term. Music before surgery reduced anxiety on average in another Cochrane review. These are supervised interventions; they are not the same as listening to a particular recording."
+     ],
+     "refs": [
+      "aalbers2017",
+      "bradt2013"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "relaxation",
+     "title": "Sound-based relaxation and meditation",
+     "evidence": "preliminary",
+     "summary": "Meditation practices that use sound (chanting, guided audio) show some benefits, but separating the effect of the sound from the practice is difficult.",
+     "body": [
+      "Reviews of mindfulness meditation report changes in attention and emotion regulation. Few studies isolate the acoustic properties of meditation sounds. Comparisons should use active control conditions with similar expectations."
+     ],
+     "refs": [
+      "tang2015",
+      "dewitte2020"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "stimulation",
+     "title": "Auditory stimulation: binaural beats and special tunings",
+     "evidence": "hypothesis",
+     "summary": "Claims that particular frequencies or tunings heal, or that binaural beats reliably change brain states, are not established.",
+     "body": [
+      "A meta-analysis of binaural beats found small effects on some cognitive and anxiety measures, with considerable variation and possible publication bias. A small pilot study compared 432 Hz and 440 Hz tuning; such pilot results need replication before any conclusion.",
+      "Claims of 'healing frequencies' are not supported by controlled evidence. This app can be used to test such questions carefully, with blinding and appropriate controls."
+     ],
+     "refs": [
+      "garcia2019",
+      "chaieb2015",
+      "calamassi2019"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "physiology",
+     "title": "Physiological responses to sound",
+     "evidence": "preliminary",
+     "summary": "Heart rate, heart rate variability, breathing, blood pressure and skin conductance can change with sound, but they also change with posture, breathing, time of day and expectation.",
+     "body": [
+      "These signals need dedicated sensors (chest strap or ECG, blood pressure cuff, electrodermal device) and careful protocols: stable posture, rest periods, baseline measurements and standard metrics such as RMSSD for HRV. The microphone cannot measure them; this app only stores values you enter or import."
+     ],
+     "refs": [
+      "shaffer2017",
+      "laborde2017",
+      "boucsein2012",
+      "bernardi2006"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "limits",
+     "title": "Evidence and limits of therapeutic sound",
+     "evidence": "established",
+     "summary": "Most findings about sound and wellbeing come from short studies with small samples. Positive results in one context often do not transfer to another.",
+     "body": [
+      "Small samples, flexible analysis and selective reporting produce false positives. Before acting on a result, check whether it has been replicated, whether there was a control condition and how large the effect was, not only whether p was below 0.05."
+     ],
+     "refs": [
+      "button2013",
+      "osc2015",
+      "simmons2011"
+     ],
+     "in_app": null
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "Research methodology",
+   "intro": "How to design studies and read the statistics this app produces.",
+   "topics": [
+    {
+     "id": "design",
+     "title": "Experimental design",
+     "evidence": "established",
+     "summary": "Decide the question, the measures and the analysis before collecting data. Counterbalance the order of sounds, include baseline and control conditions, and keep playback level and equipment constant.",
+     "body": [
+      "Within-subject designs (each participant hears every sound) are efficient but need counterbalanced presentation order and rests to limit carry-over. Between-subject designs avoid carry-over but need more participants. Writing the plan down beforehand (preregistration) protects against unconscious flexibility."
+     ],
+     "refs": [
+      "nosek2018",
+      "simmons2011"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "features",
+     "title": "Acoustic feature extraction",
+     "evidence": "established",
+     "summary": "Acoustic features summarise a recording with numbers. Their values depend on settings such as FFT size, window, frequency range and segment, so these are saved with every result.",
+     "body": [
+      "Many features are strongly related to each other (for example spectral centroid and roll-off). Using many related features in one analysis inflates the chance of spurious findings; principal component analysis helps to see which carry separate information."
+     ],
+     "refs": [
+      "peeters2011",
+      "jolliffe2016"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "correlation",
+     "title": "Correlation",
+     "evidence": "established",
+     "summary": "Pearson's r measures straight-line association; Spearman's ρ measures monotonic association using ranks and is less affected by outliers.",
+     "body": [
+      "Correlation coefficients range from −1 to 1. Confidence intervals use Fisher's z transformation. A correlation near zero does not mean no relationship: a U-shaped relation can give r = 0. Always look at the scatter plot."
+     ],
+     "refs": [
+      "spearman1904",
+      "fisher1915"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "regression",
+     "title": "Regression",
+     "evidence": "established",
+     "summary": "Simple linear regression fits a straight line y = a + b·x and reports how much of the variation in y it explains (R²).",
+     "body": [
+      "Check residual plots for curvature, unequal spread and outliers. Influential points (high Cook's distance) can drive the fitted line. Extrapolating beyond the observed range of x is unreliable."
+     ],
+     "refs": [
+      "altman1995"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "confounding",
+     "title": "Confounding and causation",
+     "evidence": "established",
+     "summary": "A third factor can create an association between two variables. Correlation alone cannot show that one causes the other.",
+     "body": [
+      "For example, natural recordings may be quieter than city recordings, so an apparent effect of spectral entropy on relaxation could really be an effect of loudness. Controlled experiments that change one property at a time, or analyses that adjust for known confounders, are needed for causal claims."
+     ],
+     "refs": [
+      "hernan2020"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "significance",
+     "title": "Statistical significance",
+     "evidence": "established",
+     "summary": "A p-value is the probability of data at least as extreme as observed if there were truly no effect. It is not the probability that the hypothesis is true.",
+     "body": [
+      "The American Statistical Association warns against using p < 0.05 as a bright line. Report effect sizes and confidence intervals, and remember that a non-significant result is not evidence of no effect."
+     ],
+     "refs": [
+      "wasserstein2016",
+      "altman1995"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "effects",
+     "title": "Effect sizes",
+     "evidence": "established",
+     "summary": "Effect sizes describe how large a difference or association is: Cohen's d for two means, η² or ω² for several groups, r or ρ for associations.",
+     "body": [
+      "As a rough guide (not a rule), d of 0.2, 0.5 and 0.8 are often called small, medium and large. Small samples give very uncertain effect sizes."
+     ],
+     "refs": [
+      "lakens2013",
+      "button2013"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "multiple",
+     "title": "Multiple comparisons",
+     "evidence": "established",
+     "summary": "Testing many pairs of variables makes some look significant by chance. Corrections such as Holm or Benjamini-Hochberg adjust for this.",
+     "body": [
+      "With 20 independent tests at α = 0.05, about one will be significant by chance when no effect exists. Holm's method controls the chance of any false positive; Benjamini-Hochberg controls the expected share of false discoveries and keeps more power."
+     ],
+     "refs": [
+      "holm1979",
+      "benjamini1995"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "repeated",
+     "title": "Repeated measurements and independence",
+     "evidence": "established",
+     "summary": "Standard tests assume independent observations. Several measurements from the same participant or recording are related and make p-values too small if treated as independent.",
+     "body": [
+      "Options include averaging per participant first, analysing within-participant changes, or methods for repeated measures such as repeated-measures correlation or mixed-effects models. This app warns when observations share a participant or recording."
+     ],
+     "refs": [
+      "bakdash2017"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "tests",
+     "title": "Group comparison tests used in this app",
+     "evidence": "established",
+     "summary": "Welch's t test compares two means without assuming equal variances; Mann-Whitney U compares two groups by ranks; one-way ANOVA and Kruskal-Wallis compare several groups.",
+     "body": [
+      "The Brown-Forsythe test checks whether group variances differ; if they do, Welch's test or rank-based tests are safer than standard ANOVA. Results were checked against SciPy (see the validation report)."
+     ],
+     "refs": [
+      "welch1947",
+      "mann1947",
+      "kruskal1952",
+      "brown1974"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "pca",
+     "title": "Principal component analysis",
+     "evidence": "established",
+     "summary": "PCA finds a few combinations of variables that explain most of their joint variation, showing which variables move together.",
+     "body": [
+      "Variables are usually standardised first so that units do not dominate. Loadings show how strongly each variable relates to each component. With few observations per variable the components are unstable."
+     ],
+     "refs": [
+      "jolliffe2016"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "ratings",
+     "title": "Measuring subjective responses",
+     "evidence": "established",
+     "summary": "Use established rating scales where possible, such as valence and arousal ratings or the Self-Assessment Manikin, and keep wording, scale and timing the same for every trial.",
+     "body": [
+      "Emotion is often described by valence (pleasant to unpleasant) and arousal (calm to excited). Ratings are ordinal, so rank-based methods (Spearman, Mann-Whitney) are often appropriate."
+     ],
+     "refs": [
+      "russell1980",
+      "bradley1994"
+     ],
+     "in_app": null
+    },
+    {
+     "id": "reproducibility",
+     "title": "Reproducibility",
+     "evidence": "established",
+     "summary": "Results should be repeatable from the same data and settings. This app stores file checksums, settings, algorithm and app versions, and segment boundaries with every result.",
+     "body": [
+      "A large replication project in psychology reproduced fewer than half of the original findings at the same strength. Sharing data, analysis settings and methods lets others check and extend a study."
+     ],
+     "refs": [
+      "osc2015",
+      "nosek2018"
+     ],
+     "in_app": null
+    }
+   ]
+  }
+ ],
+ "references": {
+  "cooley1965": {
+   "authors": "Cooley JW, Tukey JW",
+   "year": 1965,
+   "title": "An algorithm for the machine calculation of complex Fourier series",
+   "venue": "Mathematics of Computation 19(90):297-301",
+   "doi": "10.1090/S0025-5718-1965-0178586-1",
+   "url": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+   "type": "article"
+  },
+  "welch1967": {
+   "authors": "Welch PD",
+   "year": 1967,
+   "title": "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms",
+   "venue": "IEEE Transactions on Audio and Electroacoustics 15(2):70-73",
+   "doi": "10.1109/TAU.1967.1161901",
+   "url": "https://doi.org/10.1109/TAU.1967.1161901",
+   "type": "article"
+  },
+  "harris1978": {
+   "authors": "Harris FJ",
+   "year": 1978,
+   "title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+   "venue": "Proceedings of the IEEE 66(1):51-83",
+   "doi": "10.1109/PROC.1978.10837",
+   "url": "https://doi.org/10.1109/PROC.1978.10837",
+   "type": "article"
+  },
+  "shannon1949": {
+   "authors": "Shannon CE",
+   "year": 1949,
+   "title": "Communication in the presence of noise",
+   "venue": "Proceedings of the IRE 37(1):10-21",
+   "doi": "10.1109/JRPROC.1949.232969",
+   "url": "https://doi.org/10.1109/JRPROC.1949.232969",
+   "type": "article"
+  },
+  "rossing2014": {
+   "authors": "Rossing TD (ed.)",
+   "year": 2014,
+   "title": "Springer Handbook of Acoustics, 2nd edition",
+   "venue": "Springer, New York",
+   "doi": "10.1007/978-1-4939-0755-7",
+   "url": "https://doi.org/10.1007/978-1-4939-0755-7",
+   "type": "book"
+  },
+  "decheveigne2002": {
+   "authors": "de Cheveigné A, Kawahara H",
+   "year": 2002,
+   "title": "YIN, a fundamental frequency estimator for speech and music",
+   "venue": "Journal of the Acoustical Society of America 111(4):1917-1930",
+   "doi": "10.1121/1.1458024",
+   "url": "https://doi.org/10.1121/1.1458024",
+   "type": "article"
+  },
+  "boersma1993": {
+   "authors": "Boersma P",
+   "year": 1993,
+   "title": "Accurate short-term analysis of the fundamental frequency and the harmonics-to-noise ratio of a sampled sound",
+   "venue": "Proceedings of the Institute of Phonetic Sciences, University of Amsterdam 17:97-110",
+   "doi": null,
+   "url": "https://www.fon.hum.uva.nl/paul/papers/Proceedings_1993.pdf",
+   "type": "article"
+  },
+  "peeters2011": {
+   "authors": "Peeters G, Giordano BL, Susini P, Misdariis N, McAdams S",
+   "year": 2011,
+   "title": "The Timbre Toolbox: extracting audio descriptors from musical signals",
+   "venue": "Journal of the Acoustical Society of America 130(5):2902-2916",
+   "doi": "10.1121/1.3642604",
+   "url": "https://doi.org/10.1121/1.3642604",
+   "type": "article"
+  },
+  "bello2005": {
+   "authors": "Bello JP, Daudet L, Abdallah S, Duxbury C, Davies M, Sandler MB",
+   "year": 2005,
+   "title": "A tutorial on onset detection in music signals",
+   "venue": "IEEE Transactions on Speech and Audio Processing 13(5):1035-1047",
+   "doi": "10.1109/TSA.2005.851998",
+   "url": "https://doi.org/10.1109/TSA.2005.851998",
+   "type": "article"
+  },
+  "itu1770": {
+   "authors": "International Telecommunication Union",
+   "year": 2023,
+   "title": "Recommendation ITU-R BS.1770-5: Algorithms to measure audio programme loudness and true-peak audio level",
+   "venue": "ITU-R",
+   "doi": null,
+   "url": "https://www.itu.int/rec/R-REC-BS.1770",
+   "type": "standard"
+  },
+  "ebur128": {
+   "authors": "European Broadcasting Union",
+   "year": 2023,
+   "title": "EBU R 128: Loudness normalisation and permitted maximum level of audio signals",
+   "venue": "EBU",
+   "doi": null,
+   "url": "https://tech.ebu.ch/publications/r128",
+   "type": "standard"
+  },
+  "ebu3342": {
+   "authors": "European Broadcasting Union",
+   "year": 2023,
+   "title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation",
+   "venue": "EBU",
+   "doi": null,
+   "url": "https://tech.ebu.ch/publications/tech3342",
+   "type": "standard"
+  },
+  "iec61672": {
+   "authors": "International Electrotechnical Commission",
+   "year": 2013,
+   "title": "IEC 61672-1:2013 Electroacoustics - Sound level meters - Part 1: Specifications",
+   "venue": "IEC",
+   "doi": null,
+   "url": "https://webstore.iec.ch/en/publication/5708",
+   "type": "standard"
+  },
+  "iso226": {
+   "authors": "International Organization for Standardization",
+   "year": 2023,
+   "title": "ISO 226:2023 Acoustics - Normal equal-loudness-level contours",
+   "venue": "ISO",
+   "doi": null,
+   "url": "https://www.iso.org/standard/83117.html",
+   "type": "standard"
+  },
+  "iso12913": {
+   "authors": "International Organization for Standardization",
+   "year": 2014,
+   "title": "ISO 12913-1:2014 Acoustics - Soundscape - Part 1: Definition and conceptual framework",
+   "venue": "ISO",
+   "doi": null,
+   "url": "https://www.iso.org/standard/52161.html",
+   "type": "standard"
+  },
+  "fletcher1933": {
+   "authors": "Fletcher H, Munson WA",
+   "year": 1933,
+   "title": "Loudness, its definition, measurement and calculation",
+   "venue": "Journal of the Acoustical Society of America 5(2):82-108",
+   "doi": "10.1121/1.1915637",
+   "url": "https://doi.org/10.1121/1.1915637",
+   "type": "article"
+  },
+  "kardous2014": {
+   "authors": "Kardous CA, Shaw PB",
+   "year": 2014,
+   "title": "Evaluation of smartphone sound measurement applications",
+   "venue": "Journal of the Acoustical Society of America 135(4):EL186-EL192",
+   "doi": "10.1121/1.4865269",
+   "url": "https://doi.org/10.1121/1.4865269",
+   "type": "article"
+  },
+  "murphy2016": {
+   "authors": "Murphy E, King EA",
+   "year": 2016,
+   "title": "Testing the accuracy of smartphones and sound level meter applications for measuring environmental noise",
+   "venue": "Applied Acoustics 106:16-22",
+   "doi": "10.1016/j.apacoust.2015.12.012",
+   "url": "https://doi.org/10.1016/j.apacoust.2015.12.012",
+   "type": "article"
+  },
+  "robles2001": {
+   "authors": "Robles L, Ruggero MA",
+   "year": 2001,
+   "title": "Mechanics of the mammalian cochlea",
+   "venue": "Physiological Reviews 81(3):1305-1352",
+   "doi": "10.1152/physrev.2001.81.3.1305",
+   "url": "https://doi.org/10.1152/physrev.2001.81.3.1305",
+   "type": "article"
+  },
+  "glasberg1990": {
+   "authors": "Glasberg BR, Moore BCJ",
+   "year": 1990,
+   "title": "Derivation of auditory filter shapes from notched-noise data",
+   "venue": "Hearing Research 47(1-2):103-138",
+   "doi": "10.1016/0378-5955(90)90170-T",
+   "url": "https://doi.org/10.1016/0378-5955(90)90170-T",
+   "type": "article"
+  },
+  "zwicker2007": {
+   "authors": "Fastl H, Zwicker E",
+   "year": 2007,
+   "title": "Psychoacoustics: Facts and Models, 3rd edition",
+   "venue": "Springer, Berlin",
+   "doi": "10.1007/978-3-540-68888-4",
+   "url": "https://doi.org/10.1007/978-3-540-68888-4",
+   "type": "book"
+  },
+  "gates2005": {
+   "authors": "Gates GA, Mills JH",
+   "year": 2005,
+   "title": "Presbycusis",
+   "venue": "The Lancet 366(9491):1111-1120",
+   "doi": "10.1016/S0140-6736(05)67423-5",
+   "url": "https://doi.org/10.1016/S0140-6736(05)67423-5",
+   "type": "article"
+  },
+  "kujawa2009": {
+   "authors": "Kujawa SG, Liberman MC",
+   "year": 2009,
+   "title": "Adding insult to injury: cochlear nerve degeneration after 'temporary' noise-induced hearing loss",
+   "venue": "Journal of Neuroscience 29(45):14077-14085",
+   "doi": "10.1523/JNEUROSCI.2845-09.2009",
+   "url": "https://doi.org/10.1523/JNEUROSCI.2845-09.2009",
+   "type": "article"
+  },
+  "plomp1965": {
+   "authors": "Plomp R, Levelt WJM",
+   "year": 1965,
+   "title": "Tonal consonance and critical bandwidth",
+   "venue": "Journal of the Acoustical Society of America 38(4):548-560",
+   "doi": "10.1121/1.1909741",
+   "url": "https://doi.org/10.1121/1.1909741",
+   "type": "article"
+  },
+  "mcdermott2010": {
+   "authors": "McDermott JH, Lehr AJ, Oxenham AJ",
+   "year": 2010,
+   "title": "Individual differences reveal the basis of consonance",
+   "venue": "Current Biology 20(11):1035-1041",
+   "doi": "10.1016/j.cub.2010.04.019",
+   "url": "https://doi.org/10.1016/j.cub.2010.04.019",
+   "type": "article"
+  },
+  "basner2014": {
+   "authors": "Basner M, Babisch W, Davis A, Brink M, Clark C, Janssen S, Stansfeld S",
+   "year": 2014,
+   "title": "Auditory and non-auditory effects of noise on health",
+   "venue": "The Lancet 383(9925):1325-1332",
+   "doi": "10.1016/S0140-6736(13)61613-X",
+   "url": "https://doi.org/10.1016/S0140-6736(13)61613-X",
+   "type": "article"
+  },
+  "munzel2014": {
+   "authors": "Münzel T, Gori T, Babisch W, Basner M",
+   "year": 2014,
+   "title": "Cardiovascular effects of environmental noise exposure",
+   "venue": "European Heart Journal 35(13):829-836",
+   "doi": "10.1093/eurheartj/ehu030",
+   "url": "https://doi.org/10.1093/eurheartj/ehu030",
+   "type": "article"
+  },
+  "who2018": {
+   "authors": "World Health Organization Regional Office for Europe",
+   "year": 2018,
+   "title": "Environmental Noise Guidelines for the European Region",
+   "venue": "WHO",
+   "doi": null,
+   "url": "https://www.who.int/europe/publications/i/item/9789289053563",
+   "type": "report"
+  },
+  "who2022": {
+   "authors": "World Health Organization",
+   "year": 2022,
+   "title": "WHO global standard for safe listening venues and events",
+   "venue": "WHO",
+   "doi": null,
+   "url": "https://www.who.int/publications/i/item/9789240043114",
+   "type": "report"
+  },
+  "niosh1998": {
+   "authors": "National Institute for Occupational Safety and Health",
+   "year": 1998,
+   "title": "Criteria for a Recommended Standard: Occupational Noise Exposure (DHHS publication 98-126)",
+   "venue": "NIOSH",
+   "doi": null,
+   "url": "https://www.cdc.gov/niosh/docs/98-126/",
+   "type": "report"
+  },
+  "dillard2022": {
+   "authors": "Dillard LK, Arunda MO, Lopez-Perez L, Martinez RX, Jiménez L, Chadha S",
+   "year": 2022,
+   "title": "Prevalence and global estimates of unsafe listening practices in adolescents and young adults: a systematic review and meta-analysis",
+   "venue": "BMJ Global Health 7(11):e010501",
+   "doi": "10.1136/bmjgh-2022-010501",
+   "url": "https://doi.org/10.1136/bmjgh-2022-010501",
+   "type": "article"
+  },
+  "blood2001": {
+   "authors": "Blood AJ, Zatorre RJ",
+   "year": 2001,
+   "title": "Intensely pleasurable responses to music correlate with activity in brain regions implicated in reward and emotion",
+   "venue": "Proceedings of the National Academy of Sciences 98(20):11818-11823",
+   "doi": "10.1073/pnas.191355898",
+   "url": "https://doi.org/10.1073/pnas.191355898",
+   "type": "article"
+  },
+  "salimpoor2011": {
+   "authors": "Salimpoor VN, Benovoy M, Larcher K, Dagher A, Zatorre RJ",
+   "year": 2011,
+   "title": "Anatomically distinct dopamine release during anticipation and experience of peak emotion to music",
+   "venue": "Nature Neuroscience 14(2):257-262",
+   "doi": "10.1038/nn.2726",
+   "url": "https://doi.org/10.1038/nn.2726",
+   "type": "article"
+  },
+  "juslin2008": {
+   "authors": "Juslin PN, Västfjäll D",
+   "year": 2008,
+   "title": "Emotional responses to music: the need to consider underlying mechanisms",
+   "venue": "Behavioral and Brain Sciences 31(5):559-575",
+   "doi": "10.1017/S0140525X08005293",
+   "url": "https://doi.org/10.1017/S0140525X08005293",
+   "type": "article"
+  },
+  "koelsch2014": {
+   "authors": "Koelsch S",
+   "year": 2014,
+   "title": "Brain correlates of music-evoked emotions",
+   "venue": "Nature Reviews Neuroscience 15(3):170-180",
+   "doi": "10.1038/nrn3666",
+   "url": "https://doi.org/10.1038/nrn3666",
+   "type": "article"
+  },
+  "zentner2008": {
+   "authors": "Zentner M, Grandjean D, Scherer KR",
+   "year": 2008,
+   "title": "Emotions evoked by the sound of music: characterization, classification, and measurement",
+   "venue": "Emotion 8(4):494-521",
+   "doi": "10.1037/1528-3542.8.4.494",
+   "url": "https://doi.org/10.1037/1528-3542.8.4.494",
+   "type": "article"
+  },
+  "bernardi2006": {
+   "authors": "Bernardi L, Porta C, Sleight P",
+   "year": 2006,
+   "title": "Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: the importance of silence",
+   "venue": "Heart 92(4):445-452",
+   "doi": "10.1136/hrt.2005.064600",
+   "url": "https://doi.org/10.1136/hrt.2005.064600",
+   "type": "article"
+  },
+  "large1999": {
+   "authors": "Large EW, Jones MR",
+   "year": 1999,
+   "title": "The dynamics of attending: how people track time-varying events",
+   "venue": "Psychological Review 106(1):119-159",
+   "doi": "10.1037/0033-295X.106.1.119",
+   "url": "https://doi.org/10.1037/0033-295X.106.1.119",
+   "type": "article"
+  },
+  "grahn2007": {
+   "authors": "Grahn JA, Brett M",
+   "year": 2007,
+   "title": "Rhythm and beat perception in motor areas of the brain",
+   "venue": "Journal of Cognitive Neuroscience 19(5):893-906",
+   "doi": "10.1162/jocn.2007.19.5.893",
+   "url": "https://doi.org/10.1162/jocn.2007.19.5.893",
+   "type": "article"
+  },
+  "kraus2010": {
+   "authors": "Kraus N, Chandrasekaran B",
+   "year": 2010,
+   "title": "Music training for the development of auditory skills",
+   "venue": "Nature Reviews Neuroscience 11(8):599-605",
+   "doi": "10.1038/nrn2882",
+   "url": "https://doi.org/10.1038/nrn2882",
+   "type": "article"
+  },
+  "alvarsson2010": {
+   "authors": "Alvarsson JJ, Wiens S, Nilsson ME",
+   "year": 2010,
+   "title": "Stress recovery during exposure to nature sound and environmental noise",
+   "venue": "International Journal of Environmental Research and Public Health 7(3):1036-1046",
+   "doi": "10.3390/ijerph7031036",
+   "url": "https://doi.org/10.3390/ijerph7031036",
+   "type": "article"
+  },
+  "buxton2021": {
+   "authors": "Buxton RT, Pearson AL, Allou C, Fristrup K, Wittemyer G",
+   "year": 2021,
+   "title": "A synthesis of health benefits of natural sounds and their distribution in national parks",
+   "venue": "Proceedings of the National Academy of Sciences 118(14):e2013097118",
+   "doi": "10.1073/pnas.2013097118",
+   "url": "https://doi.org/10.1073/pnas.2013097118",
+   "type": "article"
+  },
+  "ratcliffe2021": {
+   "authors": "Ratcliffe E",
+   "year": 2021,
+   "title": "Sound and soundscape in restorative natural environments: a narrative literature review",
+   "venue": "Frontiers in Psychology 12:570563",
+   "doi": "10.3389/fpsyg.2021.570563",
+   "url": "https://doi.org/10.3389/fpsyg.2021.570563",
+   "type": "article"
+  },
+  "thoma2013": {
+   "authors": "Thoma MV, La Marca R, Brönnimann R, Finkel L, Ehlert U, Nater UM",
+   "year": 2013,
+   "title": "The effect of music on the human stress response",
+   "venue": "PLoS ONE 8(8):e70156",
+   "doi": "10.1371/journal.pone.0070156",
+   "url": "https://doi.org/10.1371/journal.pone.0070156",
+   "type": "article"
+  },
+  "dewitte2020": {
+   "authors": "de Witte M, Spruit A, van Hooren S, Moonen X, Stams GJ",
+   "year": 2020,
+   "title": "Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses",
+   "venue": "Health Psychology Review 14(2):294-324",
+   "doi": "10.1080/17437199.2019.1627897",
+   "url": "https://doi.org/10.1080/17437199.2019.1627897",
+   "type": "article"
+  },
+  "bradt2013": {
+   "authors": "Bradt J, Dileo C, Shim M",
+   "year": 2013,
+   "title": "Music interventions for preoperative anxiety",
+   "venue": "Cochrane Database of Systematic Reviews 2013(6):CD006908",
+   "doi": "10.1002/14651858.CD006908.pub2",
+   "url": "https://doi.org/10.1002/14651858.CD006908.pub2",
+   "type": "article"
+  },
+  "aalbers2017": {
+   "authors": "Aalbers S, Fusar-Poli L, Freeman RE, Spreen M, Ket JCF, Vink AC, Maratos A, Crawford M, Chen XJ, Gold C",
+   "year": 2017,
+   "title": "Music therapy for depression",
+   "venue": "Cochrane Database of Systematic Reviews 2017(11):CD004517",
+   "doi": "10.1002/14651858.CD004517.pub3",
+   "url": "https://doi.org/10.1002/14651858.CD004517.pub3",
+   "type": "article"
+  },
+  "garcia2019": {
+   "authors": "Garcia-Argibay M, Santed MA, Reales JM",
+   "year": 2019,
+   "title": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+   "venue": "Psychological Research 83(2):357-372",
+   "doi": "10.1007/s00426-018-1066-8",
+   "url": "https://doi.org/10.1007/s00426-018-1066-8",
+   "type": "article"
+  },
+  "chaieb2015": {
+   "authors": "Chaieb L, Wilpert EC, Reber TP, Fell J",
+   "year": 2015,
+   "title": "Auditory beat stimulation and its effects on cognition and mood states",
+   "venue": "Frontiers in Psychiatry 6:70",
+   "doi": "10.3389/fpsyt.2015.00070",
+   "url": "https://doi.org/10.3389/fpsyt.2015.00070",
+   "type": "article"
+  },
+  "calamassi2019": {
+   "authors": "Calamassi D, Pomponi GP",
+   "year": 2019,
+   "title": "Music tuned to 440 Hz versus 432 Hz and the health effects: a double-blind cross-over pilot study",
+   "venue": "EXPLORE 15(4):283-290",
+   "doi": "10.1016/j.explore.2019.04.001",
+   "url": "https://doi.org/10.1016/j.explore.2019.04.001",
+   "type": "article"
+  },
+  "tang2015": {
+   "authors": "Tang YY, Hölzel BK, Posner MI",
+   "year": 2015,
+   "title": "The neuroscience of mindfulness meditation",
+   "venue": "Nature Reviews Neuroscience 16(4):213-225",
+   "doi": "10.1038/nrn3916",
+   "url": "https://doi.org/10.1038/nrn3916",
+   "type": "article"
+  },
+  "shaffer2017": {
+   "authors": "Shaffer F, Ginsberg JP",
+   "year": 2017,
+   "title": "An overview of heart rate variability metrics and norms",
+   "venue": "Frontiers in Public Health 5:258",
+   "doi": "10.3389/fpubh.2017.00258",
+   "url": "https://doi.org/10.3389/fpubh.2017.00258",
+   "type": "article"
+  },
+  "laborde2017": {
+   "authors": "Laborde S, Mosley E, Thayer JF",
+   "year": 2017,
+   "title": "Heart rate variability and cardiac vagal tone in psychophysiological research: recommendations for experiment planning, data analysis, and data reporting",
+   "venue": "Frontiers in Psychology 8:213",
+   "doi": "10.3389/fpsyg.2017.00213",
+   "url": "https://doi.org/10.3389/fpsyg.2017.00213",
+   "type": "article"
+  },
+  "boucsein2012": {
+   "authors": "Boucsein W, Fowles DC, Grimnes S, Ben-Shakhar G, Roth WT, Dawson ME, Filion DL",
+   "year": 2012,
+   "title": "Publication recommendations for electrodermal measurements",
+   "venue": "Psychophysiology 49(8):1017-1034",
+   "doi": "10.1111/j.1469-8986.2012.01384.x",
+   "url": "https://doi.org/10.1111/j.1469-8986.2012.01384.x",
+   "type": "article"
+  },
+  "bradley1994": {
+   "authors": "Bradley MM, Lang PJ",
+   "year": 1994,
+   "title": "Measuring emotion: the Self-Assessment Manikin and the semantic differential",
+   "venue": "Journal of Behavior Therapy and Experimental Psychiatry 25(1):49-59",
+   "doi": "10.1016/0005-7916(94)90063-9",
+   "url": "https://doi.org/10.1016/0005-7916(94)90063-9",
+   "type": "article"
+  },
+  "russell1980": {
+   "authors": "Russell JA",
+   "year": 1980,
+   "title": "A circumplex model of affect",
+   "venue": "Journal of Personality and Social Psychology 39(6):1161-1178",
+   "doi": "10.1037/h0077714",
+   "url": "https://doi.org/10.1037/h0077714",
+   "type": "article"
+  },
+  "spearman1904": {
+   "authors": "Spearman C",
+   "year": 1904,
+   "title": "The proof and measurement of association between two things",
+   "venue": "American Journal of Psychology 15(1):72-101",
+   "doi": "10.2307/1412159",
+   "url": "https://doi.org/10.2307/1412159",
+   "type": "article"
+  },
+  "fisher1915": {
+   "authors": "Fisher RA",
+   "year": 1915,
+   "title": "Frequency distribution of the values of the correlation coefficient in samples from an indefinitely large population",
+   "venue": "Biometrika 10(4):507-521",
+   "doi": "10.2307/2331838",
+   "url": "https://doi.org/10.2307/2331838",
+   "type": "article"
+  },
+  "welch1947": {
+   "authors": "Welch BL",
+   "year": 1947,
+   "title": "The generalization of 'Student's' problem when several different population variances are involved",
+   "venue": "Biometrika 34(1-2):28-35",
+   "doi": "10.1093/biomet/34.1-2.28",
+   "url": "https://doi.org/10.1093/biomet/34.1-2.28",
+   "type": "article"
+  },
+  "mann1947": {
+   "authors": "Mann HB, Whitney DR",
+   "year": 1947,
+   "title": "On a test of whether one of two random variables is stochastically larger than the other",
+   "venue": "Annals of Mathematical Statistics 18(1):50-60",
+   "doi": "10.1214/aoms/1177730491",
+   "url": "https://doi.org/10.1214/aoms/1177730491",
+   "type": "article"
+  },
+  "kruskal1952": {
+   "authors": "Kruskal WH, Wallis WA",
+   "year": 1952,
+   "title": "Use of ranks in one-criterion variance analysis",
+   "venue": "Journal of the American Statistical Association 47(260):583-621",
+   "doi": "10.1080/01621459.1952.10483441",
+   "url": "https://doi.org/10.1080/01621459.1952.10483441",
+   "type": "article"
+  },
+  "brown1974": {
+   "authors": "Brown MB, Forsythe AB",
+   "year": 1974,
+   "title": "Robust tests for the equality of variances",
+   "venue": "Journal of the American Statistical Association 69(346):364-367",
+   "doi": "10.1080/01621459.1974.10482955",
+   "url": "https://doi.org/10.1080/01621459.1974.10482955",
+   "type": "article"
+  },
+  "benjamini1995": {
+   "authors": "Benjamini Y, Hochberg Y",
+   "year": 1995,
+   "title": "Controlling the false discovery rate: a practical and powerful approach to multiple testing",
+   "venue": "Journal of the Royal Statistical Society Series B 57(1):289-300",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+   "type": "article"
+  },
+  "holm1979": {
+   "authors": "Holm S",
+   "year": 1979,
+   "title": "A simple sequentially rejective multiple test procedure",
+   "venue": "Scandinavian Journal of Statistics 6(2):65-70",
+   "doi": null,
+   "url": "https://www.jstor.org/stable/4615733",
+   "type": "article"
+  },
+  "jolliffe2016": {
+   "authors": "Jolliffe IT, Cadima J",
+   "year": 2016,
+   "title": "Principal component analysis: a review and recent developments",
+   "venue": "Philosophical Transactions of the Royal Society A 374(2065):20150202",
+   "doi": "10.1098/rsta.2015.0202",
+   "url": "https://doi.org/10.1098/rsta.2015.0202",
+   "type": "article"
+  },
+  "lakens2013": {
+   "authors": "Lakens D",
+   "year": 2013,
+   "title": "Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs",
+   "venue": "Frontiers in Psychology 4:863",
+   "doi": "10.3389/fpsyg.2013.00863",
+   "url": "https://doi.org/10.3389/fpsyg.2013.00863",
+   "type": "article"
+  },
+  "wasserstein2016": {
+   "authors": "Wasserstein RL, Lazar NA",
+   "year": 2016,
+   "title": "The ASA statement on p-values: context, process, and purpose",
+   "venue": "The American Statistician 70(2):129-133",
+   "doi": "10.1080/00031305.2016.1154108",
+   "url": "https://doi.org/10.1080/00031305.2016.1154108",
+   "type": "article"
+  },
+  "button2013": {
+   "authors": "Button KS, Ioannidis JPA, Mokrysz C, Nosek BA, Flint J, Robinson ESJ, Munafò MR",
+   "year": 2013,
+   "title": "Power failure: why small sample size undermines the reliability of neuroscience",
+   "venue": "Nature Reviews Neuroscience 14(5):365-376",
+   "doi": "10.1038/nrn3475",
+   "url": "https://doi.org/10.1038/nrn3475",
+   "type": "article"
+  },
+  "osc2015": {
+   "authors": "Open Science Collaboration",
+   "year": 2015,
+   "title": "Estimating the reproducibility of psychological science",
+   "venue": "Science 349(6251):aac4716",
+   "doi": "10.1126/science.aac4716",
+   "url": "https://doi.org/10.1126/science.aac4716",
+   "type": "article"
+  },
+  "simmons2011": {
+   "authors": "Simmons JP, Nelson LD, Simonsohn U",
+   "year": 2011,
+   "title": "False-positive psychology: undisclosed flexibility in data collection and analysis allows presenting anything as significant",
+   "venue": "Psychological Science 22(11):1359-1366",
+   "doi": "10.1177/0956797611417632",
+   "url": "https://doi.org/10.1177/0956797611417632",
+   "type": "article"
+  },
+  "nosek2018": {
+   "authors": "Nosek BA, Ebersole CR, DeHaven AC, Mellor DT",
+   "year": 2018,
+   "title": "The preregistration revolution",
+   "venue": "Proceedings of the National Academy of Sciences 115(11):2600-2606",
+   "doi": "10.1073/pnas.1708274114",
+   "url": "https://doi.org/10.1073/pnas.1708274114",
+   "type": "article"
+  },
+  "bakdash2017": {
+   "authors": "Bakdash JZ, Marusich LR",
+   "year": 2017,
+   "title": "Repeated measures correlation",
+   "venue": "Frontiers in Psychology 8:456",
+   "doi": "10.3389/fpsyg.2017.00456",
+   "url": "https://doi.org/10.3389/fpsyg.2017.00456",
+   "type": "article"
+  },
+  "altman1995": {
+   "authors": "Altman DG, Bland JM",
+   "year": 1995,
+   "title": "Absence of evidence is not evidence of absence",
+   "venue": "BMJ 311(7003):485",
+   "doi": "10.1136/bmj.311.7003.485",
+   "url": "https://doi.org/10.1136/bmj.311.7003.485",
+   "type": "article"
+  },
+  "hernan2020": {
+   "authors": "Hernán MA, Robins JM",
+   "year": 2020,
+   "title": "Causal Inference: What If",
+   "venue": "Chapman & Hall/CRC",
+   "doi": null,
+   "url": "https://miguelhernan.org/whatifbook",
+   "type": "book"
+  }
+ }
+}

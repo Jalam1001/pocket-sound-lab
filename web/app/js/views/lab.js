@@ -133,7 +133,7 @@ function projMenu(btn) {
 async function editProject() {
   const p = st.project;
   const f = (lbl, key, area) => h('label', { class: 'field' }, h('span', {}, lbl), area ? h('textarea', { 'data-k': key, rows: 3 }, p[key] || '') : h('input', { type: 'text', 'data-k': key, value: p[key] || '' }));
-  const body = h('div', { class: 'stack' }, f('Title', 'name'), f('Research objective', 'objective', 1), f('Experimental methodology', 'methodology', 1), f('Dataset description', 'description', 1));
+  const body = h('div', { class: 'stack' }, f('Title', 'name'), f('Research objective', 'objective', 1), f('Research questions and hypotheses', 'hypotheses', 1), f('Experimental methodology', 'methodology', 1), f('Dataset description', 'description', 1));
   if ((await sheet('Project description', body, [['Cancel', null], ['Save', 'ok', 'primary']])) !== 'ok') return;
   for (const e of body.querySelectorAll('[data-k]')) p[e.dataset.k] = e.value;
   await P.saveProject(p); await refreshProjects(p.id);
@@ -531,7 +531,7 @@ async function exportStats() {
 async function report() {
   if (!st.project) return;
   const { makeReport } = await import('../report.js');
-  const html = await makeReport(st.project, st.ds, rows(), st.filter);
+  const html = await makeReport(st.project, st.ds, rows(), st.filter, { demo: !!st.project.demo });
   await saveFile(`${safeName(st.project.name)}_report_${stamp()}.html`, 'text/html', html);
 }
 async function demoProject() {

@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ZIG="${ZIG:-python3 -m ziglang}"
 mkdir -p web/app/engine
-$ZIG cc --target=wasm32-wasi -mexec-model=reactor -O2 -std=c11 -D_POSIX_C_SOURCE=200809L \
+$ZIG cc --target=wasm32-wasi -mexec-model=reactor -O2 -ffp-contract=off -std=c11 -D_POSIX_C_SOURCE=200809L \
   -o web/app/engine/psl.wasm \
   core/src/jsonw.c core/src/dsp.c core/src/decoder.c core/src/analyzer.c core/src/live.c \
   core/src/signals.c core/src/dispatch.c research/src/stats.c tools/wasm_glue.c \

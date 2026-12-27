@@ -48,7 +48,7 @@ static double now_ms(void) {
   clock_gettime(CLOCK_MONOTONIC, &ts);
   return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
 }
-static char *bench(const double *a, int n) {
+static char *bench(const double *a, int n, const uint8_t *data, size_t dlen) {
   int kind = n > 0 ? (int)a[0] : 0, size = n > 1 ? (int)a[1] : 4096, reps = n > 2 ? (int)a[2] : 100;
   if (reps < 1) reps = 1;
   if (reps > 100000) reps = 100000;
@@ -75,6 +75,43 @@ static char *bench(const double *a, int n) {
     for (int k = 0; k < reps; k++) { char *o = psl_stats_corr(X, (size_t)m, (size_t)p, k % 2, 0, 3, 0); chk += o ? strlen(o) : 0; free(o); }
     free(X);
     jw_ks(&w, "kind", "correlation");
+  } else if (kind == 2 || kind == 3) {
+    /* 2: decode + full analysis of `size` seconds of 48 kHz pink noise as a
+     *    16-bit WAV (default settings); 3: live analysis of the same audio fed
+     *    in 4800-sample (100 ms) blocks with one snapshot per block. */
+    double secs = size < 1 ? 1 : size > 600 ? 600 : size, sp[2] = { 0.1, 7 };
+    size_t frames = 0; char desc[128];
+    float *pcm = psl_signal_generate(4, 48000, secs, 1, sp, 2, &frames, desc, sizeof desc);
+    size_t wl = 0; uint8_t *wav = pcm ? psl_wav_write(pcm, frames, 1, 48000, 16, &wl) : NULL;
+    if (!pcm || !wav) { free(pcm); free(wav); jw_free(&w); return err("out of memory"); }
+    psl_params P; psl_params_default(&P);
+    t0 = now_ms();
+    for (int k = 0; k < reps; k++) {
+      if (kind == 2) {
+        char e[128]; psl_decoder *d = psl_decoder_open(wav, wl, e, sizeof e);
+        if (!d) break;
+        char *o = psl_analyze(d, &P, NULL, NULL, NULL); chk += o ? strlen(o) : 0; free(o); psl_decoder_close(d);
+      } else {
+        psl_live *L = psl_live_create(48000, &P, 0.1);
+        for (size_t i = 0; i + 4800 <= frames; i += 4800) { psl_live_feed(L, pcm + i, 4800); char *o = psl_live_snapshot(L); chk += o ? strlen(o) : 0; free(o); }
+        psl_live_destroy(L);
+      }
+    }
+    free(pcm); free(wav);
+    jw_ks(&w, "kind", kind == 2 ? "analysis" : "live"); jw_knf(&w, "audio_seconds", secs, 3);
+    if (kind == 3) jw_ki(&w, "snapshots_per_rep", (long long)(frames / 4800));
+  } else if (kind == 4) { /* decode the given file (MP3 or WAV) to float PCM, reps times */
+    if (!data || !dlen) { jw_free(&w); return err("benchmark 4 needs a file"); }
+    float *buf = malloc(sizeof(float) * 8192 * 8); size_t total = 0;
+    t0 = now_ms();
+    for (int k = 0; k < reps; k++) {
+      char e[128]; psl_decoder *d = psl_decoder_open(data, dlen, e, sizeof e);
+      if (!d) { free(buf); jw_free(&w); return err(e); }
+      size_t got; while ((got = psl_decoder_read(d, buf, 8192)) > 0) { total += got; chk += buf[0]; }
+      psl_decoder_close(d);
+    }
+    free(buf);
+    jw_ks(&w, "kind", "decode"); jw_ki(&w, "frames_per_rep", (long long)(total / (size_t)reps));
   } else {
     jw_free(&w); return err("unknown benchmark kind");
   }
@@ -209,7 +246,7 @@ char *psl_dispatch(int op, int64_t handle, const double *a, int na, const uint8_
       if ((size_t)na < 3 + n * p) return err("not enough data values");
       return psl_stats_pca(a + 3, n, p, (int)a[2]);
     }
-    case PSL_OP_BENCH: return bench(a, na);
+    case PSL_OP_BENCH: return bench(a, na, data, nd);
     case PSL_OP_LIVE_WAV: return err("recording is written by the host app, not the engine");
   }
   return err("unknown operation");

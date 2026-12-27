@@ -1,8 +1,8 @@
 # Validation results: native
 
-284 of 284 checks passed (0 failed) in 12.6 s.
+284 of 284 checks passed (0 failed) in 10.3 s.
 
-Engine: `/home/claude/pocket-sound-lab/build/psl_cli`, {'ok': True, 'app_version': '0.1.0', 'algorithm_version': '1.0.0', 'stats_version': '1.0.0', 'build': 'native'}
+Engine: `build/psl_cli`, {'ok': True, 'app_version': '0.1.0', 'algorithm_version': '1.0.0', 'stats_version': '1.0.0', 'build': 'native'}
 
 References: NumPy 2.5.3, SciPy 1.18.1, ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers, Python 3.13.18 on Linux x86_64.
 

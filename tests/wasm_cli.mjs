@@ -28,6 +28,18 @@ if (cmd === 'analyze' || cmd === 'info') {
   else if (op === 'corr') out(eng.call(OP.STATS_CORR, 0, [n, p, o[0] || 0, o[1] || 0, o[2] || 0, o[3] || 0, ...flat]));
   else if (op === 'regress' || op === 'groups') out(eng.call(op === 'regress' ? OP.STATS_REGRESS : OP.STATS_GROUPS, 0, [n, o[0] || 0, ...R.map((r) => r[0]), ...R.map((r) => r[1])]));
   else if (op === 'pca') out(eng.call(OP.STATS_PCA, 0, [n, p, o.length ? o[0] : 1, ...flat]));
+} else if (cmd === 'decodebench') {
+  out(eng.call(OP.BENCH, 0, [4, 0, Number(a[1] || 10)], readFileSync(a[0])));
+} else if (cmd === 'batch') {
+  const files = []; let od = 0, an = 0;
+  for (const f of a) {
+    const b = readFileSync(f); let t0 = performance.now();
+    const o = eng.call(OP.DECODE_OPEN, 0, [], b); const t1 = performance.now();
+    const r = eng.call(OP.ANALYZE, o.handle, []); const t2 = performance.now();
+    eng.call(OP.DECODE_CLOSE, o.handle);
+    files.push({ file: f, open_ms: t1 - t0, analyze_ms: t2 - t1, json_bytes: JSON.stringify(r).length }); od += t1 - t0; an += t2 - t1;
+  }
+  out({ ok: true, files, open_ms: od, analyze_ms: an });
 } else if (cmd === 'bench') out(eng.call(OP.BENCH, 0, a.map(Number)));
 else if (cmd === 'version') out(eng.call(OP.VERSION));
 else { console.error('unknown command'); process.exit(1); }

@@ -25,7 +25,7 @@ export const PRESET_VARS = [
 
 export async function listProjects() { return (await db.all('projects')).sort((a, b) => b.updated.localeCompare(a.updated)); }
 export async function newProject(name) {
-  const p = { id: uid('prj'), name, objective: '', methodology: '', description: '', variables: [], observations: [], created: new Date().toISOString(), updated: new Date().toISOString() };
+  const p = { id: uid('prj'), name, objective: '', hypotheses: '', methodology: '', description: '', variables: [], observations: [], created: new Date().toISOString(), updated: new Date().toISOString() };
   await db.put('projects', p); return p;
 }
 export async function saveProject(p) { p.updated = new Date().toISOString(); await db.put('projects', p); return p; }

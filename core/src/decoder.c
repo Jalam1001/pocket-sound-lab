@@ -11,6 +11,9 @@
 #define MINIMP3_IMPLEMENTATION
 #define MINIMP3_FLOAT_OUTPUT
 #define MINIMP3_NO_STDIO
+/* Same scalar code path on every platform (x86, ARM, WebAssembly), so MP3
+ * decoding gives bit-identical samples in all builds. */
+#define MINIMP3_NO_SIMD
 #include "../third_party/minimp3/minimp3_ex.h"
 
 struct psl_decoder {
