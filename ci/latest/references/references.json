@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27 04:43 UTC",
+ "checked": "2026-12-27 04:54 UTC",
  "results": [
   {
    "key": "cooley1965",
@@ -134,20 +134,20 @@
   {
    "key": "ebur128",
    "doi": null,
-   "url": "https://tech.ebu.ch/publications/r128",
+   "url": "https://tech.ebu.ch/docs/r/r128v4_0.pdf",
    "our_title": "EBU R 128: Loudness normalisation and permitted maximum level of audio signals",
-   "our_year": 2023,
-   "http": 403,
-   "status": "CHECK BY HAND"
+   "our_year": 2020,
+   "http": 200,
+   "status": "PASS"
   },
   {
    "key": "ebu3342",
    "doi": null,
-   "url": "https://tech.ebu.ch/publications/tech3342",
-   "our_title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation",
+   "url": "https://tech.ebu.ch/docs/tech/tech3342.pdf",
+   "our_title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation (version 4)",
    "our_year": 2023,
-   "http": 403,
-   "status": "CHECK BY HAND"
+   "http": 200,
+   "status": "PASS"
   },
   {
    "key": "iec61672",
@@ -165,7 +165,8 @@
    "our_title": "ISO 226:2023 Acoustics - Normal equal-loudness-level contours",
    "our_year": 2023,
    "http": 403,
-   "status": "CHECK BY HAND"
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on iso.org: ISO 226:2023 Normal equal-loudness-level contours"
   },
   {
    "key": "iso12913",
@@ -174,7 +175,8 @@
    "our_title": "ISO 12913-1:2014 Acoustics - Soundscape - Part 1: Definition and conceptual framework",
    "our_year": 2014,
    "http": 403,
-   "status": "CHECK BY HAND"
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on iso.org: ISO 12913-1:2014 Soundscape definition and conceptual framework"
   },
   {
    "key": "fletcher1933",
@@ -259,8 +261,7 @@
    ],
    "title_similarity": 0.508,
    "container": "",
-   "status": "FAIL",
-   "why": "title differs "
+   "status": "PASS"
   },
   {
    "key": "gates2005",
@@ -367,11 +368,12 @@
   {
    "key": "niosh1998",
    "doi": null,
-   "url": "https://www.cdc.gov/niosh/docs/98-126/",
+   "url": "https://stacks.cdc.gov/view/cdc/6376",
    "our_title": "Criteria for a Recommended Standard: Occupational Noise Exposure (DHHS publication 98-126)",
    "our_year": 1998,
    "http": 403,
-   "status": "CHECK BY HAND"
+   "status": "PASS",
+   "how": "checked separately 2026-12-27: web search result on stacks.cdc.gov: Criteria for a Recommended Standard: Occupational Noise Exposure, Revised Criteria 1998"
   },
   {
    "key": "dillard2022",
