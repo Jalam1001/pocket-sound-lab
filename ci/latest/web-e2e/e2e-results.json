@@ -1,5 +1,5 @@
 {
- "started": "2026-12-27T04:54:58.292Z",
+ "started": "2026-12-27T05:11:43.935Z",
  "checks": [
   {
    "name": "phone: app starts with the wasm engine",
@@ -24,7 +24,7 @@
   {
    "name": "phone: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-04-55-41.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-05-12-26.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "phone: MP3 analysed, result groups shown",
@@ -98,8 +98,8 @@
   },
   {
    "name": "phone: statistics \"scatter\" ran without error",
-   "result": "FAIL",
-   "detail": "the X variable is constant"
+   "result": "PASS",
+   "detail": ""
   },
   {
    "name": "phone: statistics \"groups\" ran without error",
@@ -174,7 +174,7 @@
   {
    "name": "tablet: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-04-57-14.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-05-13-59.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "tablet: MP3 analysed, result groups shown",
@@ -248,8 +248,8 @@
   },
   {
    "name": "tablet: statistics \"scatter\" ran without error",
-   "result": "FAIL",
-   "detail": "the X variable is constant"
+   "result": "PASS",
+   "detail": ""
   },
   {
    "name": "tablet: statistics \"groups\" ran without error",
@@ -304,7 +304,7 @@
   {
    "name": "browser benchmark ran (WebAssembly in headless Chromium on the CI runner)",
    "result": "PASS",
-   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":57.74,\"corr_200x20_ms\":5.51,\"analysis_60s_ms\":1990.3,\"analysis_checksum\":454531,\"live_60s_ms\":396.3,\"mp3_decode_4s_ms\":4.23,\"batch_ms\":2439.4000000001397,\"batch_files\":20,\"roundtrip_10s_ms\":347.9000000001397,\"result_json_kb\":222.3212890625,\"wall_ms"
+   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":59.02,\"corr_200x20_ms\":5.51,\"analysis_60s_ms\":1934.3,\"analysis_checksum\":454531,\"live_60s_ms\":396.9,\"mp3_decode_4s_ms\":4.212,\"batch_ms\":2338.3000000000466,\"batch_files\":20,\"roundtrip_10s_ms\":352.10000000009313,\"result_json_kb\":222.3212890625,\"wall_"
   },
   {
    "name": "web app reloads and starts with the network off",
@@ -315,7 +315,7 @@
  "errors": [],
  "benchmark": {
   "app": "0.1.0",
-  "measured_at": "2026-12-27T04:58:15.430Z",
+  "measured_at": "2026-12-27T05:15:01.399Z",
   "device": {
    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
    "cores": 2,
@@ -325,25 +325,25 @@
    {
     "engine": "WebAssembly",
     "kind": "wasm",
-    "fft4096_us": 57.74,
+    "fft4096_us": 59.02,
     "corr_200x20_ms": 5.51,
-    "analysis_60s_ms": 1990.3,
+    "analysis_60s_ms": 1934.3,
     "analysis_checksum": 454531,
-    "live_60s_ms": 396.3,
-    "mp3_decode_4s_ms": 4.23,
-    "batch_ms": 2439.4000000001397,
+    "live_60s_ms": 396.9,
+    "mp3_decode_4s_ms": 4.212,
+    "batch_ms": 2338.3000000000466,
     "batch_files": 20,
-    "roundtrip_10s_ms": 347.9000000001397,
+    "roundtrip_10s_ms": 352.10000000009313,
     "result_json_kb": 222.3212890625,
-    "wall_ms": 5951.5,
+    "wall_ms": 5806.199999999953,
     "js_heap_mb": 16.307830810546875
    }
   ]
  },
- "finished": "2026-12-27T04:58:19.171Z",
+ "finished": "2026-12-27T05:15:05.207Z",
  "summary": {
-  "pass": 60,
-  "fail": 2,
+  "pass": 62,
+  "fail": 0,
   "page_errors": 0
  }
 }
