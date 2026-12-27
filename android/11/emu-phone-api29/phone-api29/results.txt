@@ -1,0 +1,6 @@
+PASS  APK installs (adb install, permissions granted at install)
+PASS  App has no internet permission
+PASS  App opens and keeps running (pid 3415)
+NOTE  This emulator's built-in WebView is older than version 80; the app shows its update message instead of the interface.
+PASS  Old WebView detected and the update message shown (no crash)
+fails=0

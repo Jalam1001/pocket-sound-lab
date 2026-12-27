@@ -1,0 +1,210 @@
+{
+ "checks": [
+  {
+   "name": "app starts with the native C engine (Google sdk_gphone_x86_64, Android 11, x86_64, WebView com.google.android.webview 83.0.4103.106)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
+   "result": "PASS",
+   "detail": "−87.4"
+  },
+  {
+   "name": "live level updates (−87.4)",
+   "result": "PASS",
+   "detail": "−87.4"
+  },
+  {
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-07-08-58.wav · 0:04.4 · mono 48.0 kHz)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "stereo WAV analysed, 13 chart kinds",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-17.json)",
+   "result": "PASS",
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-07-09-17.json"
+  },
+  {
+   "name": "demonstration study: 20 recordings analysed with the native engine in 24.2 s (20 rows)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"corr\" shows its result (All pairs, strongest first)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"corr\" on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"scatter\" shows its result (Linear regression)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"scatter\" on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"groups\" shows its result (Kruskal-Wallis (rank))",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"groups\" on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"pca\" shows its result (Explained variance by component)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"pca\" on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"describe\" shows its result (Descriptive statistics)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "statistics \"describe\" on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "knowledge search on the device",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "native and WebAssembly benchmark measured on this device",
+   "result": "PASS",
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly (no worker)\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"2221.82\",\"6889.70\"],[\"Batch: 20 demonstration files (ms)\",\"3577.30\",\"8449.40\"],[\"Live analysis of 60 s of audio (ms)\",\"483.47\",\"1428.00\"]]"
+  }
+ ],
+ "errors": [],
+ "device": {
+  "kind": "native",
+  "dev": {
+   "manufacturer": "Google",
+   "model": "sdk_gphone_x86_64",
+   "device": "generic_x86_64_arm64",
+   "android": "11",
+   "sdk": 30,
+   "abi": "x86_64",
+   "cores": 2,
+   "memory_gb": 4.1,
+   "webview": "com.google.android.webview 83.0.4103.106",
+   "app_version": "0.1.0",
+   "emulator": true
+  },
+  "ua": "Mozilla/5.0 (Linux; Android 11; sdk_gphone_x86_64 Build/RSR1.240422.006; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/83.0.4103.106 Mobile Safari/537.36"
+ },
+ "batch_seconds": 24.21,
+ "benchmark_table": [
+  [
+   "Measure",
+   "Native C (Android NDK)",
+   "WebAssembly (no worker)"
+  ],
+  [
+   "Decode and analyse 60 s of 48 kHz audio (ms)",
+   "2221.82",
+   "6889.70"
+  ],
+  [
+   "Batch: 20 demonstration files (ms)",
+   "3577.30",
+   "8449.40"
+  ],
+  [
+   "Live analysis of 60 s of audio (ms)",
+   "483.47",
+   "1428.00"
+  ],
+  [
+   "Decode a 4 s MP3 (ms)",
+   "11.26",
+   "11.36"
+  ],
+  [
+   "One 4096-point FFT (µs)",
+   "161.16",
+   "214.64"
+  ],
+  [
+   "Correlation matrix, 200 × 20 (ms)",
+   "5.47",
+   "19.96"
+  ],
+  [
+   "Analyse 10 s including results to screen (ms)",
+   "773.00",
+   "1366.80"
+  ],
+  [
+   "Process CPU time (ms)",
+   "10196.00",
+   "—"
+  ],
+  [
+   "CPU use during the test (% of one core)",
+   "112.62",
+   "—"
+  ],
+  [
+   "Native engine memory in use after (MB)",
+   "38.56",
+   "—"
+  ],
+  [
+   "WebAssembly engine memory (MB)",
+   "—",
+   "73.31"
+  ],
+  [
+   "Battery charge used (µAh)",
+   "0.00",
+   "0.00"
+  ],
+  [
+   "Size of the 60 s result (characters)",
+   "454536",
+   "454531"
+  ]
+ ],
+ "summary": {
+  "pass": 22,
+  "fail": 0,
+  "page_errors": 0
+ }
+}

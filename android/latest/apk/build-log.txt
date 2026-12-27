@@ -1,8 +1,8 @@
 build-tools /usr/local/lib/android/sdk/build-tools/37.0.0, platform android-34, NDK /usr/local/lib/android/sdk/ndk/30.0.16248370
--rwxr-xr-x 1 runner runner 180984 Dec 27 06:52 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/arm64-v8a/libpsl.so
--rwxr-xr-x 1 runner runner 176096 Dec 27 06:52 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/armeabi-v7a/libpsl.so
--rwxr-xr-x 1 runner runner 224516 Dec 27 06:53 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/x86/libpsl.so
--rwxr-xr-x 1 runner runner 212760 Dec 27 06:52 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/x86_64/libpsl.so
+-rwxr-xr-x 1 runner runner 180984 Dec 27 07:03 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/arm64-v8a/libpsl.so
+-rwxr-xr-x 1 runner runner 176096 Dec 27 07:04 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/armeabi-v7a/libpsl.so
+-rwxr-xr-x 1 runner runner 224516 Dec 27 07:04 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/x86/libpsl.so
+-rwxr-xr-x 1 runner runner 212760 Dec 27 07:04 /home/runner/work/pocket-sound-lab/pocket-sound-lab/build/android/apk/lib/x86_64/libpsl.so
 ('64a29eb28f3d', 36)
 Note: /home/runner/work/pocket-sound-lab/pocket-sound-lab/android/app/src/main/java/org/pocketlab/soundlab/MainActivity.java uses or overrides a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
@@ -24,5 +24,5 @@ V3.0 Signer: key size (bits): 3072
 V3.0 Signer: public key SHA-256 digest: e5e5c5ac71616d70a4f8e4757d1f4fe370b18402b810423e5f13717b9903476f
 V3.0 Signer: public key SHA-1 digest: 6a458dbea7f95e336e590d84f4f855758d6baf9b
 V3.0 Signer: public key MD5 digest: f8edd397319def4acd98edd3166c9bf9
--rw-r--r-- 1 runner runner 10209522 Dec 27 06:53 /home/runner/work/pocket-sound-lab/pocket-sound-lab/apk/PocketSoundLab-v0.1.0.apk
-5e57f762859a16e6c3640ef40f026b64543ee2efde3f31ca77fbf8bf84f0962a  /home/runner/work/pocket-sound-lab/pocket-sound-lab/apk/PocketSoundLab-v0.1.0.apk
+-rw-r--r-- 1 runner runner 10209522 Dec 27 07:04 /home/runner/work/pocket-sound-lab/pocket-sound-lab/apk/PocketSoundLab-v0.1.0.apk
+6ed38f4185940ff36a49df62c1bc660c0a83ca98fc75595c5db18bc690e8ef89  /home/runner/work/pocket-sound-lab/pocket-sound-lab/apk/PocketSoundLab-v0.1.0.apk

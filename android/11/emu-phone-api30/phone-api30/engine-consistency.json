@@ -1,0 +1,454 @@
+{
+ "files": [
+  {
+   "file": "rain_light.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 573.5,
+   "wasm_ms": 2784.69999999999,
+   "build": "android-ndk"
+  },
+  {
+   "file": "rain_steady.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 581.2000000000262,
+   "wasm_ms": 781.3999999999869,
+   "build": "android-ndk"
+  },
+  {
+   "file": "rain_heavy.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 805.5999999999985,
+   "wasm_ms": 1059.600000000013,
+   "build": "android-ndk"
+  },
+  {
+   "file": "stream_small.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 461.29999999998836,
+   "wasm_ms": 1576.599999999984,
+   "build": "android-ndk"
+  },
+  {
+   "file": "stream_fast.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 586.5,
+   "wasm_ms": 1153.8000000000175,
+   "build": "android-ndk"
+  },
+  {
+   "file": "river_low.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 399.20000000000437,
+   "wasm_ms": 1111.099999999984,
+   "build": "android-ndk"
+  },
+  {
+   "file": "wind_soft.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 479.3999999999942,
+   "wasm_ms": 1002.0999999999913,
+   "build": "android-ndk"
+  },
+  {
+   "file": "wind_gusty.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 672.9000000000015,
+   "wasm_ms": 1018.1000000000058,
+   "build": "android-ndk"
+  },
+  {
+   "file": "wind_strong.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 1095.7999999999956,
+   "wasm_ms": 935.3000000000175,
+   "build": "android-ndk"
+  },
+  {
+   "file": "birds_sparse.wav",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 461.900000000016,
+   "wasm_ms": 1039.0000000000146,
+   "build": "android-ndk"
+  },
+  {
+   "file": "birds_chorus.wav",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 658.5999999999767,
+   "wasm_ms": 1193.6000000000058,
+   "build": "android-ndk"
+  },
+  {
+   "file": "birds_trill.wav",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 1437.2999999999884,
+   "wasm_ms": 1349.000000000029,
+   "build": "android-ndk"
+  },
+  {
+   "file": "machine_motor.wav",
+   "native_vs_wasm": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_ms": 760.9999999999927,
+   "wasm_ms": 996.6000000000058,
+   "build": "android-ndk"
+  },
+  {
+   "file": "machine_pump.wav",
+   "native_vs_wasm": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_ms": 527.2999999999956,
+   "wasm_ms": 1109.7000000000116,
+   "build": "android-ndk"
+  },
+  {
+   "file": "machine_drill.wav",
+   "native_vs_wasm": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_ms": 400.1000000000131,
+   "wasm_ms": 1182.0999999999913,
+   "build": "android-ndk"
+  },
+  {
+   "file": "traffic_light.wav",
+   "native_vs_wasm": {
+    "n": 63,
+    "same": 63,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 63,
+    "same": 63,
+    "big": []
+   },
+   "native_ms": 407.5,
+   "wasm_ms": 1022.0999999999913,
+   "build": "android-ndk"
+  },
+  {
+   "file": "traffic_heavy.wav",
+   "native_vs_wasm": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 58,
+    "same": 58,
+    "big": []
+   },
+   "native_ms": 660.7000000000189,
+   "wasm_ms": 730.9999999999854,
+   "build": "android-ndk"
+  },
+  {
+   "file": "city_hum.wav",
+   "native_vs_wasm": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_ms": 554.5000000000146,
+   "wasm_ms": 719.0999999999913,
+   "build": "android-ndk"
+  },
+  {
+   "file": "fan_desk.wav",
+   "native_vs_wasm": {
+    "n": 56,
+    "same": 56,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 56,
+    "same": 56,
+    "big": []
+   },
+   "native_ms": 377.59999999999854,
+   "wasm_ms": 708.8000000000029,
+   "build": "android-ndk"
+  },
+  {
+   "file": "hum_mains.wav",
+   "native_vs_wasm": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 64,
+    "same": 64,
+    "big": []
+   },
+   "native_ms": 328.0999999999767,
+   "wasm_ms": 726.9000000000087,
+   "build": "android-ndk"
+  },
+  {
+   "file": "chant_drone.wav",
+   "native_vs_wasm": {
+    "n": 62,
+    "same": 62,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 62,
+    "same": 62,
+    "big": []
+   },
+   "native_ms": 280.49999999998545,
+   "wasm_ms": 694.4999999999709,
+   "build": "android-ndk"
+  },
+  {
+   "file": "rhythm_120.wav",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 519.1999999999825,
+   "wasm_ms": 630.8000000000175,
+   "build": "android-ndk"
+  },
+  {
+   "file": "bell_strike.wav",
+   "native_vs_wasm": {
+    "n": 62,
+    "same": 62,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 62,
+    "same": 62,
+    "big": []
+   },
+   "native_ms": 562.3000000000247,
+   "wasm_ms": 403,
+   "build": "android-ndk"
+  },
+  {
+   "file": "tone_440.wav",
+   "native_vs_wasm": {
+    "n": 61,
+    "same": 61,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 61,
+    "same": 61,
+    "big": []
+   },
+   "native_ms": 304.4999999999927,
+   "wasm_ms": 410.40000000000873,
+   "build": "android-ndk"
+  },
+  {
+   "file": "stereo_birds_wind.wav",
+   "native_vs_wasm": {
+    "n": 71,
+    "same": 71,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 71,
+    "same": 71,
+    "big": []
+   },
+   "native_ms": 514.2999999999884,
+   "wasm_ms": 632.3999999999942,
+   "build": "android-ndk"
+  },
+  {
+   "file": "birds_chorus.mp3",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 440.19999999997526,
+   "wasm_ms": 422.1000000000058,
+   "build": "android-ndk"
+  },
+  {
+   "file": "rhythm_120.mp3",
+   "native_vs_wasm": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_vs_host": {
+    "n": 60,
+    "same": 60,
+    "big": []
+   },
+   "native_ms": 369,
+   "wasm_ms": 393.49999999998545,
+   "build": "android-ndk"
+  }
+ ],
+ "chart_and_list_numbers": {
+  "numbers": 227854,
+  "identical": 227854,
+  "beyond_rounding": 0,
+  "examples": []
+ },
+ "summary": {
+  "native_vs_wasm": {
+   "numbers": 1635,
+   "identical": 1635,
+   "beyond_rounding": 0
+  },
+  "native_vs_host": {
+   "numbers": 1635,
+   "identical": 1635,
+   "beyond_rounding": 0
+  }
+ }
+}
