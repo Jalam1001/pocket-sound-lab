@@ -389,7 +389,7 @@ async function pickVars() {
 }
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : NaN);
 async function runStats() {
-  el.out.innerHTML = ''; st.lastStats = null;
+  el.out.innerHTML = ''; st.lastStats = null; if (el.read) el.read.textContent = '';
   if (!st.ds) return;
   const R = rows(), nv = numVars(), find = (id) => nv.find((v) => v.id === id);
   const rep = P.isRepeated(R) ? 1 : 0;
@@ -477,7 +477,7 @@ async function runStats() {
       const used = res.rows.map((i) => R[i]), cats = [...new Set(used.map((r) => r.rec.category || 'none'))];
       const pal = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', '#ff7b7b', '#ffd166', '#9ad1ff', '#c8a2ff'];
       const sx = res.scores.map((s) => s[0]), sy = res.scores.map((s) => s[1] ?? 0), [xa, xb] = ext(sx), [ya, yb] = ext(sy);
-      chart.set({ x: { label: `PC1 (${fmt(res.explained_pct[0])}%)`, min: xa, max: xb }, y: { label: `PC2 (${fmt(res.explained_pct[1])}%)`, min: ya, max: yb }, series: [{ kind: 'points', x: sx, y: sy, colors: used.map((r) => pal[cats.indexOf(r.rec.category || 'none') % pal.length]), labels: used.length <= 30 ? used.map((r) => r.rec.name.replace(/\.[^.]+$/, '').slice(0, 14)) : null }], zoom: false });
+      chart.set({ x: { label: `PC1 (${fmt(res.explained_pct[0])}%)`, min: xa, max: xb }, y: { label: `PC2 (${fmt(res.explained_pct[1])}%)`, min: ya, max: yb }, series: [{ kind: 'points', x: sx, y: sy, colors: used.map((r) => pal[cats.indexOf(r.rec.category || 'none') % pal.length]), labels: used.length <= 12 ? used.map((r) => r.rec.name.replace(/\.[^.]+$/, '').slice(0, 14)) : null }], zoom: false });
       el.read.textContent = 'Colours: ' + cats.map((c, i) => `${c} = ${['blue', 'orange', 'purple', 'green', 'red', 'yellow', 'light blue', 'lilac'][i % 8]}`).join(', ');
       el.c2title.textContent = 'Loadings on PC1 and PC2';
       const lx = res.loadings.map((l) => l[0]), ly = res.loadings.map((l) => l[1] ?? 0);

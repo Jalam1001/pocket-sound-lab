@@ -125,7 +125,15 @@ export class Chart {
     const g = this.g, A = this.area, sp = this.spec;
     g.strokeStyle = css('--line'); g.lineWidth = 1.5; g.strokeRect(A.x, A.y, A.w, A.h);
     g.fillStyle = css('--text-2'); g.textBaseline = 'top'; g.textAlign = 'center';
-    if (sp.categories) sp.categories.forEach((c, i) => { const x = A.x + (i + 0.5) * A.w / sp.categories.length; g.fillText(String(c).slice(0, 12), x, A.y + A.h + 4); });
+    if (sp.categories) {
+      // Shorten each label to fit its slot (with an ellipsis), so neighbours never overlap.
+      const slot = A.w / sp.categories.length - 6;
+      sp.categories.forEach((c, i) => {
+        const x = A.x + (i + 0.5) * A.w / sp.categories.length; let t = String(c);
+        if (g.measureText(t).width > slot) { while (t.length > 1 && g.measureText(t + '…').width > slot) t = t.slice(0, -1); t += '…'; }
+        g.fillText(t, x, A.y + A.h + 4);
+      });
+    }
     else for (const t of this.xt) { const x = this._px(t); if (x >= A.x - 1 && x <= A.x + A.w + 1) g.fillText(fmtTick(t, sp.x.unit), x, A.y + A.h + 4); }
     g.textAlign = 'right'; g.textBaseline = 'middle';
     for (const t of this.yt) { const y = this._py(t); if (y >= A.y - 1 && y <= A.y + A.h + 1) g.fillText(fmtTick(t, sp.y.unit), A.x - 5, y); }
@@ -212,13 +220,22 @@ export class Chart {
       return;
     }
     if (s.kind === 'points') {
-      const r = s.r || 4.5;
+      const r = s.r || 4.5; let placed = null;
       for (let i = 0; i < n; i++) {
         const x = X(i), y = s.y[i];
         if (x == null || y == null || !Number.isFinite(x) || !Number.isFinite(y)) continue;
         g.fillStyle = C((s.colors && s.colors[i]) || s.color) || css('--chart-1');
         g.beginPath(); g.arc(this._px(x), this._py(y), r, 0, 7); g.fill();
-        if (s.labels && s.labels[i]) { g.fillStyle = css('--text-2'); g.font = `${this.fs * 0.75}px system-ui`; g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText(s.labels[i], this._px(x) + 6, this._py(y) - 2); }
+        if (s.labels && s.labels[i]) {
+          // Draw a point's name only where it does not cover another name.
+          g.font = `${this.fs * 0.75}px system-ui`;
+          const lx = this._px(x) + 6, ly = this._py(y) - 2, lw = g.measureText(s.labels[i]).width, lh = this.fs * 0.8;
+          const box = [lx, ly - lh, lx + lw, ly];
+          placed = placed || [];
+          if (box[2] <= A.x + A.w && !placed.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) {
+            placed.push(box); g.fillStyle = css('--text-2'); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText(s.labels[i], lx, ly);
+          }
+        }
       }
       return;
     }

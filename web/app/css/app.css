@@ -262,7 +262,7 @@ table.data th:first-child { z-index: 3; background: var(--surface-2); }
 .sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 0 0; width: 100%; max-width: 720px; max-height: 88vh; overflow: auto; padding: 16px; }
 @media (min-width: 840px) { .sheet-backdrop { align-items: center; } .sheet { border-radius: 18px; } }
 .sheet h2 { font-size: 1.1em; margin-bottom: 12px; }
-.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; z-index: 60; font-weight: 600; max-width: 92vw; }
+.toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 12px 18px; border-radius: 12px; z-index: 60; font-weight: 600; max-width: 92vw; overflow-wrap: anywhere; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .tabs button { flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--surface-2); color: var(--text-2); font-weight: 650; cursor: pointer; }
