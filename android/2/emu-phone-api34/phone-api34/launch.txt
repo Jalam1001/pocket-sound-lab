@@ -1,0 +1,7 @@
+Starting: Intent { cmp=org.pocketlab.soundlab/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: org.pocketlab.soundlab/.MainActivity
+TotalTime: 9873
+WaitTime: 9906
+Complete
