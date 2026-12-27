@@ -1,0 +1,28 @@
+{
+ "app": "0.1.0",
+ "measured_at": "2026-12-27T10:14:12.304Z",
+ "device": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+  "cores": 4,
+  "memory_gb": 8
+ },
+ "results": [
+  {
+   "engine": "WebAssembly",
+   "kind": "wasm",
+   "fft4096_us": 85.52,
+   "corr_200x20_ms": 8.23,
+   "analysis_60s_ms": 2691.3,
+   "analysis_checksum": 454531,
+   "live_60s_ms": 598.6,
+   "mp3_decode_4s_ms": 6.082,
+   "batch_ms": 3270.600000000093,
+   "batch_files": 20,
+   "roundtrip_10s_ms": 488.10000000009313,
+   "result_json_kb": 222.3212890625,
+   "wall_ms": 8141.600000000093,
+   "wasm_memory_mb": 77.6875,
+   "js_heap_mb": 17.35687255859375
+  }
+ ]
+}

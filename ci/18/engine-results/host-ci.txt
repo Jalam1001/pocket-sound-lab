@@ -1,0 +1,4 @@
+Linux ip-10-0-143-203 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+v22.23.5
