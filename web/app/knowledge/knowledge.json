@@ -747,20 +747,20 @@
   },
   "ebur128": {
    "authors": "European Broadcasting Union",
-   "year": 2023,
+   "year": 2020,
    "title": "EBU R 128: Loudness normalisation and permitted maximum level of audio signals",
-   "venue": "EBU",
+   "venue": "EBU, Geneva, August 2020",
    "doi": null,
-   "url": "https://tech.ebu.ch/publications/r128",
+   "url": "https://tech.ebu.ch/docs/r/r128v4_0.pdf",
    "type": "standard"
   },
   "ebu3342": {
    "authors": "European Broadcasting Union",
    "year": 2023,
-   "title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation",
-   "venue": "EBU",
+   "title": "EBU Tech 3342: Loudness Range, a measure to supplement EBU R 128 loudness normalisation (version 4)",
+   "venue": "EBU, Geneva, November 2023",
    "doi": null,
-   "url": "https://tech.ebu.ch/publications/tech3342",
+   "url": "https://tech.ebu.ch/docs/tech/tech3342.pdf",
    "type": "standard"
   },
   "iec61672": {
@@ -922,7 +922,7 @@
    "title": "Criteria for a Recommended Standard: Occupational Noise Exposure (DHHS publication 98-126)",
    "venue": "NIOSH",
    "doi": null,
-   "url": "https://www.cdc.gov/niosh/docs/98-126/",
+   "url": "https://stacks.cdc.gov/view/cdc/6376",
    "type": "report"
   },
   "dillard2022": {

@@ -30,6 +30,7 @@ export function init(root) {
         h('label', { class: 'field' }, h('span', {}, 'Active calibration profile'), el.prof), el.profBtns),
       h('section', { class: 'card' }, h('h2', {}, 'Your data'),
         h('p', { class: 'small', style: { margin: '0 0 10px' } }, 'Everything stays on this device: recordings, projects, results and calibrations. The app has no account, no advertising, no tracking and sends nothing anywhere.'),
+        h('div', { class: 'row', style: { marginBottom: '10px' } }, sel('Save exported files to', 'saveTo', window.PSLNative ? [['downloads', 'Download/SoundLab folder'], ['pick', 'A folder I choose each time']] : [['downloads', "The browser's downloads"], ['pick', 'A folder I choose each time']])),
         h('div', { class: 'row' }, h('button', { class: 'btn', style: { color: 'var(--bad)', borderColor: 'var(--bad)' }, onclick: wipe, html: `${ICON.trash}Delete all data…` })))),
     h('div', { class: 'stack' },
       h('section', { class: 'card' }, h('h2', {}, 'Analysis defaults'),

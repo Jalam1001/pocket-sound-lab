@@ -328,8 +328,17 @@ function renderControls() {
   if (!st.ds) return;
   const nv = numVars();
   if (!nv.length) { C.append(h('p', { class: 'small muted' }, 'Analyse the recordings first; the measured variables then appear here.')); return; }
-  const idOr = (want, i) => (nv.find((v) => v.id === want) ? want : nv[Math.min(i, nv.length - 1)].id);
-  st.x = idOr(st.x || 'f:spectral.entropy_norm', 0); st.y = idOr(st.y || (st.project.variables[0] ? 'v:' + st.project.variables[0].id : 'f:spectral.centroid_hz'), 1);
+  // Default choices only among variables that have values (at least 3).
+  const R0 = rows(), has = (v) => R0.filter((r) => Number.isFinite(num(v.get(r)))).length >= 3;
+  const good = nv.filter(has), pool = good.length ? good : nv;
+  const pick = (cur, prefs, i) => {
+    if (cur && pool.find((v) => v.id === cur)) return cur;
+    for (const p of prefs) if (p && pool.find((v) => v.id === p)) return p;
+    return pool[Math.min(i, pool.length - 1)].id;
+  };
+  const own = st.project.variables.filter((v) => v.type === 'numeric').map((v) => 'v:' + v.id);
+  st.x = pick(st.x, ['f:spectral.entropy_norm', 'f:loudness.integrated_lufs'], 0);
+  st.y = pick(st.y, [...own, 'f:spectral.centroid_hz', 'f:levels.rms_dbfs'], 1);
   const a = st.analysis;
   if (a === 'corr' || a === 'pca') {
     if (!st.vars) {

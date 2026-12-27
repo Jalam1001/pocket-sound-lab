@@ -16,13 +16,30 @@ void psl_set_progress_hook(void (*fn)(double)) { progress_hook = fn; }
 void psl_request_cancel(int on) { cancel_flag = on; }
 void psl_free(void *p) { free(p); }
 
+/* On Android the microphone thread and the analysis thread call in at the
+ * same time, so the handle table is guarded by a lock there. */
+#ifndef __wasm__
+#include <pthread.h>
+static pthread_mutex_t slot_lock = PTHREAD_MUTEX_INITIALIZER;
+#define LOCK() pthread_mutex_lock(&slot_lock)
+#define UNLOCK() pthread_mutex_unlock(&slot_lock)
+#else
+#define LOCK()
+#define UNLOCK()
+#endif
 static int64_t put_slot(int kind, void *p) {
-  for (int i = 1; i < MAXH; i++) if (!slots[i].kind) { slots[i].kind = kind; slots[i].p = p; return i; }
-  return -1;
+  int64_t r = -1;
+  LOCK();
+  for (int i = 1; i < MAXH; i++) if (!slots[i].kind) { slots[i].kind = kind; slots[i].p = p; r = i; break; }
+  UNLOCK();
+  return r;
 }
 static void *get_slot(int64_t h, int kind) {
-  if (h <= 0 || h >= MAXH || slots[h].kind != kind) return NULL;
-  return slots[h].p;
+  void *p = NULL;
+  LOCK();
+  if (h > 0 && h < MAXH && slots[h].kind == kind) p = slots[h].p;
+  UNLOCK();
+  return p;
 }
 static char *err(const char *m) {
   jw_t w; jw_init(&w); jw_obj(&w); jw_kb(&w, "ok", 0); jw_ks(&w, "error", m); jw_end_obj(&w); return jw_finish(&w);
@@ -124,7 +141,6 @@ static char *bench(const double *a, int n, const uint8_t *data, size_t dlen) {
 
 char *psl_dispatch(int op, int64_t handle, const double *a, int na, const uint8_t *data, size_t nd) {
   char e[256] = "";
-  cancel_flag = 0;
   switch (op) {
     case PSL_OP_VERSION: {
       jw_t w; jw_init(&w); jw_obj(&w); jw_kb(&w, "ok", 1);
@@ -148,7 +164,7 @@ char *psl_dispatch(int op, int64_t handle, const double *a, int na, const uint8_
     case PSL_OP_DECODE_CLOSE: {
       psl_decoder *d = get_slot(handle, 1);
       if (!d) return err("no such file handle");
-      psl_decoder_close(d); slots[handle].kind = 0; slots[handle].p = NULL;
+      LOCK(); slots[handle].kind = 0; slots[handle].p = NULL; UNLOCK(); psl_decoder_close(d);
       return strdup("{\"ok\":true}");
     }
     case PSL_OP_INFO: {
@@ -160,6 +176,7 @@ char *psl_dispatch(int op, int64_t handle, const double *a, int na, const uint8_
       psl_decoder *d = get_slot(handle, 1);
       if (!d) return err("no such file handle");
       psl_params p; psl_params_from_array(&p, a, na);
+      cancel_flag = 0;
       return psl_analyze(d, &p, prog_adapter, NULL, &cancel_flag);
     }
     case PSL_OP_GET_BYTES: {
@@ -219,7 +236,7 @@ char *psl_dispatch(int op, int64_t handle, const double *a, int na, const uint8_
     case PSL_OP_LIVE_RESET: { psl_live *L = get_slot(handle, 2); if (!L) return err("no such live handle"); psl_live_reset(L); return strdup("{\"ok\":true}"); }
     case PSL_OP_LIVE_DESTROY: {
       psl_live *L = get_slot(handle, 2); if (!L) return err("no such live handle");
-      psl_live_destroy(L); slots[handle].kind = 0; slots[handle].p = NULL; return strdup("{\"ok\":true}");
+      LOCK(); slots[handle].kind = 0; slots[handle].p = NULL; UNLOCK(); psl_live_destroy(L); return strdup("{\"ok\":true}");
     }
     case PSL_OP_STATS_DESCRIBE: return psl_stats_describe(a, (size_t)(na > 0 ? na : 0));
     case PSL_OP_STATS_CORR: {

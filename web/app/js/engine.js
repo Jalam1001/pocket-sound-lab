@@ -62,8 +62,11 @@ class NativeEngine {
   constructor() {
     this.kind = 'native'; this.label = 'Native C (Android NDK)'; this.epoch = 1;
     this.seq = 0; this.pending = new Map();
-    window.__pslNativeResolve = (id, json) => {
+    // The app calls __pslNativeResolve(id) when a result is ready; the JSON is
+    // then fetched with take(), which avoids passing megabytes through script.
+    window.__pslNativeResolve = (id) => {
       const p = this.pending.get(id);
+      const json = window.PSLNative.take(id);
       if (!p) return;
       this.pending.delete(id);
       try { p.res(JSON.parse(json)); } catch (e) { p.rej(e); }
@@ -89,13 +92,46 @@ class NativeEngine {
   cancel() { window.PSLNative.cancel(); }
 }
 
+// Used only if Web Workers cannot start (some embedded browsers): the same
+// WebAssembly engine on the page itself. Long analyses then pause the screen.
+class PageEngine {
+  constructor() {
+    this.kind = 'wasm'; this.label = 'WebAssembly (no worker)'; this.epoch = 1; this._p = null;
+    this.ready = (async () => {
+      const { createEngine } = await import('../engine/psl-engine.js');
+      const bytes = await (await fetch(new URL('../engine/psl.wasm', import.meta.url))).arrayBuffer();
+      this.eng = await createEngine(bytes, (f) => this._p && this._p(f));
+    })();
+  }
+  async call(op, handle = 0, args = [], data = null, opts = {}) {
+    await this.ready; this._p = opts.onProgress;
+    await new Promise((r) => setTimeout(r, 0));
+    return this.eng.call(op, handle, args, data ? (data instanceof Uint8Array ? data : new Uint8Array(data)) : null);
+  }
+  cancel() { /* cannot interrupt work on the page thread */ }
+}
+function wasmEngine() {
+  const w = new WorkerEngine();
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('worker timeout')), 8000));
+  const fallback = new Promise((res) => {
+    Promise.race([w.ready, timeout]).then(() => res(w), () => { try { w.w.terminate(); } catch { /* ignore */ } const p = new PageEngine(); p.ready.then(() => res(p)); });
+  });
+  // a proxy that becomes whichever engine started
+  const proxy = { kind: 'wasm', label: 'WebAssembly', epoch: 1 };
+  proxy.ready = fallback.then((e) => { proxy.impl = e; proxy.label = e.label; });
+  proxy.call = async (...a) => { await proxy.ready; const r = await proxy.impl.call(...a); proxy.epoch = proxy.impl.epoch; return r; };
+  proxy.cancel = () => { if (proxy.impl) { proxy.impl.cancel(); proxy.epoch = proxy.impl.epoch; } };
+  Object.defineProperty(proxy, 'epoch', { get: () => (proxy.impl ? proxy.impl.epoch : 1), set: () => {} });
+  return proxy;
+}
+
 const pool = {};
 export function engineChoices() {
   return hasNative ? [['native', 'Native C (Android NDK)'], ['wasm', 'WebAssembly (in this app)']] : [['wasm', 'WebAssembly']];
 }
 export function getEngine(pref) {
   const want = hasNative && pref !== 'wasm' ? 'native' : 'wasm';
-  if (!pool[want]) pool[want] = want === 'native' ? new NativeEngine() : new WorkerEngine();
+  if (!pool[want]) pool[want] = want === 'native' ? new NativeEngine() : wasmEngine();
   return pool[want];
 }
 export const isAndroidApp = hasNative;

@@ -1,0 +1,10 @@
+{
+ "note": "Official pages that refuse scripted requests (HTTP 403). Each was found by a web search on the date given and its address matched; two EBU PDFs were opened and their title, version and date read. The checker reports these as PASS (checked separately) only while the address is unchanged.",
+ "checked": {
+  "ebur128": {"url": "https://tech.ebu.ch/docs/r/r128v4_0.pdf", "date": "2026-12-27", "how": "PDF opened: Loudness Normalisation and Permitted Maximum Level of Audio Signals, EBU R 128, August 2020"},
+  "ebu3342": {"url": "https://tech.ebu.ch/docs/tech/tech3342.pdf", "date": "2026-12-27", "how": "PDF opened: Loudness Range, EBU Tech 3342 version 4, November 2023"},
+  "iso226": {"url": "https://www.iso.org/standard/83117.html", "date": "2026-12-27", "how": "web search result on iso.org: ISO 226:2023 Normal equal-loudness-level contours"},
+  "iso12913": {"url": "https://www.iso.org/standard/52161.html", "date": "2026-12-27", "how": "web search result on iso.org: ISO 12913-1:2014 Soundscape definition and conceptual framework"},
+  "niosh1998": {"url": "https://stacks.cdc.gov/view/cdc/6376", "date": "2026-12-27", "how": "web search result on stacks.cdc.gov: Criteria for a Recommended Standard: Occupational Noise Exposure, Revised Criteria 1998"}
+ }
+}

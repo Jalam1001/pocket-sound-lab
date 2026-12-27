@@ -29,7 +29,6 @@ save(draw(64), os.path.join(ROOT, "web", "site", "favicon-64.png"))
 res = os.path.join(ROOT, "android", "app", "src", "main", "res")
 for q, s in (("mdpi", 48), ("hdpi", 72), ("xhdpi", 96), ("xxhdpi", 144), ("xxxhdpi", 192)):
     save(draw(s), f"{res}/mipmap-{q}/ic_launcher.png")
-    save(draw(s, rounded=False, inset=0.0).resize((s, s)), f"{res}/mipmap-{q}/ic_launcher_square.png")
     fg = Image.new("RGBA", (int(s * 2.25), int(s * 2.25)), (0, 0, 0, 0))  # 108dp foreground
     inner = draw(int(s * 2.25), rounded=False, inset=0.27, stroke=2.6)
     px = inner.load()

@@ -65,10 +65,18 @@ export function bytesToB64(u8) {
 export function stamp() { return new Date().toISOString().replace(/[:T]/g, '-').slice(0, 19); }
 export function safeName(s) { return String(s || 'file').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 80) || 'file'; }
 
+// Android permission prompts are answered asynchronously by the app, which
+// calls __pslPermission(kind, granted).
+const permWait = {};
+window.__pslPermission = (kind, granted) => { const r = permWait[kind]; delete permWait[kind]; if (r) r(!!granted); };
+export function nativePermission(kind) {
+  return new Promise((res) => { permWait[kind] = res; window.PSLNative.requestPermission(kind); });
+}
+
 // Save a file. On Android it goes to Download/SoundLab/ (or a folder the
 // user picks); in a browser it is downloaded. Existing files are never
 // overwritten without asking.
-export async function saveFile(name, mime, data, { pick = false } = {}) {
+export async function saveFile(name, mime, data, { pick = !!(window.__psl && window.__psl.S.settings.saveTo === 'pick') } = {}) {
   const u8 = typeof data === 'string' ? new TextEncoder().encode(data) : data instanceof Blob ? new Uint8Array(await data.arrayBuffer()) : new Uint8Array(data);
   if (window.PSLNative && window.PSLNative.exportBegin) {
     const id = window.PSLNative.exportBegin(name, mime);
@@ -76,6 +84,10 @@ export async function saveFile(name, mime, data, { pick = false } = {}) {
     for (let i = 0; i < u8.length; i += CH) window.PSLNative.exportAppend(id, bytesToB64(u8.subarray(i, i + CH)));
     if (pick) return new Promise((res) => { window.__pslExportDone = (json) => { const r = JSON.parse(json); toast(r.ok ? 'Saved' : r.error); res(r); }; window.PSLNative.exportFinishPick(id); });
     let r = JSON.parse(window.PSLNative.exportFinish(id, false));
+    if (!r.ok && r.needPermission) {
+      if (!(await nativePermission('storage'))) { window.PSLNative.exportDiscard(id); toast('Saving to Download/SoundLab needs storage permission. Use "Save to a folder I choose" instead.', 6000); return { ok: false }; }
+      r = JSON.parse(window.PSLNative.exportFinish(id, false));
+    }
     if (!r.ok && r.exists) {
       const yes = await confirmBox('Replace file?', `${name} already exists in Download/SoundLab. Replace it?`, 'Replace', true);
       if (!yes) { window.PSLNative.exportDiscard(id); toast('Not saved'); return { ok: false }; }

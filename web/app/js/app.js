@@ -8,7 +8,7 @@ export const APP_VERSION = '0.1.0';
 export const DEFAULTS = {
   theme: 'dark', size: 'normal', fft: 4096, window: 1, overlap: 0.5, channel: 0, fmin: 20, fmax: 0,
   pitchMin: 50, pitchMax: 2000, silenceDb: -60, vizCols: 800, specRows: 512, engine: 'native',
-  liveFft: 4096, liveRate: 10, recordLen: 30, freqLog: true, activeCal: null,
+  liveFft: 4096, liveRate: 10, recordLen: 30, freqLog: true, activeCal: null, saveTo: 'downloads',
 };
 export const S = { settings: { ...DEFAULTS }, cal: null, eng: null, views: {}, current: null, android: isAndroidApp };
 
@@ -84,6 +84,23 @@ async function boot() {
   window.__psl = { S, go };
   document.body.dataset.ready = '1';
 }
+// Android back button: close a dialog or menu first, then go back to Live.
+window.__pslBack = () => {
+  const sh = document.querySelector('.sheet-backdrop, .menu.popup');
+  if (sh) { sh.remove(); return true; }
+  if (S.current && S.current !== 'live') { go('live'); return true; }
+  return false;
+};
+// Files opened in Pocket Sound Lab from another Android app.
+window.__pslOpenUrl = async (url, name) => {
+  try {
+    await new Promise((r) => { const t = () => (document.body.dataset.ready ? r() : setTimeout(t, 100)); t(); });
+    const b = new Uint8Array(await (await fetch(url)).arrayBuffer());
+    const { openBytes } = await import('./audio.js');
+    const it = await openBytes(name, b);
+    await S.views.file.openItem(it);
+  } catch (e) { toast('Could not open ' + name + ': ' + e.message, 6000); }
+};
 window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (TITLES[v] && v !== S.current) go(v); });
 boot();
 export { OP };

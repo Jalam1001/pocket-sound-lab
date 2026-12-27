@@ -6,6 +6,7 @@
 // allows, and the settings actually granted are reported.
 import { S } from './app.js';
 import { OP } from './engine.js';
+import { nativePermission } from './util.js';
 
 export class Mic {
   constructor() { this.running = false; this.paused = false; this.config = null; }
@@ -14,9 +15,15 @@ export class Mic {
     const calOff = cal ? cal.offset : 0, calOn = cal ? 1 : 0;
     const pArr = [fft, S.settings.window, 0.5, S.settings.fmin, S.settings.fmax, 0, 0, 0, 400, -60, 50, 2000, calOff, calOn, 256];
     if (window.PSLNative && window.PSLNative.micStart && engine !== 'wasm') {
-      window.__pslLive = (json) => { if (this.onSnap) this.onSnap(JSON.parse(json)); };
-      window.__pslLiveStopped = (json) => { const r = JSON.parse(json); this.running = false; if (this.onAutoStop) this.onAutoStop(r); };
-      const r = JSON.parse(window.PSLNative.micStart(JSON.stringify({ params: pArr, updateMs: Math.round(1000 / updateHz), record, recordSeconds })));
+      const obj = (x) => (typeof x === 'string' ? JSON.parse(x) : x);
+      window.__pslLive = (snap) => { if (this.onSnap && !this.paused) this.onSnap(obj(snap)); };
+      window.__pslLiveStopped = (json) => { const r = obj(json); if (this.onAutoStop) this.onAutoStop(r); };
+      const req = JSON.stringify({ params: pArr, updateMs: Math.round(1000 / updateHz), record, recordSeconds });
+      let r = JSON.parse(window.PSLNative.micStart(req));
+      if (!r.ok && r.needPermission) {
+        if (!(await nativePermission('mic'))) throw Object.assign(new Error('permission refused'), { name: 'NotAllowedError' });
+        r = JSON.parse(window.PSLNative.micStart(req));
+      }
       if (!r.ok) throw new Error(r.error || 'microphone could not start');
       this.native = true; this.running = true; this.config = r.config;
       return this.config;
@@ -75,7 +82,7 @@ export class Mic {
     if (this.native) {
       const r = JSON.parse(window.PSLNative.micStop());
       this.native = false;
-      if (r.url) { const b = new Uint8Array(await (await fetch(r.url)).arrayBuffer()); return { bytes: b, rate: r.rate, seconds: r.seconds, format: '16-bit PCM' }; }
+      if (r.url) { const b = new Uint8Array(await (await fetch(r.url)).arrayBuffer()); return { bytes: b, rate: r.rate, seconds: r.seconds, format: r.format || 'PCM' }; }
       return null;
     }
     clearInterval(this.timer);

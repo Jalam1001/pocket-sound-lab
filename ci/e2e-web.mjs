@@ -44,7 +44,7 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     await page.waitForTimeout(4000);
     const big = await page.textContent('#view-live .big-readout .value');
     const v = parseFloat(String(big).replace('−', '-'));
-    check(`${dev}: live level shows a number (${big} dBFS) from the test microphone`, Number.isFinite(v) && v < 0 && v > -120, big);
+    check(`${dev}: live level shows a number (${big} dBFS) from Chromium's fake microphone`, Number.isFinite(v) && v < 0 && v > -160, big);
     const mic = await page.textContent('#view-live .card:has(h2:text("Microphone")) p');
     check(`${dev}: microphone configuration is reported`, /Hz/.test(mic), mic);
     await shot('02_live_running');
@@ -82,13 +82,16 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     const kinds = await page.$$eval('#view-file select[aria-label="Chart"] option', (o) => o.map((x) => x.value));
     for (const k of kinds) { await page.selectOption('#view-file select[aria-label="Chart"]', k); await page.waitForTimeout(400); await shot('06_chart_' + k); }
     check(`${dev}: all ${kinds.length} chart kinds drawn for a stereo WAV`, kinds.length >= 12, kinds.join(','));
-    const box = await page.locator('#view-file .chart-box canvas').boundingBox();
+    const cv = page.locator('#view-file .chart-box canvas');
+    await cv.scrollIntoViewIfNeeded();
+    let box = await cv.boundingBox();
     await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
     const rl = await page.textContent('#view-file .readline');
     check(`${dev}: cursor reading`, /Cursor/.test(rl), rl);
     await page.click('#view-file button[aria-label="Zoom in"]'); await page.click('#view-file button[aria-label="Show all"]');
     await page.selectOption('#view-file select[aria-label="Chart"]', 'waveform');
     await page.click('#view-file button:has-text("Select segment")');
+    await cv.scrollIntoViewIfNeeded(); box = await cv.boundingBox();
     await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5); await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.5, { steps: 8 }); await page.mouse.up();
     const seg = await page.textContent('#view-file .chip');

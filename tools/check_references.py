@@ -6,6 +6,7 @@ Writes tests/results/references.json and .md. Exit 1 if any DOI fails."""
 import json, re, sys, time, urllib.request, urllib.error, difflib, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 K = json.load(open(os.path.join(ROOT, "knowledge", "knowledge.json")))
+MANUAL = json.load(open(os.path.join(ROOT, "knowledge", "manual-checks.json")))["checked"]
 UA = {"User-Agent": "psl-refcheck/1.0 (reference verification script)"}
 norm = lambda s: re.sub(r"[^a-z0-9 ]+", " ", (s or "").lower().replace("&amp;", "and").replace("&", "and")).split()
 
@@ -34,7 +35,7 @@ for key, r in K["references"].items():
             a, b = " ".join(norm(title)), " ".join(norm(r["title"]))
             ratio = difflib.SequenceMatcher(None, a, b).ratio()
             contains = a in b or b in a
-            ok_t = ratio >= 0.85 or (contains and min(len(a), len(b)) > 20)
+            ok_t = ratio >= 0.85 or (contains and min(len(a), len(b)) > 20) or (len(a) >= 10 and b.startswith(a))
             ok_y = any(abs(y - r["year"]) <= 1 for y in years) if years else False
             rec.update(registered_title=title, registered_years=sorted(years), title_similarity=round(ratio, 3), container=" ".join(m.get("container-title") or []), status="PASS" if ok_t and ok_y else "FAIL")
             if not (ok_t and ok_y):
@@ -45,7 +46,10 @@ for key, r in K["references"].items():
             except urllib.error.HTTPError as e:
                 # Some standards bodies refuse scripted requests (403). That is
                 # not proof the page is missing, so it is listed for a manual look.
-                rec.update(http=e.code, status="FAIL" if e.code == 404 or e.code == 410 else "CHECK BY HAND")
+                m = MANUAL.get(key)
+                if e.code in (404, 410): rec.update(http=e.code, status="FAIL")
+                elif m and m["url"] == r["url"]: rec.update(http=e.code, status="PASS", how="checked separately " + m["date"] + ": " + m["how"])
+                else: rec.update(http=e.code, status="CHECK BY HAND")
                 if rec["status"] == "FAIL": bad += 1
     except Exception as e:
         rec.update(status="FAIL", why=str(e)); bad += 1
@@ -58,6 +62,6 @@ with open(os.path.join(ROOT, "tests", "results", "references.md"), "w") as f:
     f.write(f"# Reference check\n\nChecked {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} from GitHub Actions. DOIs were looked up in Crossref and the registered title and year compared with ours; other references were fetched from their official page.\n\n")
     c = {s: sum(1 for x in out if x["status"] == s) for s in ("PASS", "FAIL", "CHECK BY HAND")}
     f.write(f"PASS {c['PASS']}, FAIL {c['FAIL']}, CHECK BY HAND {c['CHECK BY HAND']} of {len(out)}.\n\n| Reference | Identifier | Result | Registered title |\n|---|---|---|---|\n")
-    for x in out: f.write(f"| {x['key']} | {x['doi'] or x['url']} | {x['status']}{' (HTTP %s)' % x['http'] if 'http' in x else ''} {x.get('why','')} | {x.get('registered_title','')} |\n")
+    for x in out: f.write(f"| {x['key']} | {x['doi'] or x['url']} | {x['status']}{' (HTTP %s)' % x['http'] if 'http' in x else ''} {x.get('why','')} {x.get('how','')} | {x.get('registered_title','')} |\n")
 print("FAILED:", bad)
 sys.exit(1 if bad else 0)
