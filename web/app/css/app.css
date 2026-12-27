@@ -220,6 +220,8 @@ details.group[open] > summary::after { content: "\2212"; }
 .kv .val { text-align: right; font: 600 1em/1.3 var(--mono); white-space: nowrap; }
 .kv .val .u { color: var(--muted); font-size: .8em; margin-left: 4px; }
 .kv .val.na { color: var(--muted); font-family: var(--font); font-weight: 500; font-size: .85em; white-space: normal; }
+.kv.wide { grid-template-columns: minmax(8em, 1fr) minmax(0, 1.6fr); }
+.kv.wide .val { white-space: normal; overflow-wrap: anywhere; }
 .info-btn {
   appearance: none; border: 1.5px solid var(--line); background: none; color: var(--accent);
   width: 26px; height: 26px; border-radius: 50%; font: 700 14px/1 var(--font); cursor: pointer; flex: none;
@@ -276,3 +278,13 @@ table.data th.sortable:focus-visible { outline: 3px solid var(--focus); outline-
 .svgchart svg { width: 100%; height: auto; display: block; }
 .svgchart .grid { stroke: var(--grid); stroke-width: 1; } .svgchart .tick { fill: var(--text-2); font-size: 12px; } .svgchart .axl { fill: var(--text); font-size: 13px; font-weight: 650; }
 .svgchart .bar { fill: var(--accent); }
+
+/* ---------- older WebViews without flexbox gap (Chrome 80-83) ---------- */
+.no-flex-gap .row > *, .no-flex-gap .chart-head > *, .no-flex-gap .tabs > *, .no-flex-gap .list-item > * { margin: 0 8px 8px 0; }
+.no-flex-gap .stack > * + * { margin-top: 14px; }
+.no-flex-gap .field > * + * { margin-top: 4px; }
+.no-flex-gap .topbar > * + *, .no-flex-gap .topbar .brand > * + *, .no-flex-gap .big-readout > * + *, .no-flex-gap .switch > * + *,
+.no-flex-gap .card > h2 > * + *, .no-flex-gap details.group > summary > * + * { margin-left: 10px; }
+.no-flex-gap .chip > * + *, .no-flex-gap .kv .k > * + * { margin-left: 6px; }
+.no-flex-gap .btn:not(.icon) > svg { margin-right: 6px; }
+.no-flex-gap .nav button > * + * { margin-top: 2px; }

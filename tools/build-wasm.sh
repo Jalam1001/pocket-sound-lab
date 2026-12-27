@@ -12,6 +12,6 @@ $ZIG cc --target=wasm32-wasi -mcpu=mvp -mmutable-globals -msign-ext -mnontrappin
   -o web/app/engine/psl.wasm \
   core/src/jsonw.c core/src/dsp.c core/src/decoder.c core/src/analyzer.c core/src/live.c \
   core/src/signals.c core/src/dispatch.c research/src/stats.c tools/wasm_glue.c \
-  -Wl,--export=psl_dispatch -Wl,--export=psl_free -Wl,--export=malloc -Wl,--export=free \
+  -Wl,--export=psl_free -Wl,--export=malloc -Wl,--export=free \
   -Wl,--initial-memory=33554432 -Wl,--max-memory=4294901760 -Wl,-z,stack-size=1048576 -Wl,--strip-all
 ls -l web/app/engine/psl.wasm

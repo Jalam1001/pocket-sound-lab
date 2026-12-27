@@ -20,6 +20,9 @@ One C engine does every calculation. It is compiled natively for Android (NDK) a
 - docs/BENCHMARKS.md — native versus WebAssembly study
 - docs/VERIFICATION-0.1.0.md — release verification report
 - knowledge/ — the knowledge database and its references
+- samples/audio/ — 27 synthetic sample recordings (index.json describes each)
+- samples/datasets/ — the demonstration study dataset, an import template for ratings and physiological measurements, and the statistical validation datasets
+- Example research report: https://jalam1001.github.io/pocket-sound-lab/reports/demo-report.html
 
 ## Licence
 

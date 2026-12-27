@@ -207,6 +207,24 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
   });
 
   // ---- Settings ----
+  await step(`${dev}: calibration offset`, async () => {
+    await nav('settings');
+    await page.click('#view-settings button:has-text("Enter an offset by hand")');
+    await page.fill('.sheet input[type=number]', '100'); await page.fill('.sheet input[type=text]', 'Test offset');
+    await page.click('.sheet button.primary'); await page.waitForTimeout(800);
+    const chip = await page.textContent('header');
+    check(`${dev}: calibration profile with an offset typed by hand becomes active (${(chip.match(/Calibrated[^A-Z]*/) || [''])[0].trim()})`, /Calibrated \+100\.0 dB/.test(chip), chip);
+    await nav('live'); await page.click('#view-live button:has-text("Start")'); await page.waitForTimeout(2500);
+    const big = await page.textContent('#view-live .big-readout');
+    check(`${dev}: live level is shown in dB SPL when calibrated (${big.replace(/\s+/g, ' ').trim()})`, /dB SPL/.test(big), big);
+    await shot('23_live_calibrated');
+    await page.click('#view-live button[aria-label="Stop"]'); await page.waitForTimeout(500);
+    await nav('settings');
+    await page.click('#view-settings button:has-text("Delete profile")');
+    await page.click('.sheet button.danger, .sheet button:has-text("Delete")'); await page.waitForTimeout(800);
+    const chip2 = await page.textContent('header');
+    check(`${dev}: deleting the profile returns to uncalibrated (dBFS)`, /Uncalibrated/.test(chip2), chip2);
+  });
   await step(`${dev}: settings`, async () => {
     await nav('settings'); await shot('21_settings');
     const theme = page.locator('#view-settings select').filter({ has: page.locator('option[value="light"]') });

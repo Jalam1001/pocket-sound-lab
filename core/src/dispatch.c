@@ -60,11 +60,19 @@ static char *open_result(int64_t h, psl_decoder *d) {
 }
 static void prog_adapter(double f, void *u) { (void)u; if (progress_hook) progress_hook(f); }
 
+#ifdef __wasm__
+/* In WebAssembly the clock comes from the page (performance.now()), so the
+   module imports nothing with a 64-bit integer in its signature: WebViews and
+   browsers older than Chrome 85 cannot pass those to JavaScript. */
+__attribute__((import_module("env"), import_name("js_now_ms"))) double js_now_ms(void);
+static double now_ms(void) { return js_now_ms(); }
+#else
 static double now_ms(void) {
   struct timespec ts;
   clock_gettime(CLOCK_MONOTONIC, &ts);
   return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
 }
+#endif
 static char *bench(const double *a, int n, const uint8_t *data, size_t dlen) {
   int kind = n > 0 ? (int)a[0] : 0, size = n > 1 ? (int)a[1] : 4096, reps = n > 2 ? (int)a[2] : 100;
   if (reps < 1) reps = 1;

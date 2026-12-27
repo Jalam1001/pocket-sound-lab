@@ -64,7 +64,16 @@ export function go(view) {
   window.scrollTo(0, 0);
 }
 
+// Flexbox gap arrived in Chrome 84; older WebViews (Android 80-83) get margins instead.
+function flexGapFallback() {
+  const d = document.createElement('div');
+  d.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+  d.append(document.createElement('div'), document.createElement('div'));
+  document.body.append(d); const ok = d.scrollHeight === 1; d.remove();
+  if (!ok) document.documentElement.classList.add('no-flex-gap');
+}
 async function boot() {
+  flexGapFallback();
   S.settings = { ...DEFAULTS, ...(await setting('settings', {})) };
   applyTheme();
   if (S.settings.activeCal) S.cal = (await db.get('calibrations', S.settings.activeCal)) || null;

@@ -522,7 +522,7 @@ function scatterInto(c, X, Y, R, reg) {
 }
 function kvCard(title, pairs, sub) {
   el.out.append(h('section', { class: 'card' }, h('h2', {}, title), sub ? h('p', { class: 'small muted', style: { margin: '0 0 8px' } }, sub) : null,
-    h('div', { class: 'kv' }, ...pairs.flatMap(([k, v]) => [h('div', { class: 'k' }, k), h('div', { class: 'val', style: { whiteSpace: 'normal' } }, v)]))));
+    h('div', { class: 'kv wide' }, ...pairs.flatMap(([k, v]) => [h('div', { class: 'k' }, k), h('div', { class: 'val', style: { whiteSpace: 'normal' } }, v)]))));
 }
 function cursor(c) {
   if (c.i !== undefined && chart._meta && chart.spec && chart.spec.type === 'matrix') {

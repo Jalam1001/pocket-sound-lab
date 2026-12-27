@@ -79,8 +79,10 @@ Web site: `python3 tools/stage_web.py dist` assembles the landing page, the app 
 - `Engine` loads `libpsl.so`. Calls from the page run on a background thread; results are fetched by id, so large results do not pass through script evaluation.
 - `MicEngine` records with AudioRecord: the UNPROCESSED source when the phone supports it, otherwise VOICE_RECOGNITION; 48 kHz (44.1 kHz fallback); 32-bit float when available, else 16-bit. Any automatic gain control, noise suppressor or echo canceller attached by the phone is switched off where possible, and what was actually granted is reported to the page. Samples go straight to the C live analyser; recordings are written as WAV.
 - `Exporter` saves to `Download/SoundLab/` through MediaStore (Android 10 and newer) or the public Downloads folder with storage permission (Android 8 and 9). An existing file is replaced only after the user confirms. A folder chosen each time can be set in Settings (system file picker).
-- The app needs Android System WebView 80 or newer (current on any Android 8+ phone that gets Play Store updates); with an older or missing WebView it shows a message instead of failing.
+- The app needs Android System WebView 80 or newer (current on any Android 8+ phone that gets Play Store updates); with an older or missing WebView it shows a message instead of failing. WebView 80 to 83 lacks flexbox gap, so the page then adds margins instead (`no-flex-gap` class).
 
 ## Web app
+
+Browser support: Chrome, Edge and Samsung Internet based on Chromium 80 or newer, Firefox 79 or newer, Safari 15 or newer (only Chromium was tested). The WebAssembly module uses only features those versions have: no multi-value returns, no reference types, and no 64-bit integers in any function that JavaScript calls or provides (the clock comes from `js_now_ms`, and the page calls `psl_dispatch_d`, which takes the handle as a double).
 
 ES modules, no build step. The engine runs in a module Web Worker; if workers are unavailable it falls back to the page thread. Live input uses getUserMedia with echo cancellation, noise suppression and automatic gain control requested off, and an AudioWorklet. Data are kept in IndexedDB. A service worker caches the app after the first visit, so it works offline. Exports are downloads, or a file chosen with the File System Access API where the browser has it.

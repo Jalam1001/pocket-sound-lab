@@ -9,13 +9,9 @@ export const OP = {
 export async function createEngine(wasmBytes, onProgress) {
   let mem;
   const imports = {
-    env: { js_progress: (f) => { if (onProgress) onProgress(f); } },
-    wasi_snapshot_preview1: {
-      clock_time_get: (id, prec, out) => {
-        const ns = BigInt(Math.round((globalThis.performance ? performance.now() : Date.now()) * 1e6));
-        new DataView(mem.buffer).setBigUint64(out, ns, true);
-        return 0;
-      },
+    env: {
+      js_progress: (f) => { if (onProgress) onProgress(f); },
+      js_now_ms: () => (globalThis.performance ? performance.now() : Date.now()),
     },
   };
   const { instance } = await WebAssembly.instantiate(wasmBytes, imports);
@@ -36,7 +32,7 @@ export async function createEngine(wasmBytes, onProgress) {
       if (!pd) { if (pa) ex.free(pa); return { ok: false, error: 'out of memory: file too large for the browser engine' }; }
       new Uint8Array(mem.buffer, pd, nd).set(u8);
     }
-    const pr = ex.psl_dispatch(op, BigInt(handle), pa, na, pd, nd);
+    const pr = ex.psl_dispatch_d(op, handle, pa, na, pd, nd);
     if (pa) ex.free(pa);
     if (pd) ex.free(pd);
     const bytes = new Uint8Array(mem.buffer, pr);
