@@ -14227,10 +14227,10 @@
  },
  "warnings": [],
  "run": {
-  "analysed_at": "2026-12-27T06:28:13.378Z",
+  "analysed_at": "2026-12-27T06:55:52.376Z",
   "app_version": "0.1.0",
   "engine": "WebAssembly",
-  "elapsed_ms": 88,
+  "elapsed_ms": 71,
   "parameters": {
    "fft_size": 4096,
    "window": "hann",
