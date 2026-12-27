@@ -12,8 +12,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 366,
-   "wasm_ms": 838.8000000000029,
+   "native_ms": 842.4000000000087,
+   "wasm_ms": 842.6000000000058,
    "build": "android-ndk"
   },
   {
@@ -28,8 +28,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 349.3000000000029,
-   "wasm_ms": 682.3000000000029,
+   "native_ms": 650,
+   "wasm_ms": 541.7999999999884,
    "build": "android-ndk"
   },
   {
@@ -44,8 +44,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 319.8000000000029,
-   "wasm_ms": 434.3000000000029,
+   "native_ms": 838.1999999999971,
+   "wasm_ms": 466.90000000000873,
    "build": "android-ndk"
   },
   {
@@ -60,8 +60,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 256,
-   "wasm_ms": 522.3999999999942,
+   "native_ms": 672.4000000000087,
+   "wasm_ms": 420.6000000000058,
    "build": "android-ndk"
   },
   {
@@ -76,8 +76,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 330.1999999999971,
-   "wasm_ms": 618.6000000000058,
+   "native_ms": 643.5,
+   "wasm_ms": 419.30000000001746,
    "build": "android-ndk"
   },
   {
@@ -92,8 +92,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 261.8000000000029,
-   "wasm_ms": 535.6000000000058,
+   "native_ms": 581,
+   "wasm_ms": 634.8999999999942,
    "build": "android-ndk"
   },
   {
@@ -108,8 +108,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 254.6999999999971,
-   "wasm_ms": 558.3000000000029,
+   "native_ms": 1041.7000000000116,
+   "wasm_ms": 465.20000000001164,
    "build": "android-ndk"
   },
   {
@@ -124,8 +124,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 407.90000000000873,
-   "wasm_ms": 400.6999999999971,
+   "native_ms": 704.9000000000087,
+   "wasm_ms": 469.1000000000058,
    "build": "android-ndk"
   },
   {
@@ -140,8 +140,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 313.1999999999971,
-   "wasm_ms": 442.20000000001164,
+   "native_ms": 446.70000000001164,
+   "wasm_ms": 558.3000000000175,
    "build": "android-ndk"
   },
   {
@@ -156,8 +156,8 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 224.3000000000029,
-   "wasm_ms": 400,
+   "native_ms": 720.6999999999971,
+   "wasm_ms": 484.6000000000058,
    "build": "android-ndk"
   },
   {
@@ -172,8 +172,8 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 308.5,
-   "wasm_ms": 354.3999999999942,
+   "native_ms": 360.8000000000029,
+   "wasm_ms": 429.80000000001746,
    "build": "android-ndk"
   },
   {
@@ -188,8 +188,8 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 329,
-   "wasm_ms": 557.3000000000029,
+   "native_ms": 492,
+   "wasm_ms": 540,
    "build": "android-ndk"
   },
   {
@@ -204,8 +204,8 @@
     "same": 64,
     "big": []
    },
-   "native_ms": 436.09999999999127,
-   "wasm_ms": 396.99999999998545,
+   "native_ms": 488.40000000000873,
+   "wasm_ms": 461,
    "build": "android-ndk"
   },
   {
@@ -220,8 +220,8 @@
     "same": 64,
     "big": []
    },
-   "native_ms": 462.90000000000873,
-   "wasm_ms": 364.8999999999942,
+   "native_ms": 411.3000000000029,
+   "wasm_ms": 590.0999999999767,
    "build": "android-ndk"
   },
   {
@@ -236,8 +236,8 @@
     "same": 64,
     "big": []
    },
-   "native_ms": 257.59999999999127,
-   "wasm_ms": 367.1000000000058,
+   "native_ms": 705.1000000000058,
+   "wasm_ms": 493.20000000001164,
    "build": "android-ndk"
   },
   {
@@ -252,8 +252,8 @@
     "same": 63,
     "big": []
    },
-   "native_ms": 554.6000000000058,
-   "wasm_ms": 325.0999999999767,
+   "native_ms": 647.5999999999913,
+   "wasm_ms": 653.3999999999942,
    "build": "android-ndk"
   },
   {
@@ -268,8 +268,8 @@
     "same": 58,
     "big": []
    },
-   "native_ms": 396.5,
-   "wasm_ms": 366.30000000001746,
+   "native_ms": 417.1000000000058,
+   "wasm_ms": 748.2999999999884,
    "build": "android-ndk"
   },
   {
@@ -284,8 +284,8 @@
     "same": 64,
     "big": []
    },
-   "native_ms": 362.3000000000029,
-   "wasm_ms": 351.79999999998836,
+   "native_ms": 367.6999999999971,
+   "wasm_ms": 557.7999999999884,
    "build": "android-ndk"
   },
   {
@@ -300,8 +300,8 @@
     "same": 56,
     "big": []
    },
-   "native_ms": 463.1999999999971,
-   "wasm_ms": 333.9000000000233,
+   "native_ms": 578.9000000000087,
+   "wasm_ms": 839.4000000000233,
    "build": "android-ndk"
   },
   {
@@ -316,8 +316,8 @@
     "same": 64,
     "big": []
    },
-   "native_ms": 453.79999999998836,
-   "wasm_ms": 314.5,
+   "native_ms": 523.1999999999971,
+   "wasm_ms": 809.8999999999942,
    "build": "android-ndk"
   },
   {
@@ -332,8 +332,8 @@
     "same": 62,
     "big": []
    },
-   "native_ms": 456.90000000000873,
-   "wasm_ms": 307.5,
+   "native_ms": 472.79999999998836,
+   "wasm_ms": 765.8999999999942,
    "build": "android-ndk"
   },
   {
@@ -348,8 +348,8 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 288.6000000000058,
-   "wasm_ms": 326.3999999999942,
+   "native_ms": 511.5,
+   "wasm_ms": 552.7000000000116,
    "build": "android-ndk"
   },
   {
@@ -364,8 +364,8 @@
     "same": 62,
     "big": []
    },
-   "native_ms": 427.1000000000058,
-   "wasm_ms": 339,
+   "native_ms": 437.3000000000029,
+   "wasm_ms": 892.3999999999942,
    "build": "android-ndk"
   },
   {
@@ -380,8 +380,8 @@
     "same": 61,
     "big": []
    },
-   "native_ms": 418.3999999999942,
-   "wasm_ms": 317.30000000001746,
+   "native_ms": 327.59999999999127,
+   "wasm_ms": 601.1000000000058,
    "build": "android-ndk"
   },
   {
@@ -396,8 +396,8 @@
     "same": 71,
     "big": []
    },
-   "native_ms": 439.3999999999942,
-   "wasm_ms": 361.3999999999942,
+   "native_ms": 451.1000000000058,
+   "wasm_ms": 572.3999999999942,
    "build": "android-ndk"
   },
   {
@@ -412,8 +412,8 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 220.6999999999971,
-   "wasm_ms": 412.30000000001746,
+   "native_ms": 560,
+   "wasm_ms": 765.1000000000058,
    "build": "android-ndk"
   },
   {
@@ -428,11 +428,17 @@
     "same": 60,
     "big": []
    },
-   "native_ms": 398.6999999999971,
-   "wasm_ms": 359.5,
+   "native_ms": 720.1999999999971,
+   "wasm_ms": 669,
    "build": "android-ndk"
   }
  ],
+ "chart_and_list_numbers": {
+  "numbers": 227854,
+  "identical": 227854,
+  "beyond_rounding": 0,
+  "examples": []
+ },
  "summary": {
   "native_vs_wasm": {
    "numbers": 1635,

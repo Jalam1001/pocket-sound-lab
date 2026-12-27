@@ -1,0 +1,2 @@
+run 4 commit a5f8d4cf65e0f375525ec3cdb24fc6cc35f876f1 apk sha256 6dd7e7c88ca3194c2861d55e8c578d8b58435fd7b8c072dbff0108595ddb1c09
+emulator result: failure

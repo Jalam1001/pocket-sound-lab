@@ -1,21 +1,27 @@
 PASS  app starts with the native C engine (Google sdk_gphone64_x86_64, Android 15, x86_64, WebView com.google.android.webview 124.0.6367.219)
 PASS  Android native engine (android-ndk) and WebAssembly agree on 27 files: 1635 of 1635 feature values identical, 0 beyond rounding · []
+PASS  Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding · []
 PASS  Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding · []
-PASS  native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source. · —
-FAIL  live level updates (—) · —
-PASS  recording saved as WAV and opened in File Analysis (recording_2026-12-27-05-16-21.wav · 0:05.7 · mono 48.0 kHz)
+PASS  native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source. · −∞
+PASS  live level updates (−∞) · −∞
+FAIL  live · page.selectOption: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#view-live .chart-head select')
+    - locator resolved to <select>…</select>
+  - attempting select option action
+    - w
 PASS  stereo WAV analysed, 13 chart kinds
-PASS  analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-16-32.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-16-35.json) · Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-16-32.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-16-35.json
-PASS  demonstration study: 20 recordings analysed with the native engine in 25.7 s (20 rows)
+PASS  analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-32-50.json) · Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-32-50.json
+PASS  demonstration study: 20 recordings analysed with the native engine in 30.3 s (20 rows)
 PASS  statistics "corr" on the device
 PASS  statistics "scatter" on the device
 PASS  statistics "groups" on the device
 PASS  statistics "pca" on the device
 PASS  statistics "describe" on the device
 PASS  knowledge search on the device
-PASS  native and WebAssembly benchmark measured on this device · [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1779.55","1789.90"],["Batch: 20 demonstration files (ms)","2290.50","2650.00"],["Live analysis of 6
-FAIL  benchmark · page.click: Timeout 30000ms exceeded.
+PASS  native and WebAssembly benchmark measured on this device · [["Measure","Native C (Android NDK)","WebAssembly"],["Decode and analyse 60 s of 48 kHz audio (ms)","1844.88","2305.30"],["Batch: 20 demonstration files (ms)","2941.30","3328.60"],["Live analysis of 6
+FAIL  benchmark · locator.click: Timeout 15000ms exceeded.
 Call log:
-  - waiting for locator('#view-settings button:has-text("Save benchmark")')
-    - locator resolved to <button class="btn">Save benchmark as JSON</button
-SUMMARY {"pass":15,"fail":2,"page_errors":0}
+  - waiting for locator('#view-settings button:has-text("Save benchmark")').first()
+    - locator resolved to <button class="btn">Save benchmark as J
+SUMMARY {"pass":16,"fail":2,"page_errors":0}

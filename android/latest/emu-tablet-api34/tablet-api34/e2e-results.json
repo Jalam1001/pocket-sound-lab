@@ -11,6 +11,11 @@
    "detail": "[]"
   },
   {
+   "name": "Android native and WebAssembly chart data, peaks, harmonics and onsets: 227854 of 227854 numbers identical, 0 beyond rounding",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
    "name": "Android native engine and the host build agree: 1635 of 1635 identical, 0 beyond rounding",
    "result": "PASS",
    "detail": "[]"
@@ -18,17 +23,17 @@
   {
    "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
    "result": "PASS",
-   "detail": "−79.3"
+   "detail": "−78.1"
   },
   {
-   "name": "live level updates (−79.3)",
+   "name": "live level updates (−78.1)",
    "result": "PASS",
-   "detail": "−79.3"
+   "detail": "−78.1"
   },
   {
    "name": "live",
    "result": "FAIL",
-   "detail": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-live button[aria-label=\"Stop\"]')\n    - locator resolved to <button aria-label=\"Stop\" class=\"btn icon stop\">…</button>\n"
+   "detail": "locator.evaluate: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-live button[aria-label=\"Stop\"]').first()\n"
   },
   {
    "name": "stereo WAV analysed, 13 chart kinds",
@@ -36,12 +41,12 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-20-12.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-20-14.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-00.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-03.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-20-12.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-20-14.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-00.csv | Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-35-03.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 40.1 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 45.7 s (20 rows)",
    "result": "PASS",
    "detail": ""
   },
@@ -78,7 +83,7 @@
   {
    "name": "native and WebAssembly benchmark measured on this device",
    "result": "PASS",
-   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1823.84\",\"3032.40\"],[\"Batch: 20 demonstration files (ms)\",\"2436.10\",\"3704.60\"],[\"Live analysis of 60 s of audio (ms)\",\"256.30\",\"601.30\"]]"
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"2271.32\",\"3867.50\"],[\"Batch: 20 demonstration files (ms)\",\"3725.30\",\"5416.90\"],[\"Live analysis of 60 s of audio (ms)\",\"728.11\",\"830.30\"]]"
   }
  ],
  "errors": [],
@@ -99,7 +104,7 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"
  },
- "batch_seconds": 40.147,
+ "batch_seconds": 45.721,
  "benchmark_table": [
   [
    "Measure",
@@ -108,53 +113,58 @@
   ],
   [
    "Decode and analyse 60 s of 48 kHz audio (ms)",
-   "1823.84",
-   "3032.40"
+   "2271.32",
+   "3867.50"
   ],
   [
    "Batch: 20 demonstration files (ms)",
-   "2436.10",
-   "3704.60"
+   "3725.30",
+   "5416.90"
   ],
   [
    "Live analysis of 60 s of audio (ms)",
-   "256.30",
-   "601.30"
+   "728.11",
+   "830.30"
   ],
   [
    "Decode a 4 s MP3 (ms)",
-   "3.63",
-   "5.78"
+   "17.72",
+   "19.25"
   ],
   [
    "One 4096-point FFT (µs)",
-   "159.64",
-   "87.78"
+   "250.73",
+   "237.70"
   ],
   [
    "Correlation matrix, 200 × 20 (ms)",
-   "24.91",
-   "7.40"
+   "3.22",
+   "55.36"
   ],
   [
    "Analyse 10 s including results to screen (ms)",
-   "372.50",
-   "615.70"
+   "909.30",
+   "1186.50"
   ],
   [
    "Process CPU time (ms)",
-   "5985.00",
-   "186.00"
+   "8632.00",
+   "—"
   ],
   [
    "CPU use during the test (% of one core)",
-   "91.06",
-   "2.05"
+   "79.17",
+   "—"
   ],
   [
-   "Native memory in use after (MB)",
-   "27.85",
-   "27.85"
+   "Native engine memory in use after (MB)",
+   "28.17",
+   "—"
+  ],
+  [
+   "WebAssembly engine memory (MB)",
+   "—",
+   "73.31"
   ],
   [
    "Battery charge used (µAh)",
@@ -162,13 +172,13 @@
    "0.00"
   ],
   [
-   "Result check (equal = same results)",
+   "Size of the 60 s result (characters)",
    "454536",
    "454531"
   ]
  ],
  "summary": {
-  "pass": 15,
+  "pass": 16,
   "fail": 1,
   "page_errors": 0
  }
