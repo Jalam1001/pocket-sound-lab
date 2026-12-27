@@ -74,7 +74,7 @@ async function openProject(id) {
   if (id === '__new') { await createProject(); return; }
   st.project = await db.get('projects', id);
   await db.put('settings', id, 'lastProject');
-  st.cols = st.project.columns || null; st.vars = null; st.x = st.y = null;
+  st.cols = st.project.columns || null; st.vars = null; st.x = st.y = null; st.xChosen = st.yChosen = false;
   await rebuild();
 }
 function layout() { el.empty.style.display = st.project ? 'none' : ''; el.main.style.display = st.project ? '' : 'none'; }
@@ -329,16 +329,16 @@ function renderControls() {
   const nv = numVars();
   if (!nv.length) { C.append(h('p', { class: 'small muted' }, 'Analyse the recordings first; the measured variables then appear here.')); return; }
   // Default choices only among variables that have values (at least 3).
-  const R0 = rows(), has = (v) => R0.filter((r) => Number.isFinite(num(v.get(r)))).length >= 3;
+  const R0 = rows(), has = (v) => { const x = R0.map((r) => num(v.get(r))).filter(Number.isFinite); return x.length >= 3 && Math.max(...x) > Math.min(...x); };
   const good = nv.filter(has), pool = good.length ? good : nv;
-  const pick = (cur, prefs, i) => {
-    if (cur && pool.find((v) => v.id === cur)) return cur;
+  const pick = (cur, prefs, i, chosen) => {
+    if (cur && chosen && pool.find((v) => v.id === cur)) return cur;
     for (const p of prefs) if (p && pool.find((v) => v.id === p)) return p;
     return pool[Math.min(i, pool.length - 1)].id;
   };
   const own = st.project.variables.filter((v) => v.type === 'numeric').map((v) => 'v:' + v.id);
-  st.x = pick(st.x, ['f:spectral.entropy_norm', 'f:loudness.integrated_lufs'], 0);
-  st.y = pick(st.y, [...own, 'f:spectral.centroid_hz', 'f:levels.rms_dbfs'], 1);
+  st.x = pick(st.x, ['f:spectral.entropy_norm', 'f:loudness.integrated_lufs'], 0, st.xChosen);
+  st.y = pick(st.y, [...own, 'f:spectral.centroid_hz', 'f:levels.rms_dbfs'], 1, st.yChosen);
   const a = st.analysis;
   if (a === 'corr' || a === 'pca') {
     if (!st.vars) {
@@ -352,10 +352,10 @@ function renderControls() {
       a === 'pca' ? h('label', { class: 'field' }, h('span', {}, 'Scaling'), h('select', { onchange: (e) => { st.standardize = +e.target.value; runStats(); } }, h('option', { value: 1, selected: st.standardize === 1 }, 'Standardise (correlation matrix)'), h('option', { value: 0, selected: st.standardize === 0 }, 'Centre only (covariance)'))) : null,
       h('button', { class: 'btn', onclick: pickVars }, `Variables (${st.vars.length})`)));
   } else if (a === 'scatter') {
-    C.append(h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, 'X'), selOf(nv, st.x, (v) => { st.x = v; runStats(); })), h('label', { class: 'field' }, h('span', {}, 'Y'), selOf(nv, st.y, (v) => { st.y = v; runStats(); }))));
+    C.append(h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, 'X'), selOf(nv, st.x, (v) => { st.x = v; st.xChosen = true; runStats(); })), h('label', { class: 'field' }, h('span', {}, 'Y'), selOf(nv, st.y, (v) => { st.y = v; st.yChosen = true; runStats(); }))));
   } else if (a === 'groups') {
     const gl = P.groupingList(st.project);
-    C.append(h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, 'Variable'), selOf(nv, st.y, (v) => { st.y = v; runStats(); })), h('label', { class: 'field' }, h('span', {}, 'Compare by'), selOf(gl, st.gvar, (v) => { st.gvar = v; runStats(); }))));
+    C.append(h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, 'Variable'), selOf(nv, st.y, (v) => { st.y = v; st.yChosen = true; runStats(); })), h('label', { class: 'field' }, h('span', {}, 'Compare by'), selOf(gl, st.gvar, (v) => { st.gvar = v; runStats(); }))));
   } else if (a === 'describe') {
     st.describeVar = st.describeVar && nv.find((v) => v.id === st.describeVar) ? st.describeVar : st.x;
     C.append(h('div', { class: 'row' }, h('label', { class: 'field' }, h('span', {}, 'Variable'), selOf(nv, st.describeVar, (v) => { st.describeVar = v; runStats(); }))));
@@ -402,7 +402,7 @@ async function runStats() {
       el.c2title.textContent = pairs.length ? `Strongest pair: ${V[pairs[0][0]].name} × ${V[pairs[0][1]].name}` : '';
       if (pairs.length) scatterInto(chart2, V[pairs[0][0]], V[pairs[0][1]], R);
       const tb = h('table', { class: 'data' }, h('thead', {}, h('tr', {}, h('th', {}, 'Variable pair'), h('th', {}, 'r'), h('th', {}, '95% CI'), h('th', {}, 'p'), h('th', {}, 'p adjusted'), h('th', {}, 'n'), h('th', {}, 'Direction'))),
-        h('tbody', {}, ...pairs.map(([i, j]) => { const r = res.r[i][j]; return h('tr', { onclick: () => { st.analysis = 'scatter'; st.x = V[i].id; st.y = V[j].id; el.anaSel.value = 'scatter'; renderControls(); runStats(); }, style: { cursor: 'pointer' } }, h('td', {}, `${V[i].name} × ${V[j].name}`), h('td', { class: 'n' }, fmt(r)), h('td', { class: 'n' }, `${fmt(res.ci_lo[i][j])} to ${fmt(res.ci_hi[i][j])}`), h('td', { class: 'n' }, pfmt(res.p_raw[i][j])), h('td', { class: 'n' }, pfmt(res.p_adj[i][j])), h('td', { class: 'n' }, res.n[i][j]), h('td', {}, r > 0 ? 'positive' : r < 0 ? 'negative' : 'none')); })));
+        h('tbody', {}, ...pairs.map(([i, j]) => { const r = res.r[i][j]; return h('tr', { onclick: () => { st.analysis = 'scatter'; st.x = V[i].id; st.y = V[j].id; st.xChosen = st.yChosen = true; el.anaSel.value = 'scatter'; renderControls(); runStats(); }, style: { cursor: 'pointer' } }, h('td', {}, `${V[i].name} × ${V[j].name}`), h('td', { class: 'n' }, fmt(r)), h('td', { class: 'n' }, `${fmt(res.ci_lo[i][j])} to ${fmt(res.ci_hi[i][j])}`), h('td', { class: 'n' }, pfmt(res.p_raw[i][j])), h('td', { class: 'n' }, pfmt(res.p_adj[i][j])), h('td', { class: 'n' }, res.n[i][j]), h('td', {}, r > 0 ? 'positive' : r < 0 ? 'negative' : 'none')); })));
       el.out.append(h('section', { class: 'card' }, h('h2', {}, 'All pairs, strongest first'), h('p', { class: 'small muted', style: { margin: '0 0 8px' } }, `${res.method}; ${res.p_value}; ${res.ci}; correction: ${res.correction}; ${res.missing}. Tap a pair for its scatter plot.`), h('div', { class: 'table-wrap' }, tb)));
       const redundant = pairs.filter(([i, j]) => Math.abs(res.r[i][j]) >= 0.9 && V[i].kind === 'acoustic' && V[j].kind === 'acoustic');
       if (redundant.length) note(`Strongly related acoustic variables (|r| ≥ 0.9), probably measuring the same property: ${redundant.slice(0, 8).map(([i, j]) => `${V[i].name} and ${V[j].name}`).join('; ')}.`, 'info');

@@ -1,0 +1,20 @@
+name: probe-webview
+# One-off look at which Chromium WebView builds exist for x86_64 emulators.
+on:
+  push:
+    paths: ['.github/workflows/probe-webview.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          B=https://www.googleapis.com/storage/v1/b/chromium-browser-snapshots/o
+          for P in Android_x64 Android Android_Arm64; do
+            echo "== $P"; curl -s "$B?prefix=$P/&delimiter=/&maxResults=5000" | python3 -c "import json,sys;d=json.load(sys.stdin);p=d.get('prefixes',[]);print(len(p),'revisions; first',p[:2],'last',p[-3:])"
+          done
+          L=$(curl -s https://www.googleapis.com/storage/v1/b/chromium-browser-snapshots/o/Android_x64%2FLAST_CHANGE?alt=media); echo "Android_x64 LAST_CHANGE $L"
+          curl -s "$B?prefix=Android_x64/$L/" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(i['name'],i['size']) for i in d.get('items',[])]"
+          for R in 1300000 1320000 1340000 1360000 1380000 1400000 1420000 1440000; do
+            curl -s "$B?prefix=Android_x64/$R&maxResults=3" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(i['name'],i['size']) for i in d.get('items',[])[:3]]"
+          done

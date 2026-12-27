@@ -76,7 +76,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         int major = webViewMajor();
-        if (major > 0 && major < 80) { showWebViewTooOld(major); return; }
+        if (major >= 0 && major < 80) { showWebViewTooOld(major); return; }
         if (isEmulator() && getIntent().getBooleanExtra("ci_debug", false)) WebView.setWebContentsDebuggingEnabled(true);
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#05080c"));
@@ -366,7 +366,7 @@ public class MainActivity extends Activity {
         try { PackageInfo p = WebView.getCurrentWebViewPackage(); return p == null ? "unknown" : p.packageName + " " + p.versionName; } catch (Throwable t) { return "unknown"; }
     }
     private static int webViewMajor() {
-        try { PackageInfo p = WebView.getCurrentWebViewPackage(); return p == null ? 0 : Integer.parseInt(p.versionName.split("\\.")[0]); } catch (Throwable t) { return 0; }
+        try { PackageInfo p = WebView.getCurrentWebViewPackage(); return p == null ? 0 : Integer.parseInt(p.versionName.split("\\.")[0]); } catch (Throwable t) { return 999; }
     }
     static boolean isEmulator() {
         return Build.FINGERPRINT.startsWith("generic") || Build.FINGERPRINT.contains("emulator") || Build.HARDWARE.contains("ranchu") || Build.HARDWARE.contains("goldfish") || Build.PRODUCT.contains("sdk");
@@ -374,7 +374,9 @@ public class MainActivity extends Activity {
     private void showWebViewTooOld(int major) {
         TextView t = new TextView(this);
         t.setBackgroundColor(Color.parseColor("#05080c")); t.setTextColor(Color.WHITE); t.setTextSize(20); t.setPadding(48, 96, 48, 48);
-        t.setText("Pocket Sound Lab needs a newer Android System WebView (version 80 or later; this phone has version " + major + ").\n\nUpdate \"Android System WebView\" or \"Google Chrome\" in the Play Store, then open the app again.");
+        t.setText(major == 0
+            ? "Pocket Sound Lab needs Android System WebView, and this phone has none switched on.\n\nInstall or turn on \"Android System WebView\" or \"Google Chrome\" (Play Store, or Settings > Apps), then open the app again."
+            : "Pocket Sound Lab needs a newer Android System WebView (version 80 or later; this phone has version " + major + ").\n\nUpdate \"Android System WebView\" or \"Google Chrome\" in the Play Store, then open the app again.");
         setContentView(t);
     }
 }

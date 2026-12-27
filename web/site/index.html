@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Sound Lab · a sound laboratory in your pocket</title>
+<meta name="description" content="Measure, analyse and research sound on your phone or in your browser. Offline, private, validated against NumPy, SciPy and FFmpeg.">
+<meta name="theme-color" content="#05080c">
+<link rel="icon" href="favicon-64.png" type="image/png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="./" aria-label="Pocket Sound Lab home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#5cd3ff"/><path d="M5 16h3l2-7 3 14 3-18 3 20 3-12 2 3h3" fill="none" stroke="#001520" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Pocket Sound Lab</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#features">Features</a><a href="#science">Science</a><a href="#research">Research</a><a href="#get">Get it</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="kicker">Version 0.1 · free · works offline</p>
+    <h1>A sound laboratory<br>in your pocket</h1>
+    <p class="lead">Measure live sound, take apart any MP3 or WAV recording, and study how the physics of sound relates to what people feel. Everything runs on your own device.</p>
+    <div class="cta">
+      <a class="btn primary" href="app/">Open the web app</a>
+      <a class="btn" id="apk" href="https://github.com/Jalam1001/pocket-sound-lab/releases/latest/download/PocketSoundLab.apk">Download for Android</a>
+    </div>
+    <p class="fine">Android 8 or newer, phones and tablets. The web app runs in Chrome, Edge, Firefox and Safari, and can be installed from the browser menu.</p>
+  </div>
+</section>
+
+<section class="band" aria-label="In numbers">
+  <div><b>284</b><span>scientific checks passed by both engines</span></div>
+  <div><b>70+</b><span>acoustic variables per recording</span></div>
+  <div><b>13</b><span>interactive charts with zoom and cursor</span></div>
+  <div><b>74</b><span>scientific references, each one checked</span></div>
+</section>
+
+<section id="features" class="wrap">
+  <h2>Six workspaces, one purpose</h2>
+  <div class="grid">
+    <article class="card c1"><h3>Live Sound</h3><p>Level meter, live spectrum, scrolling spectrogram and waveform from the microphone. Minimum, maximum, Leq, dominant frequency and exposure, with recording to WAV.</p></article>
+    <article class="card c2"><h3>File Analysis</h3><p>Open MP3 and WAV files, play, loop and select a segment. Loudness in LUFS, true peak, spectrum, pitch, harmonics, rhythm, bands and stereo, each with its definition one tap away.</p></article>
+    <article class="card c3"><h3>Research Laboratory</h3><p>Turn many recordings into a dataset. Add ratings or heart-rate values you measured, then explore correlations, regression, group tests and PCA.</p></article>
+    <article class="card c4"><h3>Saved Projects</h3><p>Projects stay on your device. Export them as ZIP, CSV, JSON and a self-contained interactive HTML report.</p></article>
+    <article class="card c5"><h3>Knowledge Database</h3><p>41 plain-language topics on acoustics, hearing, emotion, health and research methods, each marked established, preliminary or unverified.</p></article>
+    <article class="card c6"><h3>Settings and Calibration</h3><p>Calibrate against a sound level meter or calibrator to read dB SPL. The app is honest about what one-point calibration can and cannot do.</p></article>
+  </div>
+</section>
+
+<section id="science" class="wrap split">
+  <div>
+    <h2>Measured, not guessed</h2>
+    <p>One engine written in C does every calculation. It is compiled natively for Android and to WebAssembly for the browser, so both give the same numbers for the same file.</p>
+    <ul class="ticks">
+      <li>Loudness by ITU-R BS.1770 and EBU R 128, checked against FFmpeg</li>
+      <li>Spectra by Welch's method, checked against SciPy</li>
+      <li>Statistics checked against SciPy: Pearson, Spearman, regression, Welch t, Mann-Whitney, ANOVA, Kruskal-Wallis, PCA</li>
+      <li>Values that cannot be measured reliably are reported as such, never invented</li>
+      <li>Every result keeps the file checksum, settings and versions, so it can be repeated</li>
+    </ul>
+    <p class="links"><a href="https://github.com/Jalam1001/pocket-sound-lab/blob/main/docs/VALIDATION.md">Validation results</a> · <a href="https://github.com/Jalam1001/pocket-sound-lab/blob/main/docs/BENCHMARKS.md">Native and WebAssembly benchmark</a></p>
+  </div>
+  <figure class="shot"><img src="img/phone-file.png" alt="File Analysis on a phone: spectrogram of a stereo recording with the results below" loading="lazy" width="412" height="915"></figure>
+</section>
+
+<section id="research" class="wrap split rev">
+  <figure class="shot"><img src="img/phone-lab.png" alt="Research Laboratory on a phone: correlation matrix of acoustic variables" loading="lazy" width="412" height="915"></figure>
+  <div>
+    <h2>Ask your own questions</h2>
+    <p>Does spectral entropy go with relaxation? Do natural sounds differ from machines in rhythm or harmony? Collect recordings, add the responses you measured, and let the lab compute the statistics with confidence intervals, effect sizes and corrections for many comparisons.</p>
+    <p>The app points out small samples, repeated measurements and other pitfalls, and reminds you that a correlation is not a cause.</p>
+    <p class="links"><a href="reports/demo-report.html">Open the example research report</a></p>
+  </div>
+</section>
+
+<section class="wrap privacy">
+  <h2>Your sound stays yours</h2>
+  <p>No account, no advertising, no tracking, no uploads. The Android app does not even have permission to use the internet. Recordings, projects and results are stored on your device until you delete them.</p>
+</section>
+
+<section id="get" class="wrap get">
+  <h2>Get Pocket Sound Lab</h2>
+  <div class="grid two">
+    <article class="card"><h3>In your browser</h3><p>Opens straight away. After the first visit it also works offline.</p><a class="btn primary" href="app/">Open the web app</a></article>
+    <article class="card"><h3>On Android</h3><p>Download the APK and open it. Your phone may ask you to allow installing apps from your browser or file manager.</p><a class="btn" href="https://github.com/Jalam1001/pocket-sound-lab/releases/latest">Download from GitHub Releases</a></article>
+  </div>
+  <p class="fine">Source code, documentation and test results: <a href="https://github.com/Jalam1001/pocket-sound-lab">github.com/Jalam1001/pocket-sound-lab</a></p>
+</section>
+</main>
+
+<footer class="foot"><p>Pocket Sound Lab 0.1 · A research tool, not a certified sound level meter or a medical device.</p></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

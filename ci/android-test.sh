@@ -30,14 +30,13 @@ adb exec-out screencap -p > "$OUT/shots/00_launch.png"
 PID=$(adb shell pidof $PKG | tr -d '\r')
 check "App opens and keeps running (pid $PID)" "[ -n '$PID' ]"
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && adb pull /sdcard/ui.xml "$OUT/launch-ui.xml" >/dev/null 2>&1
-if grep -q "needs a newer Android System WebView" "$OUT/launch-ui.xml" 2>/dev/null; then
+if grep -q -E "needs a newer Android System WebView|needs Android System WebView" "$OUT/launch-ui.xml" 2>/dev/null; then
   echo "NOTE  This emulator's built-in WebView is older than version 80; the app shows its update message instead of the interface." | tee -a "$R"
   pass "Old WebView detected and the update message shown (no crash)"
   adb logcat -d > "$OUT/logcat.txt"
   echo "fails=$FAILS" >> "$R"; exit $FAILS
 fi
 if [ -n "$PID" ]; then
-  adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
   make -s build/psl_cli >/dev/null 2>&1 || true
   node ci/android-e2e.mjs "$OUT" 2>&1 | tee "$OUT/e2e-log.txt"
   E=${PIPESTATUS[0]}
@@ -48,7 +47,7 @@ fi
 adb shell ls -l /sdcard/Download/SoundLab/ 2>&1 | tr -d '\r' > "$OUT/download-soundlab.txt"
 mkdir -p "$OUT/saved"; adb pull /sdcard/Download/SoundLab/. "$OUT/saved/" >/dev/null 2>&1 || true
 check "Exports are in Download/SoundLab (report, dataset, analysis, benchmark)" "grep -q report \"$OUT/download-soundlab.txt\" && grep -q dataset \"$OUT/download-soundlab.txt\" && grep -q benchmark \"$OUT/download-soundlab.txt\""
-check "No crash in the log" "! adb logcat -d | grep -E 'FATAL EXCEPTION|Fatal signal' | grep -q ."
+check "No crash of the app in the log" "! adb logcat -d | grep -E -A2 'FATAL EXCEPTION|Fatal signal' | grep -q org.pocketlab"
 adb logcat -d > "$OUT/logcat.txt"
 adb logcat -d -s PSL > "$OUT/console.txt"
 echo "fails=$FAILS" >> "$R"

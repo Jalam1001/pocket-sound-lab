@@ -1,0 +1,32 @@
+name: pages
+# Publishes the landing page, the web app (/app/) and the example reports
+# (/reports/) to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'samples/**', 'knowledge/**', 'docs/site/**', 'tools/stage_web.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    # GitHub Pages needs the repository to be public on a free plan.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/stage_web.py dist && du -sh dist && ls dist dist/app
+      - uses: actions/configure-pages@v5
+        with: { enablement: true }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

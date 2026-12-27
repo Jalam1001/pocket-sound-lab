@@ -2,7 +2,7 @@
 // DevTools connection (opened only on an emulator with a test flag), with the
 // native C engine. Also runs the same files through the WebAssembly engine
 // in the same WebView, and compares both with the host build of the engine.
-import { chromium } from 'playwright';
+import { _android as android } from 'playwright';
 import { execSync, execFileSync } from 'node:child_process';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 const OUT = process.argv[2] || 'evidence/android';
@@ -11,9 +11,10 @@ const check = (name, ok, detail = '') => { log.checks.push({ name, result: ok ? 
 async function step(name, fn) { try { await fn(); } catch (e) { check(name, false, e.message); } }
 const shot = (n) => { try { writeFileSync(`${OUT}/shots/${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 64e6 })); } catch (e) { /* ignore */ } };
 
-const browser = await chromium.connectOverCDP('http://127.0.0.1:9222', { timeout: 60000 });
-const ctx = browser.contexts()[0];
-let page = ctx.pages().find((p) => p.url().includes('appassets')) || ctx.pages()[0];
+const [device] = await android.devices();
+if (!device) { console.log('FAIL  no emulator found by adb'); process.exit(1); }
+const webview = await device.webView({ pkg: 'org.pocketlab.soundlab' }, { timeout: 60000 });
+const page = await webview.page();
 page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });
 const nav = async (v) => { await page.click(`#nav button[data-v="${v}"]`); await page.waitForTimeout(700); };
@@ -149,5 +150,5 @@ await step('benchmark', async () => {
 log.summary = { pass: log.checks.filter((c) => c.result === 'PASS').length, fail: log.checks.filter((c) => c.result === 'FAIL').length, page_errors: log.errors.length };
 writeFileSync(`${OUT}/e2e-results.json`, JSON.stringify(log, null, 1));
 console.log('SUMMARY', JSON.stringify(log.summary)); if (log.errors.length) console.log(log.errors.slice(0, 20).join('\n'));
-await browser.close().catch(() => {});
+await device.close().catch(() => {});
 process.exit(log.summary.fail ? 1 : 0);
