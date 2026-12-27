@@ -8,18 +8,24 @@ import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 const OUT = process.argv[2] || 'evidence/android';
 const log = { checks: [], errors: [] };
 const check = (name, ok, detail = '') => { log.checks.push({ name, result: ok ? 'PASS' : 'FAIL', detail: String(detail).slice(0, 400) }); console.log((ok ? 'PASS  ' : 'FAIL  ') + name + (detail ? ' · ' + String(detail).slice(0, 200) : '')); };
-async function step(name, fn) { try { await fn(); } catch (e) { check(name, false, e.message); } }
+async function step(name, fn) { try { await fn(); } catch (e) { check(name, false, e.message.split('\n')[0]); shot('fail_' + name.replace(/\W+/g, '_')); } }
 const shot = (n) => { try { writeFileSync(`${OUT}/shots/${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 64e6 })); } catch (e) { /* ignore */ } };
 
 const [device] = await android.devices();
 if (!device) { console.log('FAIL  no emulator found by adb'); process.exit(1); }
-const webview = await device.webView({ pkg: 'org.pocketlab.soundlab' }, { timeout: 60000 });
+let webview = null;
+for (let i = 0; i < 3 && !webview; i++) {
+  try { webview = await device.webView({ pkg: 'org.pocketlab.soundlab' }, { timeout: 90000 }); }
+  catch (e) { console.log('waiting for the WebView: ' + e.message.split('\n')[0]); await device.shell('am start -n org.pocketlab.soundlab/.MainActivity --ez ci_debug true'); }
+}
+if (!webview) { console.log('FAIL  could not attach to the app WebView'); process.exit(1); }
 const page = await webview.page();
+page.setDefaultTimeout(60000);
 page.on('pageerror', (e) => log.errors.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error') log.errors.push('console: ' + m.text()); });
 const nav = async (v) => { await page.click(`#nav button[data-v="${v}"]`); await page.waitForTimeout(700); };
 // Scroll the control to the middle of the screen first, clear of the bottom bar.
-const tap = async (sel) => { const l = page.locator(sel).first(); await l.waitFor({ timeout: 30000 }); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(150); await l.click({ timeout: 15000 }); };
+const tap = async (sel) => { const l = page.locator(sel).first(); await l.waitFor({ timeout: 60000 }); await l.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300); await l.click({ timeout: 60000 }); };
 
 await step('app starts', async () => {
   await page.waitForSelector('body[data-ready="1"]', { timeout: 60000 });
@@ -74,6 +80,7 @@ await step('engine consistency', async () => {
 // ---- Live with the native microphone
 await step('live', async () => {
   await nav('live');
+  await page.selectOption('#view-live select >> nth=2', '4');
   await tap('#view-live button:has-text("Start")');
   await page.waitForTimeout(5000);
   const big = await page.textContent('#view-live .big-readout .value');

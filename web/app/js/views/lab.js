@@ -7,10 +7,11 @@ import { Chart } from '../charts.js';
 import { OP } from '../engine.js';
 import { db } from '../db.js';
 import { fmt, anyLabel, explain } from '../catalog.js';
+import { rsvgBars } from '../report-svg.js';
 import { openBytes, analyze, closeItem, loadRecordingBytes } from '../audio.js';
 import * as P from '../project.js';
 
-const st = { project: null, ds: null, filter: { cat: '', cond: '', part: '' }, analysis: 'corr', method: 1, correction: 3, x: null, y: null, gvar: 'g:category', vars: null, standardize: 1, describeVar: null, lastStats: null, sel: null, cols: null, running: false };
+const st = { sort: null, project: null, ds: null, filter: { cat: '', cond: '', part: '' }, analysis: 'corr', method: 1, correction: 3, x: null, y: null, gvar: 'g:category', vars: null, standardize: 1, describeVar: null, lastStats: null, sel: null, cols: null, running: false };
 let el = {}, chart, chart2;
 const DEFAULT_COLS = ['loudness.integrated_lufs', 'levels.rms_dbfs', 'spectral.centroid_hz', 'spectral.entropy_norm', 'spectral.flatness', 'pitch.f0_median_hz', 'temporal.rhythm_regularity', 'bands.low_high_db'];
 
@@ -93,9 +94,21 @@ function render() {
   el.dsInfo.textContent = `${R.length} observations · ${analysed} analysed · ${st.project.variables.length} own variables`;
   const cols = (st.cols || DEFAULT_COLS).filter((k) => ds.featKeys.includes(k));
   const t = h('table', { class: 'data' });
-  const head = h('tr', {}, h('th', {}, 'Recording'), h('th', {}, 'Category'), h('th', {}, 'Condition'), h('th', {}, 'Participant'),
-    ...cols.map((k) => h('th', {}, anyLabel(k), h('span', { class: 'vt' }, `${ds.featUnits[k] || ''} · acoustic`))),
-    ...st.project.variables.map((v) => h('th', {}, v.name, h('span', { class: 'vt' }, `${v.unit || v.type} · ${v.kind === 'rating' ? 'rating' : v.kind === 'physiological' ? 'external' : v.kind}`))));
+  // Sorting: tap a column heading (again to reverse). Display order only.
+  const sortKeys = [['rec', (r) => P.obsLabel(r)], ['cat', (r) => r.rec.category], ['cond', (r) => r.obs.condition], ['part', (r) => r.obs.participant],
+    ...cols.map((k) => ['f:' + k, (r) => r.feats[k]]), ...st.project.variables.map((v) => ['v:' + v.id, (r) => r.obs.custom[v.id]])];
+  const getter = new Map(sortKeys);
+  const th = (key, ...kids) => h('th', { class: 'sortable', tabindex: '0', 'aria-sort': st.sort && st.sort.key === key ? (st.sort.dir > 0 ? 'ascending' : 'descending') : 'none',
+    onclick: () => { st.sort = st.sort && st.sort.key === key ? { key, dir: -st.sort.dir } : { key, dir: 1 }; render(); },
+    onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } }, ...kids, st.sort && st.sort.key === key ? (st.sort.dir > 0 ? ' ▲' : ' ▼') : '');
+  const head = h('tr', {}, th('rec', 'Recording'), th('cat', 'Category'), th('cond', 'Condition'), th('part', 'Participant'),
+    ...cols.map((k) => th('f:' + k, anyLabel(k), h('span', { class: 'vt' }, `${ds.featUnits[k] || ''} · acoustic`))),
+    ...st.project.variables.map((v) => th('v:' + v.id, v.name, h('span', { class: 'vt' }, `${v.unit || v.type} · ${v.kind === 'rating' ? 'rating' : v.kind === 'physiological' ? 'external' : v.kind}`))));
+  if (st.sort && getter.has(st.sort.key)) {
+    const g = getter.get(st.sort.key), d = st.sort.dir;
+    const empty = (v) => v === null || v === undefined || v === '' || (typeof v === 'number' && !Number.isFinite(v));
+    R.sort((a, b) => { const x = g(a), y = g(b); if (empty(x)) return empty(y) ? 0 : 1; if (empty(y)) return -1; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * d; });
+  }
   t.append(h('thead', {}, head));
   const tb = h('tbody');
   for (const r of R) {
@@ -464,6 +477,7 @@ async function runStats() {
       const lt = h('table', { class: 'data' }, h('thead', {}, h('tr', {}, h('th', {}, 'Variable'), ...Array.from({ length: k }, (_, i) => h('th', {}, `PC${i + 1}`)))),
         h('tbody', {}, h('tr', {}, h('td', {}, h('b', {}, 'Explained variance %')), ...res.explained_pct.slice(0, k).map((v) => h('td', { class: 'n' }, fmt(v)))), h('tr', {}, h('td', {}, h('b', {}, 'Eigenvalue')), ...res.eigenvalues.slice(0, k).map((v) => h('td', { class: 'n' }, fmt(v)))),
           ...Vu.map((v, i) => h('tr', {}, h('td', {}, v.name), ...res.loadings[i].slice(0, k).map((x) => h('td', { class: 'n', style: Math.abs(x) >= 0.7 ? { fontWeight: 800, color: 'var(--accent)' } : null }, fmt(x)))))));
+      el.out.append(h('section', { class: 'card' }, h('h2', {}, 'Explained variance by component'), h('div', { class: 'svgchart', html: rsvgBars(res.explained_pct.slice(0, Math.min(10, res.explained_pct.length)), res.explained_pct.slice(0, 10).map((_, i) => 'PC' + (i + 1)), 'Explained variance (%)') })));
       el.out.append(h('section', { class: 'card' }, h('h2', {}, 'Explained variance and loadings'), h('p', { class: 'small muted', style: { margin: '0 0 8px' } }, `${res.method}. n = ${res.n}. Components with eigenvalue above 1 (Kaiser rule): ${res.kaiser_components}. Loadings of 0.7 or more are highlighted.`), h('div', { class: 'table-wrap' }, lt)));
       warns(res.warnings);
     } else if (a === 'describe') {

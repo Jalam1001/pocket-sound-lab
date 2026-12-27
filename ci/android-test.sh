@@ -38,7 +38,7 @@ if grep -q -E "needs a newer Android System WebView|needs Android System WebView
 fi
 if [ -n "$PID" ]; then
   make -s build/psl_cli >/dev/null 2>&1 || true
-  timeout 1500 node ci/android-e2e.mjs "$OUT" 2>&1 | tee "$OUT/e2e-log.txt"
+  timeout 1200 node ci/android-e2e.mjs "$OUT" 2>&1 | tee "$OUT/e2e-log.txt"
   E=${PIPESTATUS[0]}
   grep -E "^(PASS|FAIL)" "$OUT/e2e-log.txt" >> "$R"
   [ "$E" = "0" ] || FAILS=$((FAILS+1))
