@@ -1,5 +1,5 @@
 {
- "started": "2026-12-27T05:11:43.935Z",
+ "started": "2026-12-27T05:26:49.846Z",
  "checks": [
   {
    "name": "phone: app starts with the wasm engine",
@@ -24,7 +24,7 @@
   {
    "name": "phone: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-05-12-26.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-05-27-33.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "phone: MP3 analysed, result groups shown",
@@ -174,7 +174,7 @@
   {
    "name": "tablet: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-05-13-59.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-05-29-08.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "tablet: MP3 analysed, result groups shown",
@@ -304,7 +304,7 @@
   {
    "name": "browser benchmark ran (WebAssembly in headless Chromium on the CI runner)",
    "result": "PASS",
-   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":59.02,\"corr_200x20_ms\":5.51,\"analysis_60s_ms\":1934.3,\"analysis_checksum\":454531,\"live_60s_ms\":396.9,\"mp3_decode_4s_ms\":4.212,\"batch_ms\":2338.3000000000466,\"batch_files\":20,\"roundtrip_10s_ms\":352.10000000009313,\"result_json_kb\":222.3212890625,\"wall_"
+   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":66.4,\"corr_200x20_ms\":5.62,\"analysis_60s_ms\":2230.5,\"analysis_checksum\":454531,\"live_60s_ms\":449.7,\"mp3_decode_4s_ms\":5.194,\"batch_ms\":2686.5999999999767,\"batch_files\":20,\"roundtrip_10s_ms\":399.5,\"result_json_kb\":222.3212890625,\"wall_ms\":6682.99999"
   },
   {
    "name": "web app reloads and starts with the network off",
@@ -315,7 +315,7 @@
  "errors": [],
  "benchmark": {
   "app": "0.1.0",
-  "measured_at": "2026-12-27T05:15:01.399Z",
+  "measured_at": "2026-12-27T05:30:13.256Z",
   "device": {
    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
    "cores": 2,
@@ -325,22 +325,23 @@
    {
     "engine": "WebAssembly",
     "kind": "wasm",
-    "fft4096_us": 59.02,
-    "corr_200x20_ms": 5.51,
-    "analysis_60s_ms": 1934.3,
+    "fft4096_us": 66.4,
+    "corr_200x20_ms": 5.62,
+    "analysis_60s_ms": 2230.5,
     "analysis_checksum": 454531,
-    "live_60s_ms": 396.9,
-    "mp3_decode_4s_ms": 4.212,
-    "batch_ms": 2338.3000000000466,
+    "live_60s_ms": 449.7,
+    "mp3_decode_4s_ms": 5.194,
+    "batch_ms": 2686.5999999999767,
     "batch_files": 20,
-    "roundtrip_10s_ms": 352.10000000009313,
+    "roundtrip_10s_ms": 399.5,
     "result_json_kb": 222.3212890625,
-    "wall_ms": 5806.199999999953,
+    "wall_ms": 6682.999999999971,
+    "wasm_memory_mb": 77.6875,
     "js_heap_mb": 16.307830810546875
    }
   ]
  },
- "finished": "2026-12-27T05:15:05.207Z",
+ "finished": "2026-12-27T05:30:17.193Z",
  "summary": {
   "pass": 62,
   "fail": 0,

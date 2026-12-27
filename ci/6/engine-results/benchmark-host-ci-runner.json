@@ -1,0 +1,154 @@
+{
+ "environment": {
+  "label": "ci-runner",
+  "measured": "2026-12-27 05:32 UTC",
+  "machine": "x86_64",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 2,
+  "node": "v22.23.5",
+  "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "repeats": 5
+ },
+ "results": {
+  "fft4096": {
+   "description": "One 4096-point FFT power spectrum",
+   "unit": "\u00b5s per FFT",
+   "native": {
+    "median": 112.944,
+    "min": 85.22200000000001,
+    "max": 306.92199999999997,
+    "process_cpu_ms_median": 2259.706,
+    "process_wall_ms_median": 2263.5427110000137,
+    "peak_rss_mb_max": 15.90234375,
+    "checksum": 52361198.513
+   },
+   "wasm": {
+    "median": 87.066,
+    "min": 80.66199999999999,
+    "max": 108.784,
+    "process_cpu_ms_median": 1788.185,
+    "process_wall_ms_median": 1782.347920999996,
+    "peak_rss_mb_max": 51.7734375,
+    "checksum": 52361198.513
+   },
+   "wasm_over_native": 0.7708776030599235
+  },
+  "corr200x20": {
+   "description": "Correlation matrix 200 x 20 with p-values and FDR",
+   "unit": "ms",
+   "native": {
+    "median": 3.19739,
+    "min": 3.190164,
+    "max": 3.258053,
+    "process_cpu_ms_median": 64.91199999999999,
+    "process_wall_ms_median": 65.0751709999895,
+    "peak_rss_mb_max": 15.90234375,
+    "checksum": 758140
+   },
+   "wasm": {
+    "median": 10.916991,
+    "min": 10.463276,
+    "max": 10.968391,
+    "process_cpu_ms_median": 329.573,
+    "process_wall_ms_median": 258.88239599998997,
+    "peak_rss_mb_max": 63.95703125,
+    "checksum": 758140
+   },
+   "wasm_over_native": 3.414344512242798
+  },
+  "analysis60s": {
+   "description": "Decode and fully analyse 60 s of 48 kHz WAV",
+   "unit": "ms",
+   "native": {
+    "median": 2408.264419,
+    "min": 2267.368781,
+    "max": 2870.506184,
+    "process_cpu_ms_median": 7361.784999999999,
+    "process_wall_ms_median": 7363.134919999993,
+    "peak_rss_mb_max": 27.0625,
+    "checksum": 1363593
+   },
+   "wasm": {
+    "median": 4827.027299,
+    "min": 4311.747176,
+    "max": 5073.186977,
+    "process_cpu_ms_median": 15108.529,
+    "process_wall_ms_median": 14751.74866499998,
+    "peak_rss_mb_max": 95.49609375,
+    "checksum": 1363593
+   },
+   "wasm_over_native": 2.0043593473030503
+  },
+  "live60s": {
+   "description": "Live analysis of 60 s audio, 600 snapshots",
+   "unit": "ms per 60 s of audio",
+   "native": {
+    "median": 325.934545,
+    "min": 319.985967,
+    "max": 332.818194,
+    "process_cpu_ms_median": 1114.192,
+    "process_wall_ms_median": 1114.48694500001,
+    "peak_rss_mb_max": 18.97265625,
+    "checksum": 15931983
+   },
+   "wasm": {
+    "median": 674.292298,
+    "min": 666.537481,
+    "max": 698.831085,
+    "process_cpu_ms_median": 2314.225,
+    "process_wall_ms_median": 2250.138404999973,
+    "peak_rss_mb_max": 75.98828125,
+    "checksum": 15931983
+   },
+   "wasm_over_native": 2.068796659771059
+  },
+  "mp3decode": {
+   "description": "Decode a 4 s 192 kbit/s MP3",
+   "unit": "ms",
+   "native": {
+    "median": 3.29023,
+    "min": 3.249472,
+    "max": 3.30249,
+    "process_cpu_ms_median": 659.0889999999999,
+    "process_wall_ms_median": 659.4093989999692,
+    "peak_rss_mb_max": 15.90234375,
+    "checksum": 12.49
+   },
+   "wasm": {
+    "median": 6.434037,
+    "min": 6.291359,
+    "max": 6.727545,
+    "process_cpu_ms_median": 1409.729,
+    "process_wall_ms_median": 1330.1349500000015,
+    "peak_rss_mb_max": 60.92578125,
+    "checksum": 12.49
+   },
+   "wasm_over_native": 1.9554976399826152
+  },
+  "batchDemo": {
+   "description": "Batch: open and analyse the 20 demonstration WAV files (4 s each)",
+   "unit": "ms total",
+   "native": {
+    "median": 3025.5719999999997,
+    "min": 2957.866,
+    "max": 3258.527,
+    "process_cpu_ms_median": 3032.325,
+    "process_wall_ms_median": 3032.9966979999767,
+    "peak_rss_mb_max": 15.90234375,
+    "checksum": 20
+   },
+   "wasm": {
+    "median": 4388.3566089999995,
+    "min": 4352.723451999999,
+    "max": 4413.968269000002,
+    "process_cpu_ms_median": 4668.407,
+    "process_wall_ms_median": 4461.152341000002,
+    "peak_rss_mb_max": 73.8359375,
+    "checksum": 20
+   },
+   "wasm_over_native": 1.450422138028776
+  }
+ }
+}

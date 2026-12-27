@@ -1,0 +1,150 @@
+file,group,variable,label,value,unit,status,note
+stereo_birds_wind.wav,levels,peak,Peak amplitude,0.195404,FS,ok,
+stereo_birds_wind.wav,levels,peak_dbfs,Peak level,-14.181,dBFS,ok,
+stereo_birds_wind.wav,levels,true_peak_dbtp,True peak,-10.308,dBTP,ok,4x oversampled estimate over all channels
+stereo_birds_wind.wav,levels,rms,RMS amplitude,0.036921,FS,ok,
+stereo_birds_wind.wav,levels,rms_dbfs,RMS level,-28.654,dBFS,ok,
+stereo_birds_wind.wav,levels,min,Minimum sample,-0.192383,FS,ok,
+stereo_birds_wind.wav,levels,max,Maximum sample,0.195404,FS,ok,
+stereo_birds_wind.wav,levels,peak_to_peak,Peak-to-peak,0.387787,FS,ok,
+stereo_birds_wind.wav,levels,mean,Mean (DC offset),-0.00646426,FS,ok,signed mean (DC offset)
+stereo_birds_wind.wav,levels,mean_abs,Mean absolute amplitude,0.027483,FS,ok,
+stereo_birds_wind.wav,levels,crest_factor,Crest factor,5.2925,ratio,ok,
+stereo_birds_wind.wav,levels,crest_factor_db,Crest factor (dB),14.473,dB,ok,
+stereo_birds_wind.wav,levels,dynamic_range_db,Dynamic range,14.607,dB,ok,95th minus 10th percentile of the 10 ms RMS envelope
+stereo_birds_wind.wav,levels,clipped_samples,Clipped samples,0,count,ok,"samples at or above 0.9999 of full scale, all channels"
+stereo_birds_wind.wav,levels,clipped_runs,Clipping events,0,count,ok,runs of 3 or more consecutive full-scale samples
+stereo_birds_wind.wav,loudness,integrated_lufs,Integrated loudness,-22.068,LUFS,ok,ITU-R BS.1770 gated loudness
+stereo_birds_wind.wav,loudness,momentary_max_lufs,Momentary loudness (max),-19.004,LUFS,ok,highest 400 ms loudness
+stereo_birds_wind.wav,loudness,short_term_max_lufs,Short-term loudness (max),,LUFS,na,needs at least 3 s of audio
+stereo_birds_wind.wav,loudness,loudness_range_lu,Loudness range (LRA),,LU,na,needs at least 3 s of audio
+stereo_birds_wind.wav,weighted,leq_dbfs,Leq (digital),-28.654,dBFS,ok,equivalent continuous level of the digital signal (same as RMS level)
+stereo_birds_wind.wav,weighted,laeq_dbfs,LAeq (digital),-29.685,dBFS(A),ok,A-weighted equivalent level of the digital signal
+stereo_birds_wind.wav,weighted,lceq_dbfs,LCeq (digital),-30.462,dBFS(C),ok,C-weighted equivalent level of the digital signal
+stereo_birds_wind.wav,weighted,leq_db_spl,Leq,,dB SPL,na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,weighted,laeq_db,LAeq,,dB(A),na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,weighted,lceq_db,LCeq,,dB(C),na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,weighted,lae_db,Sound exposure level,,dB(A),na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,weighted,exposure_pa2h,Sound exposure,,Pa²h,na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,weighted,niosh_dose_pct,Noise dose (NIOSH),,%,na,needs microphone calibration; digital levels cannot be turned into sound pressure
+stereo_birds_wind.wav,spectral,dominant_hz,Dominant frequency,26.917,Hz,ok,
+stereo_birds_wind.wav,spectral,dominant_db,Dominant level,-56.361,dB/Hz,ok,
+stereo_birds_wind.wav,spectral,centroid_hz,Spectral centroid,2498.66,Hz,ok,
+stereo_birds_wind.wav,spectral,bandwidth_hz,Spectral bandwidth,1539.207,Hz,ok,
+stereo_birds_wind.wav,spectral,entropy_bits,Spectral entropy,8.1305,bits,ok,
+stereo_birds_wind.wav,spectral,entropy_norm,Spectral entropy (0-1),0.73918,0-1,ok,
+stereo_birds_wind.wav,spectral,flatness,Spectral flatness,0.000114,0-1,ok,
+stereo_birds_wind.wav,spectral,rolloff85_hz,Roll-off (85%),3477.612,Hz,ok,
+stereo_birds_wind.wav,spectral,rolloff95_hz,Roll-off (95%),4909.57,Hz,ok,
+stereo_birds_wind.wav,spectral,slope_db_oct,Spectral slope,-18.4997,dB/oct,ok,
+stereo_birds_wind.wav,spectral,flux_mean,Spectral flux,0.71865,0-1.41,ok,
+stereo_birds_wind.wav,spectral,centroid_sd_hz,Centroid variation,1209.609,Hz,ok,frame-to-frame variation
+stereo_birds_wind.wav,spectral,entropy_sd,Entropy variation,0.0977,0-1,ok,frame-to-frame variation
+stereo_birds_wind.wav,spectral,flatness_frame_mean,Flatness (frame mean),0.00002409146,0-1,ok,
+stereo_birds_wind.wav,pitch,voiced_fraction,Periodic fraction,0,0-1,ok,share of 10 ms frames with a detected period (YIN)
+stereo_birds_wind.wav,pitch,f0_median_hz,Fundamental frequency,,Hz,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,pitch,pitch_sd_cents,Pitch variation,,cents,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,pitch,pitch_range_st,Pitch range,,semitones,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,pitch,hnr_db,Harmonics-to-noise ratio,,dB,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,pitch,harmonic_count,Harmonics found,,count,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,pitch,odd_even_ratio_db,Odd/even harmonic ratio,,dB,na,no stable pitch: fewer than 20% of 10 ms frames are periodic
+stereo_birds_wind.wav,temporal,zcr_per_s,Zero-crossing rate,3247.917,1/s,ok,sign changes per second
+stereo_birds_wind.wav,temporal,envelope_cv,Amplitude variability,0.52662,ratio,ok,coefficient of variation of the 10 ms RMS envelope
+stereo_birds_wind.wav,temporal,envelope_sd_db,Level variability,5.0386,dB,ok,
+stereo_birds_wind.wav,temporal,silence_fraction,Silence fraction,0,0-1,ok,"time below the silence threshold, in runs of at least 100 ms"
+stereo_birds_wind.wav,temporal,silent_segments,Silent segments,0,count,ok,
+stereo_birds_wind.wav,temporal,silence_mean_s,Mean silence length,,s,na,no silent runs
+stereo_birds_wind.wav,temporal,silence_max_s,Longest silence,,s,na,no silent runs
+stereo_birds_wind.wav,temporal,onset_count,Onsets,8,count,ok,spectral-flux peaks
+stereo_birds_wind.wav,temporal,onset_rate_per_s,Onset rate,5.5556,1/s,ok,
+stereo_birds_wind.wav,temporal,transient_count,Transients,1,count,ok,onsets where the level rises by 10 dB or more within 20 ms
+stereo_birds_wind.wav,temporal,tempo_bpm,Tempo,,BPM,na,needs more than 4 s of audio
+stereo_birds_wind.wav,temporal,tempo_confidence,Tempo confidence,,0-1,na,normalised autocorrelation of onset strength at the tempo lag
+stereo_birds_wind.wav,temporal,ioi_cv,Inter-onset variability,0.963,ratio,ok,variability of inter-onset intervals; lower means more regular
+stereo_birds_wind.wav,temporal,rhythm_regularity,Rhythm regularity,0.5094,0-1,ok,1 / (1 + IOI CV)
+stereo_birds_wind.wav,temporal,periodicity_s,Periodicity,0.38,s,unreliable,"envelope autocorrelation peak, 0.25-4 s"
+stereo_birds_wind.wav,temporal,periodicity_strength,Periodicity strength,0.289,-1..1,ok,
+stereo_birds_wind.wav,temporal,modulation_hz,Modulation frequency,2.3438,Hz,ok,"strongest envelope modulation, 0.5-20 Hz"
+stereo_birds_wind.wav,temporal,modulation_depth,Modulation depth,0.52479,ratio,ok,standard deviation / mean of the envelope amplitude
+stereo_birds_wind.wav,stereo,correlation,Inter-channel correlation,0.30507,-1..1,ok,Pearson correlation of left and right samples
+stereo_birds_wind.wav,stereo,balance_db,Balance,4.432,dB,ok,left minus right level; positive = louder left
+stereo_birds_wind.wav,stereo,left_rms_dbfs,Left RMS level,-25.006,dBFS,ok,
+stereo_birds_wind.wav,stereo,right_rms_dbfs,Right RMS level,-29.438,dBFS,ok,
+stereo_birds_wind.wav,stereo,left_peak_dbfs,Left peak,-10.308,dBFS,ok,
+stereo_birds_wind.wav,stereo,right_peak_dbfs,Right peak,-14.745,dBFS,ok,
+stereo_birds_wind.wav,stereo,left_lufs,Left loudness,-23.403,LUFS,ok,left channel measured on its own
+stereo_birds_wind.wav,stereo,right_lufs,Right loudness,-27.84,LUFS,ok,right channel measured on its own
+stereo_birds_wind.wav,stereo,side_mid_ratio_db,Side/mid ratio,-2.398,dB,ok,energy of (L-R)/2 relative to (L+R)/2
+stereo_birds_wind.wav,stereo,coherence,Coherence,0.99979,0-1,ok,power-weighted magnitude-squared coherence
+stereo_birds_wind.wav,stereo,phase_at_peak_deg,Phase difference,2.703,deg,ok,phase of left relative to right at the strongest shared frequency
+stereo_birds_wind.wav,stereo,phase_peak_hz,Phase frequency,21.533,Hz,ok,
+stereo_birds_wind.wav,stereo,lag_ms,Time offset,-0.3855,ms,ok,time offset of left relative to right (cross-correlation peak within +-5 ms; positive = left later)
+stereo_birds_wind.wav,bands.preset,Sub-bass,20-60 Hz,-41.59,dBFS,ok,share 5.258%
+stereo_birds_wind.wav,bands.preset,Bass,60-250 Hz,-40.88,dBFS,ok,share 6.199%
+stereo_birds_wind.wav,bands.preset,Low midrange,250-500 Hz,-45.12,dBFS,ok,share 2.333%
+stereo_birds_wind.wav,bands.preset,Midrange,500-2000 Hz,-44.08,dBFS,ok,share 2.967%
+stereo_birds_wind.wav,bands.preset,Upper midrange,2000-4000 Hz,-31.69,dBFS,ok,share 51.379%
+stereo_birds_wind.wav,bands.preset,Presence,4000-6000 Hz,-40.01,dBFS,ok,share 7.576%
+stereo_birds_wind.wav,bands.preset,Brilliance,6000-20000 Hz,-46.79,dBFS,ok,share 1.59%
+stereo_birds_wind.wav,bands.octave,31.62 Hz,22.39-44.67 Hz,-43.42,dBFS,ok,share 3.454%
+stereo_birds_wind.wav,bands.octave,63.1 Hz,44.67-89.13 Hz,-44.07,dBFS,ok,share 2.976%
+stereo_birds_wind.wav,bands.octave,125.9 Hz,89.13-177.83 Hz,-44.03,dBFS,ok,share 3.002%
+stereo_birds_wind.wav,bands.octave,251.2 Hz,177.83-354.81 Hz,-44.24,dBFS,ok,share 2.859%
+stereo_birds_wind.wav,bands.octave,501.2 Hz,354.81-707.95 Hz,-45.2,dBFS,ok,share 2.294%
+stereo_birds_wind.wav,bands.octave,1000 Hz,707.95-1412.54 Hz,-47.56,dBFS,ok,share 1.33%
+stereo_birds_wind.wav,bands.octave,1995 Hz,1412.54-2818.38 Hz,-34.24,dBFS,ok,share 28.623%
+stereo_birds_wind.wav,bands.octave,3981 Hz,2818.38-5623.41 Hz,-33.98,dBFS,ok,share 30.332%
+stereo_birds_wind.wav,bands.octave,7943 Hz,5623.41-11220.18 Hz,-45.98,dBFS,ok,share 1.913%
+stereo_birds_wind.wav,bands.octave,1.585e+04 Hz,11220.18-22387.21 Hz,-103.16,dBFS,partial,share 0.000003667%
+stereo_birds_wind.wav,bands.third_octave,25.12 Hz,22.39-28.18 Hz,-48.07,dBFS,unreliable,share 1.185%
+stereo_birds_wind.wav,bands.third_octave,31.62 Hz,28.18-35.48 Hz,-48.24,dBFS,unreliable,share 1.138%
+stereo_birds_wind.wav,bands.third_octave,39.81 Hz,35.48-44.67 Hz,-48.27,dBFS,unreliable,share 1.131%
+stereo_birds_wind.wav,bands.third_octave,50.12 Hz,44.67-56.23 Hz,-48.8,dBFS,unreliable,share 1.001%
+stereo_birds_wind.wav,bands.third_octave,63.1 Hz,56.23-70.79 Hz,-48.29,dBFS,unreliable,share 1.127%
+stereo_birds_wind.wav,bands.third_octave,79.43 Hz,70.79-89.13 Hz,-49.52,dBFS,unreliable,share 0.848%
+stereo_birds_wind.wav,bands.third_octave,100 Hz,89.13-112.2 Hz,-49.38,dBFS,ok,share 0.876%
+stereo_birds_wind.wav,bands.third_octave,125.9 Hz,112.2-141.25 Hz,-48.57,dBFS,ok,share 1.056%
+stereo_birds_wind.wav,bands.third_octave,158.5 Hz,141.25-177.83 Hz,-48.51,dBFS,ok,share 1.07%
+stereo_birds_wind.wav,bands.third_octave,199.5 Hz,177.83-223.87 Hz,-48.67,dBFS,ok,share 1.031%
+stereo_birds_wind.wav,bands.third_octave,251.2 Hz,223.87-281.84 Hz,-48.79,dBFS,ok,share 1.004%
+stereo_birds_wind.wav,bands.third_octave,316.2 Hz,281.84-354.81 Hz,-49.64,dBFS,ok,share 0.824%
+stereo_birds_wind.wav,bands.third_octave,398.1 Hz,354.81-446.68 Hz,-50.14,dBFS,ok,share 0.735%
+stereo_birds_wind.wav,bands.third_octave,501.2 Hz,446.68-562.34 Hz,-51.28,dBFS,ok,share 0.565%
+stereo_birds_wind.wav,bands.third_octave,631 Hz,562.34-707.95 Hz,-48.83,dBFS,ok,share 0.994%
+stereo_birds_wind.wav,bands.third_octave,794.3 Hz,707.95-891.25 Hz,-49.77,dBFS,ok,share 0.801%
+stereo_birds_wind.wav,bands.third_octave,1000 Hz,891.25-1122.02 Hz,-52.39,dBFS,ok,share 0.438%
+stereo_birds_wind.wav,bands.third_octave,1259 Hz,1122.02-1412.54 Hz,-59.2,dBFS,ok,share 0.091%
+stereo_birds_wind.wav,bands.third_octave,1585 Hz,1412.54-1778.28 Hz,-66.96,dBFS,ok,share 0.015%
+stereo_birds_wind.wav,bands.third_octave,1995 Hz,1778.28-2238.72 Hz,-41.61,dBFS,ok,share 5.242%
+stereo_birds_wind.wav,bands.third_octave,2512 Hz,2238.72-2818.38 Hz,-35.12,dBFS,ok,share 23.366%
+stereo_birds_wind.wav,bands.third_octave,3162 Hz,2818.38-3548.13 Hz,-35.53,dBFS,ok,share 21.262%
+stereo_birds_wind.wav,bands.third_octave,3981 Hz,3548.13-4466.84 Hz,-42.79,dBFS,ok,share 3.996%
+stereo_birds_wind.wav,bands.third_octave,5012 Hz,4466.84-5623.41 Hz,-41.75,dBFS,ok,share 5.075%
+stereo_birds_wind.wav,bands.third_octave,6310 Hz,5623.41-7079.46 Hz,-50.52,dBFS,ok,share 0.673%
+stereo_birds_wind.wav,bands.third_octave,7943 Hz,7079.46-8912.51 Hz,-48.25,dBFS,ok,share 1.136%
+stereo_birds_wind.wav,bands.third_octave,1e+04 Hz,8912.51-11220.18 Hz,-58.62,dBFS,ok,share 0.104%
+stereo_birds_wind.wav,bands.third_octave,1.259e+04 Hz,11220.18-14125.38 Hz,-105.21,dBFS,ok,share 0.000002285%
+stereo_birds_wind.wav,bands.third_octave,1.585e+04 Hz,14125.38-17782.79 Hz,-109.83,dBFS,ok,share 7.885e-7%
+stereo_birds_wind.wav,bands.third_octave,1.995e+04 Hz,17782.79-22387.21 Hz,-111.07,dBFS,partial,share 5.934e-7%
+stereo_birds_wind.wav,bands,low_high_db,Low/high energy ratio,-7.23,dB,ok,20-250 Hz energy relative to 2-20 kHz
+stereo_birds_wind.wav,bands,low_mid_db,Low/mid energy ratio,3.347,dB,ok,20-250 Hz relative to 250-2000 Hz
+stereo_birds_wind.wav,bands,mid_high_db,Mid/high energy ratio,-10.577,dB,ok,250-2000 Hz relative to 2-20 kHz
+
+setting,value
+sha256,20d1cc8c7715ff260798e076bd745646b6173fcfa7e549007c48fd5198f36d62
+analysed_at,2026-12-27T05:27:48.117Z
+app_version,0.1.0
+algorithm_version,1.0.0
+engine,WebAssembly
+sample_rate,44100
+channel,mono mix (mean of all channels)
+segment_start_s,0.768005
+segment_end_s,2.208005
+fft_size,4096
+window,hann
+overlap,0.5
+fmin,20
+fmax,22050
+calibrated,false
+cal_offset_db,
+preprocessing,"none (no resampling, normalisation, filtering or detrending)"

@@ -1,6 +1,6 @@
 # Validation results: native-ci
 
-284 of 284 checks passed (0 failed) in 11.5 s.
+284 of 284 checks passed (0 failed) in 19.0 s.
 
 Engine: `build/psl_cli`, {'ok': True, 'app_version': '0.1.0', 'algorithm_version': '1.0.0', 'stats_version': '1.0.0', 'build': 'native'}
 
@@ -282,8 +282,8 @@ References: NumPy 2.5.3, SciPy 1.18.1, ffmpeg version 6.1.1-3ubuntu5 Copyright (
 | PASS | statistics | PCA eigenvalue 2 (correlation matrix) | 1.27606 | 1.27606 | ±1e-09 | numpy.linalg.eigvalsh |
 | PASS | statistics | PCA eigenvalue 3 (correlation matrix) | 0.935466 | 0.935466 | ±1e-09 | numpy.linalg.eigvalsh |
 | PASS | statistics | PCA explained variance of component 1 (%) | 53.8468 | 53.8468 | ±1e-06 | numpy.linalg.eigvalsh |
-| PASS | statistics | PCA first eigenvector, largest absolute difference | 0 | 5.27356e-16 | ±1e-07 | numpy.linalg.eigh (same sign rule) |
-| PASS | statistics | PCA scores on component 1, largest absolute difference | 0 | 6.21725e-15 | ±1e-07 | NumPy projection |
+| PASS | statistics | PCA first eigenvector, largest absolute difference | 0 | 4.71845e-16 | ±1e-07 | numpy.linalg.eigh (same sign rule) |
+| PASS | statistics | PCA scores on component 1, largest absolute difference | 0 | 5.32907e-15 | ±1e-07 | NumPy projection |
 | PASS | decoding | MP3: RMS of decoded audio vs FFmpeg's decoder | 0.256644 | 0.256644 | 0.2% relative | FFmpeg mp3 decoder |
 | PASS | decoding | MP3: number of decoded samples vs FFmpeg (encoder delay may differ) | 441000 | 441000 | ±2400 | FFmpeg mp3 decoder |
 | PASS | decoding | MP3: dominant frequency of the 440 Hz component | 440 | 439.891 | ±2 | analytic |
