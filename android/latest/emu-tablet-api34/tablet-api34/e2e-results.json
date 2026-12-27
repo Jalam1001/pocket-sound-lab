@@ -23,15 +23,15 @@
   {
    "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
    "result": "PASS",
-   "detail": "−83.6"
+   "detail": "−78.2"
   },
   {
-   "name": "live level updates (−83.6)",
+   "name": "live level updates (−78.2)",
    "result": "PASS",
-   "detail": "−83.6"
+   "detail": "−78.2"
   },
   {
-   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-05-52-39.wav · 0:10.4 · mono 48.0 kHz)",
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-37.wav · 0:11.0 · mono 48.0 kHz)",
    "result": "PASS",
    "detail": ""
   },
@@ -41,18 +41,18 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-53-13.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-10-05.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-53-13.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-10-05.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 60.4 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 49.4 s (20 rows)",
    "result": "PASS",
    "detail": ""
   },
   {
    "name": "statistics \"corr\" shows its result (All pairs, strongest first)",
-   "result": "FAIL",
+   "result": "PASS",
    "detail": ""
   },
   {
@@ -82,7 +82,7 @@
   },
   {
    "name": "statistics \"pca\" shows its result (Explained variance by component)",
-   "result": "FAIL",
+   "result": "PASS",
    "detail": ""
   },
   {
@@ -108,7 +108,7 @@
   {
    "name": "native and WebAssembly benchmark measured on this device",
    "result": "PASS",
-   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"2171.04\",\"3875.30\"],[\"Batch: 20 demonstration files (ms)\",\"3596.30\",\"5824.80\"],[\"Live analysis of 60 s of audio (ms)\",\"566.76\",\"880.90\"]]"
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1768.37\",\"2027.50\"],[\"Batch: 20 demonstration files (ms)\",\"2474.60\",\"3084.70\"],[\"Live analysis of 60 s of audio (ms)\",\"249.11\",\"504.10\"]]"
   }
  ],
  "errors": [],
@@ -129,7 +129,7 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Safari/537.36"
  },
- "batch_seconds": 60.378,
+ "batch_seconds": 49.358,
  "benchmark_table": [
   [
    "Measure",
@@ -138,52 +138,52 @@
   ],
   [
    "Decode and analyse 60 s of 48 kHz audio (ms)",
-   "2171.04",
-   "3875.30"
+   "1768.37",
+   "2027.50"
   ],
   [
    "Batch: 20 demonstration files (ms)",
-   "3596.30",
-   "5824.80"
+   "2474.60",
+   "3084.70"
   ],
   [
    "Live analysis of 60 s of audio (ms)",
-   "566.76",
-   "880.90"
+   "249.11",
+   "504.10"
   ],
   [
    "Decode a 4 s MP3 (ms)",
-   "16.09",
-   "19.05"
+   "12.91",
+   "15.28"
   ],
   [
    "One 4096-point FFT (µs)",
-   "212.68",
-   "236.74"
+   "161.04",
+   "194.32"
   ],
   [
    "Correlation matrix, 200 × 20 (ms)",
-   "6.15",
-   "15.29"
+   "2.60",
+   "34.51"
   ],
   [
    "Analyse 10 s including results to screen (ms)",
-   "753.00",
-   "1404.50"
+   "795.30",
+   "899.00"
   ],
   [
    "Process CPU time (ms)",
-   "8048.00",
+   "5657.00",
    "—"
   ],
   [
    "CPU use during the test (% of one core)",
-   "77.69",
+   "69.75",
    "—"
   ],
   [
    "Native engine memory in use after (MB)",
-   "24.50",
+   "24.43",
    "—"
   ],
   [
@@ -203,8 +203,8 @@
   ]
  ],
  "summary": {
-  "pass": 20,
-  "fail": 2,
+  "pass": 22,
+  "fail": 0,
   "page_errors": 0
  }
 }

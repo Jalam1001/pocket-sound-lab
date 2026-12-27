@@ -1,0 +1,5 @@
+total 504
+-rwx------ 1 u0_a162 u0_a162  16314 2026-12-27 06:10 Demonstration_study_natural_and_mechanical_sounds_dataset_2026-12-27-06-10-42.csv
+-rwx------ 1 u0_a162 u0_a162 199575 2026-12-27 06:10 Demonstration_study_natural_and_mechanical_sounds_report_2026-12-27-06-10-36.html
+-rwx------ 1 u0_a162 u0_a162  13564 2026-12-27 06:09 stereo_birds_wind_analysis_2026-12-27-06-09-36.csv
+-rwx------ 1 u0_a162 u0_a162 264714 2026-12-27 06:09 stereo_birds_wind_analysis_2026-12-27-06-09-40.json

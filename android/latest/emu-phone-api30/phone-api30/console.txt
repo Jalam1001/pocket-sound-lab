@@ -1,0 +1,4 @@
+--------- beginning of main
+--------- beginning of system
+--------- beginning of kernel
+12-27 06:11:05.228  3501  3501 I PSL     : Uncaught (in promise) TypeError: wasm function signature contains illegal type @https://appassets.androidplatform.net/app/engine/psl-engine.js:39

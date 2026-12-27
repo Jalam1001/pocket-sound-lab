@@ -1,584 +1,727 @@
 --------- beginning of main
-12-27 05:49:44.461  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Doink.ogg since build fingerprint changed
-12-27 05:49:44.476  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/DontPanic.ogg since build fingerprint changed
-12-27 05:49:44.486  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Drip.ogg since build fingerprint changed
-12-27 05:49:44.565  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Electra.ogg since build fingerprint changed
-12-27 05:49:44.571  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_MissedCall.ogg since build fingerprint changed
-12-27 05:49:44.577  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_New_MMS.ogg since build fingerprint changed
-12-27 05:49:44.594  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_New_SMS.ogg since build fingerprint changed
-12-27 05:49:44.631  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Fluorine.ogg since build fingerprint changed
-12-27 05:49:44.643  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Fomalhaut.ogg since build fingerprint changed
-12-27 05:49:44.649  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Gallium.ogg since build fingerprint changed
-12-27 05:49:44.654  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Heaven.ogg since build fingerprint changed
-12-27 05:49:44.662  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Helium.ogg since build fingerprint changed
-12-27 05:49:44.665  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Highwire.ogg since build fingerprint changed
-12-27 05:49:44.669  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Hojus.ogg since build fingerprint changed
-12-27 05:49:44.699  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Iridium.ogg since build fingerprint changed
-12-27 05:49:44.725  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Krypton.ogg since build fingerprint changed
-12-27 05:49:44.736  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/KzurbSonar.ogg since build fingerprint changed
-12-27 05:49:44.812  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Lalande.ogg since build fingerprint changed
-12-27 05:49:44.824  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Merope.ogg since build fingerprint changed
-12-27 05:49:44.905  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Mira.ogg since build fingerprint changed
-12-27 05:49:44.922  2415  2922 W MediaScanner: forcing rescan of /system/media/audio/notifications/OnTheHunt.oggsince ringtone setting didn't finish
-12-27 05:49:44.925  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications; assuming invalid
-12-27 05:49:44.928  2975  2975 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
-12-27 05:49:44.937  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Rooster_02.ogg; assuming invalid
-12-27 05:49:44.937  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Argon.ogg; assuming invalid
-12-27 05:49:44.938  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Barium.ogg; assuming invalid
-12-27 05:49:44.938  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Carbon.ogg; assuming invalid
-12-27 05:49:44.939  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Cesium.ogg; assuming invalid
-12-27 05:49:44.940  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Fermium.ogg; assuming invalid
-12-27 05:49:44.941  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Hassium.ogg; assuming invalid
-12-27 05:49:44.942  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Helium.ogg; assuming invalid
-12-27 05:49:44.942  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Krypton.ogg; assuming invalid
-12-27 05:49:44.943  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Neon.ogg; assuming invalid
-12-27 05:49:44.944  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Neptunium.ogg; assuming invalid
-12-27 05:49:44.946  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Nobelium.ogg; assuming invalid
-12-27 05:49:44.948  2415  2422 I zygote64: Do partial code cache collection, code=28KB, data=25KB
-12-27 05:49:44.948  2415  2422 I zygote64: After code cache collection, code=28KB, data=25KB
-12-27 05:49:44.948  2415  2422 I zygote64: Increasing code cache capacity to 128KB
-12-27 05:49:44.950  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Osmium.ogg; assuming invalid
-12-27 05:49:44.952  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Oxygen.ogg; assuming invalid
-12-27 05:49:44.952  1650  1677 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/vmdl201755312.tmp/base.apk pkg=org.pocketlab.soundlab isa=x86_64 dexoptFlags=boot_complete,public target-filter=quicken oatDir=/data/app/vmdl201755312.tmp/oat sharedLibraries=null
-12-27 05:49:44.953  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Platinum.ogg; assuming invalid
-12-27 05:49:44.954  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Plutonium.ogg; assuming invalid
-12-27 05:49:44.954  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Promethium.ogg; assuming invalid
-12-27 05:49:44.955  2415  2922 W MediaProvider: Missing volume for /system/media/audio/alarms/Scandium.ogg; assuming invalid
-12-27 05:49:44.956  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Adara.ogg; assuming invalid
-12-27 05:49:44.958  1505  1600 E MetadataRetrieverClient: failed to extract an album art
-12-27 05:49:44.959  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Aldebaran.ogg; assuming invalid
-12-27 05:49:44.963  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Altair.ogg; assuming invalid
-12-27 05:49:44.963  2992  2992 W dex2oat : Unexpected CPU variant for X86 using defaults: x86_64
-12-27 05:49:44.963  2992  2992 I dex2oat : /system/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --compiler-filter=quicken --classpath-dir=/data/app/vmdl201755312.tmp
-12-27 05:49:44.963  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Alya.ogg; assuming invalid
-12-27 05:49:44.964  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Antares.ogg; assuming invalid
-12-27 05:49:44.964  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Antimony.ogg; assuming invalid
-12-27 05:49:44.965  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Arcturus.ogg; assuming invalid
-12-27 05:49:44.965  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Argon.ogg; assuming invalid
-12-27 05:49:44.966  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Beat_Box_Android.ogg; assuming invalid
-12-27 05:49:44.966  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Bellatrix.ogg; assuming invalid
-12-27 05:49:44.967  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Beryllium.ogg; assuming invalid
-12-27 05:49:44.967  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Betelgeuse.ogg; assuming invalid
-12-27 05:49:44.968  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/CaffeineSnake.ogg; assuming invalid
-12-27 05:49:44.968  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Canopus.ogg; assuming invalid
-12-27 05:49:44.969  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Capella.ogg; assuming invalid
-12-27 05:49:44.969  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Castor.ogg; assuming invalid
-12-27 05:49:44.970  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/CetiAlpha.ogg; assuming invalid
-12-27 05:49:44.971  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Cobalt.ogg; assuming invalid
-12-27 05:49:44.971  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Cricket.ogg; assuming invalid
-12-27 05:49:44.972  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/DearDeer.ogg; assuming invalid
-12-27 05:49:44.972  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Deneb.ogg; assuming invalid
-12-27 05:49:44.972  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Doink.ogg; assuming invalid
-12-27 05:49:44.972  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/DontPanic.ogg; assuming invalid
-12-27 05:49:44.973  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Drip.ogg; assuming invalid
-12-27 05:49:44.973  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Electra.ogg; assuming invalid
-12-27 05:49:44.974  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_MissedCall.ogg; assuming invalid
-12-27 05:49:44.974  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_MMS.ogg; assuming invalid
-12-27 05:49:44.974  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_SMS.ogg; assuming invalid
-12-27 05:49:44.975  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Fluorine.ogg; assuming invalid
-12-27 05:49:44.975  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Fomalhaut.ogg; assuming invalid
-12-27 05:49:44.976  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Gallium.ogg; assuming invalid
-12-27 05:49:44.976  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Heaven.ogg; assuming invalid
-12-27 05:49:44.977  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Helium.ogg; assuming invalid
-12-27 05:49:44.977  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Highwire.ogg; assuming invalid
-12-27 05:49:44.977  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Hojus.ogg; assuming invalid
-12-27 05:49:44.978  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Iridium.ogg; assuming invalid
-12-27 05:49:44.978  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Krypton.ogg; assuming invalid
-12-27 05:49:44.979  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/KzurbSonar.ogg; assuming invalid
-12-27 05:49:44.979  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Lalande.ogg; assuming invalid
-12-27 05:49:44.980  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Merope.ogg; assuming invalid
-12-27 05:49:44.980  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Mira.ogg; assuming invalid
-12-27 05:49:44.987  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/OnTheHunt.ogg; assuming invalid
-12-27 05:49:45.004  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Palladium.ogg since build fingerprint changed
-12-27 05:49:45.022  2992  2992 I dex2oat : dex2oat took 59.815ms (26.833ms cpu) (threads: 2) arena alloc=816B (816B) java alloc=96KB (98720B) native alloc=1249KB (1279632B) free=1822KB (1866096B)
-12-27 05:49:45.029  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Plastic_Pipe.ogg since build fingerprint changed
-12-27 05:49:45.038  1781  1781 I LatinIME: Timeout waiting for dictionary load
-12-27 05:49:45.040  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Polaris.ogg since build fingerprint changed
-12-27 05:49:45.059  1499  2189 D installd: Applied hard quotas for 10065
-12-27 05:49:45.060  1650  1650 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a6f4c08)
-12-27 05:49:45.061  1650  1664 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@a6f4c08)
-12-27 05:49:45.061  1650  1650 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@c4f15c6)
-12-27 05:49:45.061  1650  1664 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@c4f15c6)
-12-27 05:49:45.062  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Pollux.ogg since build fingerprint changed
-12-27 05:49:45.064  1650  1650 I GnssLocationProvider: WakeLock acquired by sendMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6b120b4)
-12-27 05:49:45.064  1650  1664 I GnssLocationProvider: WakeLock released by handleMessage(SET_REQUEST, 0, com.android.server.location.GnssLocationProvider$GpsRequest@6b120b4)
-12-27 05:49:45.077  1499  2189 E         : Couldn't opendir /data/app/vmdl201755312.tmp: No such file or directory
-12-27 05:49:45.077  1499  2189 E installd: Failed to delete /data/app/vmdl201755312.tmp: No such file or directory
-12-27 05:49:45.088  1650  1721 I InputReader: Reconfiguring input devices.  changes=0x00000010
-12-27 05:49:45.101  1879  1879 D CarrierSvcBindHelper: No carrier app for: 0
-12-27 05:49:45.102  1879  1879 D ImsResolver: maybeAddedImsService, packageName: org.pocketlab.soundlab
-12-27 05:49:45.103  1879  1879 D CarrierConfigLoader: mHandler: 9 phoneId: 0
-12-27 05:49:45.109  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Procyon.ogg since build fingerprint changed
-12-27 05:49:45.115  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Proxima.ogg since build fingerprint changed
-12-27 05:49:45.117  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Radon.ogg since build fingerprint changed
-12-27 05:49:45.139  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Rubidium.ogg since build fingerprint changed
-12-27 05:49:45.148  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Selenium.ogg since build fingerprint changed
-12-27 05:49:45.170  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Shaula.ogg since build fingerprint changed
-12-27 05:49:45.174  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Sirrah.ogg since build fingerprint changed
-12-27 05:49:45.175  2321  2332 I zygote64: Do full code cache collection, code=121KB, data=92KB
-12-27 05:49:45.175  2321  2332 I zygote64: After code cache collection, code=113KB, data=74KB
-12-27 05:49:45.182  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/SpaceSeed.ogg since build fingerprint changed
-12-27 05:49:45.241  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Spica.ogg since build fingerprint changed
-12-27 05:49:45.247  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Strontium.ogg since build fingerprint changed
-12-27 05:49:45.279  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Syrma.ogg since build fingerprint changed
-12-27 05:49:45.321  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/TaDa.ogg since build fingerprint changed
-12-27 05:49:45.325  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Talitha.ogg since build fingerprint changed
-12-27 05:49:45.330  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Tejat.ogg since build fingerprint changed
-12-27 05:49:45.336  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Thallium.ogg since build fingerprint changed
-12-27 05:49:45.342  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Tinkerbell.ogg since build fingerprint changed
-12-27 05:49:45.348  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Upsilon.ogg since build fingerprint changed
-12-27 05:49:45.369  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Vega.ogg since build fingerprint changed
-12-27 05:49:45.377  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Voila.ogg since build fingerprint changed
-12-27 05:49:45.383  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Xenon.ogg since build fingerprint changed
-12-27 05:49:45.390  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/Zirconium.ogg since build fingerprint changed
-12-27 05:49:45.394  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/arcturus.ogg since build fingerprint changed
-12-27 05:49:45.397  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/moonbeam.ogg since build fingerprint changed
-12-27 05:49:45.399  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/pixiedust.ogg since build fingerprint changed
-12-27 05:49:45.401  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/pizzicato.ogg since build fingerprint changed
-12-27 05:49:45.403  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/regulus.ogg since build fingerprint changed
-12-27 05:49:45.407  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/sirius.ogg since build fingerprint changed
-12-27 05:49:45.421  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/tweeters.ogg since build fingerprint changed
-12-27 05:49:45.423  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/notifications/vega.ogg since build fingerprint changed
-12-27 05:49:45.428  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/ANDROMEDA.ogg since build fingerprint changed
-12-27 05:49:45.430  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones; assuming invalid
-12-27 05:49:45.433  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Palladium.ogg; assuming invalid
-12-27 05:49:45.434  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Plastic_Pipe.ogg; assuming invalid
-12-27 05:49:45.434  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Polaris.ogg; assuming invalid
-12-27 05:49:45.436  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Pollux.ogg; assuming invalid
-12-27 05:49:45.437  1505  2933 E MetadataRetrieverClient: failed to extract an album art
-12-27 05:49:45.438  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Procyon.ogg; assuming invalid
-12-27 05:49:45.440  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Proxima.ogg; assuming invalid
-12-27 05:49:45.441  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Radon.ogg; assuming invalid
-12-27 05:49:45.442  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Rubidium.ogg; assuming invalid
-12-27 05:49:45.445  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Selenium.ogg; assuming invalid
-12-27 05:49:45.446  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Shaula.ogg; assuming invalid
-12-27 05:49:45.447  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Sirrah.ogg; assuming invalid
-12-27 05:49:45.447  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/SpaceSeed.ogg; assuming invalid
-12-27 05:49:45.448  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Spica.ogg; assuming invalid
-12-27 05:49:45.449  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Strontium.ogg; assuming invalid
-12-27 05:49:45.449  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Syrma.ogg; assuming invalid
-12-27 05:49:45.450  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/TaDa.ogg; assuming invalid
-12-27 05:49:45.451  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Talitha.ogg; assuming invalid
-12-27 05:49:45.451  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Tejat.ogg; assuming invalid
-12-27 05:49:45.452  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Thallium.ogg; assuming invalid
-12-27 05:49:45.452  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Tinkerbell.ogg; assuming invalid
-12-27 05:49:45.453  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Upsilon.ogg; assuming invalid
-12-27 05:49:45.454  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Vega.ogg; assuming invalid
-12-27 05:49:45.455  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Voila.ogg; assuming invalid
-12-27 05:49:45.456  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Xenon.ogg; assuming invalid
-12-27 05:49:45.457  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/Zirconium.ogg; assuming invalid
-12-27 05:49:45.457  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/moonbeam.ogg; assuming invalid
-12-27 05:49:45.458  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/pixiedust.ogg; assuming invalid
-12-27 05:49:45.459  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/pizzicato.ogg; assuming invalid
-12-27 05:49:45.460  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/regulus.ogg; assuming invalid
-12-27 05:49:45.460  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/sirius.ogg; assuming invalid
-12-27 05:49:45.462  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/tweeters.ogg; assuming invalid
-12-27 05:49:45.462  2415  2922 W MediaProvider: Missing volume for /system/media/audio/notifications/vega.ogg; assuming invalid
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: Error inserting title_key=S15) parent=10 is_music=false title=Vega _size=29476 duration=4383 bucket_id=-1608219629 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=true track=0 bucket_display_name=notifications _data=/system/media/audio/notifications/vega.ogg is_drm=false _display_name=vega.ogg composer=null format=47362 is_ringtone=false artist_id=2 is_podcast=false date_added=1798350585 date_modified=1533322091 mime_type=application/ogg album_id=3
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1051)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:651)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:578)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.processDirectory(Native Method)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1351)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
-12-27 05:49:45.463  2415  2922 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
-12-27 05:49:45.470  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/ANDROMEDA.ogg; assuming invalid
-12-27 05:49:45.480  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Andromeda.ogg since build fingerprint changed
-12-27 05:49:45.480  1505  2963 E MetadataRetrieverClient: failed to extract an album art
-12-27 05:49:45.493  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Aquila.ogg since build fingerprint changed
-12-27 05:49:45.496  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/ArgoNavis.ogg since build fingerprint changed
-12-27 05:49:45.520  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Atria.ogg since build fingerprint changed
-12-27 05:49:45.527  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BOOTES.ogg since build fingerprint changed
-12-27 05:49:45.537  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Backroad.ogg since build fingerprint changed
-12-27 05:49:45.541  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BeatPlucker.ogg since build fingerprint changed
-12-27 05:49:45.548  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BentleyDubs.ogg since build fingerprint changed
-12-27 05:49:45.552  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Big_Easy.ogg since build fingerprint changed
-12-27 05:49:45.558  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BirdLoop.ogg since build fingerprint changed
-12-27 05:49:45.562  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Bollywood.ogg since build fingerprint changed
-12-27 05:49:45.570  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BussaMove.ogg since build fingerprint changed
-12-27 05:49:45.575  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CANISMAJOR.ogg since build fingerprint changed
-12-27 05:49:45.579  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CASSIOPEIA.ogg since build fingerprint changed
-12-27 05:49:45.586  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Cairo.ogg since build fingerprint changed
-12-27 05:49:45.590  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Calypso_Steel.ogg since build fingerprint changed
-12-27 05:49:45.597  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CanisMajor.ogg since build fingerprint changed
-12-27 05:49:45.601  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CaribbeanIce.ogg since build fingerprint changed
-12-27 05:49:45.615  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Carina.ogg since build fingerprint changed
-12-27 05:49:45.618  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Centaurus.ogg since build fingerprint changed
-12-27 05:49:45.622  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Champagne_Edition.ogg since build fingerprint changed
-12-27 05:49:45.624  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Club_Cubano.ogg since build fingerprint changed
-12-27 05:49:45.633  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CrayonRock.ogg since build fingerprint changed
-12-27 05:49:45.637  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CrazyDream.ogg since build fingerprint changed
-12-27 05:49:45.654  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CurveBall.ogg since build fingerprint changed
-12-27 05:49:45.662  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Cygnus.ogg since build fingerprint changed
-12-27 05:49:45.669  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DancinFool.ogg since build fingerprint changed
-12-27 05:49:45.682  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ding.ogg since build fingerprint changed
-12-27 05:49:45.684  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DonMessWivIt.ogg since build fingerprint changed
-12-27 05:49:45.689  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Draco.ogg since build fingerprint changed
-12-27 05:49:45.694  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DreamTheme.ogg since build fingerprint changed
-12-27 05:49:45.717  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Eastern_Sky.ogg since build fingerprint changed
-12-27 05:49:45.720  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Enter_the_Nexus.ogg since build fingerprint changed
-12-27 05:49:45.722  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Eridani.ogg since build fingerprint changed
-12-27 05:49:45.724  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/EtherShake.ogg since build fingerprint changed
-12-27 05:49:45.726  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/FreeFlight.ogg since build fingerprint changed
-12-27 05:49:45.729  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/FriendlyGhost.ogg since build fingerprint changed
-12-27 05:49:45.733  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Funk_Yall.ogg since build fingerprint changed
-12-27 05:49:45.735  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/GameOverGuitar.ogg since build fingerprint changed
-12-27 05:49:45.737  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Gimme_Mo_Town.ogg since build fingerprint changed
-12-27 05:49:45.739  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Girtab.ogg since build fingerprint changed
-12-27 05:49:45.741  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Glacial_Groove.ogg since build fingerprint changed
-12-27 05:49:45.743  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Growl.ogg since build fingerprint changed
-12-27 05:49:45.745  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/HalfwayHome.ogg since build fingerprint changed
-12-27 05:49:45.748  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Hydra.ogg since build fingerprint changed
-12-27 05:49:45.749  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/InsertCoin.ogg since build fingerprint changed
-12-27 05:49:45.751  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Kuma.ogg since build fingerprint changed
-12-27 05:49:45.754  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/LoopyLounge.ogg since build fingerprint changed
-12-27 05:49:45.757  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/LoveFlute.ogg since build fingerprint changed
-12-27 05:49:45.759  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Lyra.ogg since build fingerprint changed
-12-27 05:49:45.761  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Machina.ogg since build fingerprint changed
-12-27 05:49:45.764  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/MidEvilJaunt.ogg since build fingerprint changed
-12-27 05:49:45.766  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/MildlyAlarming.ogg since build fingerprint changed
-12-27 05:49:45.768  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Nairobi.ogg since build fingerprint changed
-12-27 05:49:45.770  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Nassau.ogg since build fingerprint changed
-12-27 05:49:45.772  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/NewPlayer.ogg since build fingerprint changed
-12-27 05:49:45.773  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/No_Limits.ogg since build fingerprint changed
-12-27 05:49:45.775  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises1.ogg since build fingerprint changed
-12-27 05:49:45.777  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises2.ogg since build fingerprint changed
-12-27 05:49:45.781  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises3.ogg since build fingerprint changed
-12-27 05:49:45.784  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/OrganDub.ogg since build fingerprint changed
-12-27 05:49:45.786  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Orion.ogg since build fingerprint changed
-12-27 05:49:45.788  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/PERSEUS.ogg since build fingerprint changed
-12-27 05:49:45.791  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Paradise_Island.ogg since build fingerprint changed
-12-27 05:49:45.793  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Pegasus.ogg since build fingerprint changed
-12-27 05:49:45.796  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Perseus.ogg since build fingerprint changed
-12-27 05:49:45.800  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Playa.ogg since build fingerprint changed
-12-27 05:49:45.802  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Pyxis.ogg since build fingerprint changed
-12-27 05:49:45.804  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Rasalas.ogg since build fingerprint changed
-12-27 05:49:45.807  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Revelation.ogg since build fingerprint changed
-12-27 05:49:45.814  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Rigel.ogg since build fingerprint changed
-12-27 05:49:45.819  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Classic_02.ogg since build fingerprint changed
-12-27 05:49:45.829  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Digital_02.ogg since build fingerprint changed
-12-27 05:49:45.835  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Synth_02.ogg since build fingerprint changed
-12-27 05:49:45.839  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Synth_04.ogg since build fingerprint changed
-12-27 05:49:45.843  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Road_Trip.ogg since build fingerprint changed
-12-27 05:49:45.847  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/RomancingTheTone.ogg since build fingerprint changed
-12-27 05:49:45.852  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Safari.ogg since build fingerprint changed
-12-27 05:49:45.857  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Savannah.ogg since build fingerprint changed
-12-27 05:49:45.860  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Scarabaeus.ogg since build fingerprint changed
-12-27 05:49:45.866  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Sceptrum.ogg since build fingerprint changed
-12-27 05:49:45.872  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Seville.ogg since build fingerprint changed
-12-27 05:49:45.876  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Shes_All_That.ogg since build fingerprint changed
-12-27 05:49:45.880  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SilkyWay.ogg since build fingerprint changed
-12-27 05:49:45.884  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SitarVsSitar.ogg since build fingerprint changed
-12-27 05:49:45.887  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Solarium.ogg since build fingerprint changed
-12-27 05:49:45.892  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SpringyJalopy.ogg since build fingerprint changed
-12-27 05:49:45.896  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Steppin_Out.ogg since build fingerprint changed
-12-27 05:49:45.901  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Terminated.ogg since build fingerprint changed
-12-27 05:49:45.905  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Testudo.ogg since build fingerprint changed
-12-27 05:49:45.915  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Themos.ogg since build fingerprint changed
-12-27 05:49:45.922  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Third_Eye.ogg since build fingerprint changed
-12-27 05:49:45.926  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Thunderfoot.ogg since build fingerprint changed
-12-27 05:49:45.931  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/TwirlAway.ogg since build fingerprint changed
-12-27 05:49:45.934  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/URSAMINOR.ogg since build fingerprint changed
-12-27 05:49:45.940  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/UrsaMinor.ogg since build fingerprint changed
-12-27 05:49:45.951  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/VeryAlarmed.ogg since build fingerprint changed
-12-27 05:49:45.953  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Vespa.ogg since build fingerprint changed
-12-27 05:49:45.955  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/World.ogg since build fingerprint changed
-12-27 05:49:45.957  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Zeta.ogg since build fingerprint changed
-12-27 05:49:45.961  2415  2922 I MediaScanner: forcing rescan of /system/media/audio/ringtones/hydra.ogg since build fingerprint changed
-12-27 05:49:46.022  2415  2922 W MediaScanner: Error opening directory '/oem/media/', skipping: No such file or directory.
-12-27 05:49:46.024  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui; assuming invalid
-12-27 05:49:46.027  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Aquila.ogg; assuming invalid
-12-27 05:49:46.028  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/ArgoNavis.ogg; assuming invalid
-12-27 05:49:46.028  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Atria.ogg; assuming invalid
-12-27 05:49:46.029  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/BOOTES.ogg; assuming invalid
-12-27 05:49:46.030  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Backroad.ogg; assuming invalid
-12-27 05:49:46.030  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/BeatPlucker.ogg; assuming invalid
-12-27 05:49:46.033  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/BentleyDubs.ogg; assuming invalid
-12-27 05:49:46.034  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Big_Easy.ogg; assuming invalid
-12-27 05:49:46.035  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/BirdLoop.ogg; assuming invalid
-12-27 05:49:46.035  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Bollywood.ogg; assuming invalid
-12-27 05:49:46.036  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/BussaMove.ogg; assuming invalid
-12-27 05:49:46.036  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CANISMAJOR.ogg; assuming invalid
-12-27 05:49:46.037  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CASSIOPEIA.ogg; assuming invalid
-12-27 05:49:46.037  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cairo.ogg; assuming invalid
-12-27 05:49:46.038  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Calypso_Steel.ogg; assuming invalid
-12-27 05:49:46.039  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CanisMajor.ogg; assuming invalid
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: Error inserting title_key=-)C9MA);EK parent=71 is_music=false title=Canis Major _size=31133 duration=3498 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/CanisMajor.ogg is_drm=false _display_name=CanisMajor.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798350586 date_modified=1533322091 mime_type=application/ogg album_id=4
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
-12-27 05:49:46.039  2415  2922 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
-12-27 05:49:46.040  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CaribbeanIce.ogg; assuming invalid
-12-27 05:49:46.040  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Carina.ogg; assuming invalid
-12-27 05:49:46.041  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Centaurus.ogg; assuming invalid
-12-27 05:49:46.042  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Champagne_Edition.ogg; assuming invalid
-12-27 05:49:46.042  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Club_Cubano.ogg; assuming invalid
-12-27 05:49:46.043  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrayonRock.ogg; assuming invalid
-12-27 05:49:46.043  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrazyDream.ogg; assuming invalid
-12-27 05:49:46.044  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/CurveBall.ogg; assuming invalid
-12-27 05:49:46.045  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cygnus.ogg; assuming invalid
-12-27 05:49:46.045  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/DancinFool.ogg; assuming invalid
-12-27 05:49:46.046  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ding.ogg; assuming invalid
-12-27 05:49:46.046  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/DonMessWivIt.ogg; assuming invalid
-12-27 05:49:46.047  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Draco.ogg; assuming invalid
-12-27 05:49:46.048  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/DreamTheme.ogg; assuming invalid
-12-27 05:49:46.048  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eastern_Sky.ogg; assuming invalid
-12-27 05:49:46.049  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Enter_the_Nexus.ogg; assuming invalid
-12-27 05:49:46.049  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eridani.ogg; assuming invalid
-12-27 05:49:46.050  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/EtherShake.ogg; assuming invalid
-12-27 05:49:46.051  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/FreeFlight.ogg; assuming invalid
-12-27 05:49:46.051  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/FriendlyGhost.ogg; assuming invalid
-12-27 05:49:46.052  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Funk_Yall.ogg; assuming invalid
-12-27 05:49:46.052  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/GameOverGuitar.ogg; assuming invalid
-12-27 05:49:46.053  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Gimme_Mo_Town.ogg; assuming invalid
-12-27 05:49:46.053  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Girtab.ogg; assuming invalid
-12-27 05:49:46.054  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Glacial_Groove.ogg; assuming invalid
-12-27 05:49:46.055  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Growl.ogg; assuming invalid
-12-27 05:49:46.055  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/HalfwayHome.ogg; assuming invalid
-12-27 05:49:46.056  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Hydra.ogg; assuming invalid
-12-27 05:49:46.057  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/InsertCoin.ogg; assuming invalid
-12-27 05:49:46.057  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Kuma.ogg; assuming invalid
-12-27 05:49:46.058  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoopyLounge.ogg; assuming invalid
-12-27 05:49:46.059  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoveFlute.ogg; assuming invalid
-12-27 05:49:46.059  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Lyra.ogg; assuming invalid
-12-27 05:49:46.060  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Machina.ogg; assuming invalid
-12-27 05:49:46.061  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/MidEvilJaunt.ogg; assuming invalid
-12-27 05:49:46.061  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/MildlyAlarming.ogg; assuming invalid
-12-27 05:49:46.062  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nairobi.ogg; assuming invalid
-12-27 05:49:46.062  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nassau.ogg; assuming invalid
-12-27 05:49:46.065  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/NewPlayer.ogg; assuming invalid
-12-27 05:49:46.065  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/No_Limits.ogg; assuming invalid
-12-27 05:49:46.066  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises1.ogg; assuming invalid
-12-27 05:49:46.066  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises2.ogg; assuming invalid
-12-27 05:49:46.066  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises3.ogg; assuming invalid
-12-27 05:49:46.067  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/OrganDub.ogg; assuming invalid
-12-27 05:49:46.067  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Orion.ogg; assuming invalid
-12-27 05:49:46.069  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/PERSEUS.ogg; assuming invalid
-12-27 05:49:46.070  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Paradise_Island.ogg; assuming invalid
-12-27 05:49:46.072  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pegasus.ogg; assuming invalid
-12-27 05:49:46.075  1505  1930 E MetadataRetrieverClient: failed to extract an album art
-12-27 05:49:46.076  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Perseus.ogg; assuming invalid
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: Error inserting title_key=G1KM1QM parent=71 is_music=false title=Perseus _size=236343 duration=10170 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/Perseus.ogg is_drm=false _display_name=Perseus.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798350586 date_modified=1533322091 mime_type=application/ogg album_id=4
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
-12-27 05:49:46.076  2415  2922 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
-12-27 05:49:46.078  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Playa.ogg; assuming invalid
-12-27 05:49:46.078  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pyxis.ogg; assuming invalid
-12-27 05:49:46.079  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rasalas.ogg; assuming invalid
-12-27 05:49:46.079  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Revelation.ogg; assuming invalid
-12-27 05:49:46.080  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rigel.ogg; assuming invalid
-12-27 05:49:46.080  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Classic_02.ogg; assuming invalid
-12-27 05:49:46.081  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Digital_02.ogg; assuming invalid
-12-27 05:49:46.081  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_02.ogg; assuming invalid
-12-27 05:49:46.081  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_04.ogg; assuming invalid
-12-27 05:49:46.082  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Road_Trip.ogg; assuming invalid
-12-27 05:49:46.082  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/RomancingTheTone.ogg; assuming invalid
-12-27 05:49:46.083  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Safari.ogg; assuming invalid
-12-27 05:49:46.083  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Savannah.ogg; assuming invalid
-12-27 05:49:46.083  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Scarabaeus.ogg; assuming invalid
-12-27 05:49:46.084  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Sceptrum.ogg; assuming invalid
-12-27 05:49:46.084  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Seville.ogg; assuming invalid
-12-27 05:49:46.084  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Shes_All_That.ogg; assuming invalid
-12-27 05:49:46.085  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/SilkyWay.ogg; assuming invalid
-12-27 05:49:46.086  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/SitarVsSitar.ogg; assuming invalid
-12-27 05:49:46.086  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Solarium.ogg; assuming invalid
-12-27 05:49:46.087  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/SpringyJalopy.ogg; assuming invalid
-12-27 05:49:46.087  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Steppin_Out.ogg; assuming invalid
-12-27 05:49:46.087  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Terminated.ogg; assuming invalid
-12-27 05:49:46.088  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Testudo.ogg; assuming invalid
-12-27 05:49:46.089  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Themos.ogg; assuming invalid
-12-27 05:49:46.089  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Third_Eye.ogg; assuming invalid
-12-27 05:49:46.089  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Thunderfoot.ogg; assuming invalid
-12-27 05:49:46.090  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/TwirlAway.ogg; assuming invalid
-12-27 05:49:46.090  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/URSAMINOR.ogg; assuming invalid
-12-27 05:49:46.093  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/UrsaMinor.ogg; assuming invalid
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: Error inserting title_key=QKM)A9CEK parent=71 is_music=false title=UrsaMinor _size=185005 duration=12800 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/UrsaMinor.ogg is_drm=false _display_name=UrsaMinor.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798350586 date_modified=1533322091 mime_type=application/ogg album_id=4
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
-12-27 05:49:46.093  2415  2922 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
-12-27 05:49:46.094  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/VeryAlarmed.ogg; assuming invalid
-12-27 05:49:46.094  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Vespa.ogg; assuming invalid
-12-27 05:49:46.095  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/World.ogg; assuming invalid
-12-27 05:49:46.095  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/Zeta.ogg; assuming invalid
-12-27 05:49:46.095  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ringtones/hydra.ogg; assuming invalid
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: Error inserting title_key=7Y/K) parent=71 is_music=false title=Hydra _size=22962 duration=5000 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=2 bucket_display_name=ringtones _data=/system/media/audio/ringtones/hydra.ogg is_drm=false _display_name=hydra.ogg composer=null format=47362 is_ringtone=true artist_id=2 is_podcast=false date_added=1798350586 date_modified=1533322091 mime_type=application/ogg album_id=4
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
-12-27 05:49:46.096  2415  2922 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
-12-27 05:49:46.097  1505  1930 E MetadataRetrieverClient: failed to extract an album art
-12-27 05:49:46.098  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Dock.ogg; assuming invalid
-12-27 05:49:46.099  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Effect_Tick.ogg; assuming invalid
-12-27 05:49:46.100  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressDelete.ogg; assuming invalid
-12-27 05:49:46.100  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressInvalid.ogg; assuming invalid
-12-27 05:49:46.101  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressReturn.ogg; assuming invalid
-12-27 05:49:46.101  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressSpacebar.ogg; assuming invalid
-12-27 05:49:46.102  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressStandard.ogg; assuming invalid
-12-27 05:49:46.102  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Lock.ogg; assuming invalid
-12-27 05:49:46.103  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/LowBattery.ogg; assuming invalid
-12-27 05:49:46.103  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Trusted.ogg; assuming invalid
-12-27 05:49:46.104  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Undock.ogg; assuming invalid
-12-27 05:49:46.104  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/Unlock.ogg; assuming invalid
-12-27 05:49:46.105  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/VideoRecord.ogg; assuming invalid
-12-27 05:49:46.105  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/VideoStop.ogg; assuming invalid
-12-27 05:49:46.105  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/WirelessChargingStarted.ogg; assuming invalid
-12-27 05:49:46.106  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/camera_click.ogg; assuming invalid
-12-27 05:49:46.106  2415  2922 W MediaProvider: Missing volume for /system/media/audio/ui/camera_focus.ogg; assuming invalid
-12-27 05:49:46.115  2415  2922 V MediaProvider: pruneThumbnails 
-12-27 05:49:46.116  2415  2922 V MediaProvider: /pruneDeadThumbnailFiles... 
-12-27 05:49:46.122  2415  2922 V MediaProvider: pruneThumbnails 
-12-27 05:49:46.122  2415  2922 V MediaProvider: /pruneDeadThumbnailFiles... 
-12-27 05:49:47.452  1650  1664 E memtrack: Couldn't load memtrack module
-12-27 05:49:47.452  1650  1664 W android.os.Debug: failed to get memory consumption info: -1
+12-27 06:07:09.600  2308  2318 I zygote64: Do partial code cache collection, code=28KB, data=28KB
+12-27 06:07:09.601  2308  2318 I zygote64: After code cache collection, code=23KB, data=26KB
+12-27 06:07:09.601  2308  2318 I zygote64: Increasing code cache capacity to 128KB
+12-27 06:07:09.613  2929  2961 I MessagingApp: Upgrading shared prefs from -1 to 1
+12-27 06:07:09.657  1671  1740 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-27 06:07:09.686  1671  1740 I chatty  : uid=1000(system) InputReader identical 5 lines
+12-27 06:07:09.686  1671  1740 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-27 06:07:09.719  2963  2963 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 06:07:09.722  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.722  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.messaging
+12-27 06:07:09.730  2929  2929 I MessagingApp: Carrier config changed. Reloading MMS config.
+12-27 06:07:09.778  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.784  2929  2962 W MessagingApp: Rebuilt databases: reseting related state
+12-27 06:07:09.797  2929  2962 I MessagingAppDataModel: Fixup: Send failed - 0 Download failed - 0
+12-27 06:07:09.805  2929  2961 W MessagingApp: canonicalizeMccMnc: invalid mccmnc:null ,null
+12-27 06:07:09.815  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.822  2929  2991 I MessagingAppDataModel: SyncMessagesAction: Starting batch for messages from -1 to 1798351629609 (message update limit = 80, message scan limit = 4000)
+12-27 06:07:09.852  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.898  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.900  2929  2993 I MessagingAppDataModel: SyncMessagesAction: All messages now in sync
+12-27 06:07:09.930  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.957  1906  1906 D CarrierSvcBindHelper: No carrier app for: 0
+12-27 06:07:09.957  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.camera2
+12-27 06:07:09.958  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.calendar
+12-27 06:07:09.958  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.gallery3d
+12-27 06:07:09.961  1906  1906 D MmsService: onCreate
+12-27 06:07:09.971  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.inputmethod.latin
+12-27 06:07:09.971  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.settings
+12-27 06:07:09.972  1906  2142 D MmsService: getCarrierConfigValues
+12-27 06:07:09.972  1906  2142 I MmsService: mms config for sub 1: null
+12-27 06:07:09.972  2929  2961 I MessagingApp: Carrier configs loaded: Bundle[{maxImageHeight=1944, maxMessageSize=1048576, maxImageWidth=2592}] from resources+system for subId=1
+12-27 06:07:09.973  1906  1906 D ImsResolver: maybeAddedImsService, packageName: com.android.email
+12-27 06:07:09.973  1906  1906 I MmsService: MmsConfigManager receiver action: android.intent.action.SIM_STATE_CHANGED
+12-27 06:07:09.973  1906  1906 I MmsService: MmsConfigManager receiver action: android.telephony.action.CARRIER_CONFIG_CHANGED
+12-27 06:07:09.974  1906  1906 I VvmSimStateTracker: android.intent.action.BOOT_COMPLETED
+12-27 06:07:09.981  1906  2996 I MmsService: MmsConfigManager loads in background mcc/mnc: 310/260
+12-27 06:07:09.981  1906  2995 I MmsService: MmsConfigManager loads in background mcc/mnc: 310/260
+12-27 06:07:09.981  1906  2994 I MmsService: MmsConfigManager loads in background mcc/mnc: 310/260
+12-27 06:07:10.006  2929  2969 W MessagingApp: canonicalizeMccMnc: invalid mccmnc:null ,null
+12-27 06:07:10.019  1906  2142 D MmsService: getCarrierConfigValues
+12-27 06:07:10.020  1906  2142 I MmsService: mms config for sub 1: Bundle[{httpSocketTimeout=60000, aliasMinChars=2, smsToMmsTextThreshold=-1, enableSMSDeliveryReports=true, maxMessageTextSize=-1, supportMmsContentDisposition=true, enabledTransID=false, aliasEnabled=false, supportHttpCharsetHeader=false, allowAttachAudio=true, smsToMmsTextLengthThreshold=-1, recipientLimit=2147483647, uaProfTagName=x-wap-profile, aliasMaxChars=48, maxImageHeight=1944, enableMMSDeliveryReports=false, userAgent=, mmsCloseConnection=false, config_cellBroadcastAppLinks=true, maxSubjectLength=40, httpParams=, enableGroupMms=true, emailGatewayNumber=, maxMessageSize=1048576, naiSuffix=, enableMMSReadReports=false, maxImageWidth=2592, uaProfUrl=, enabledMMS=false, enabledNotifyWapMMSC=false, sendMultipartSmsAsSeparateMessages=false, enableMultipartSMS=true}]
+12-27 06:07:10.020  2929  2969 I MessagingApp: Carrier configs loaded: Bundle[{httpSocketTimeout=60000, aliasMinChars=2, smsToMmsTextThreshold=-1, enableSMSDeliveryReports=true, maxMessageTextSize=-1, supportMmsContentDisposition=true, enabledTransID=false, aliasEnabled=false, supportHttpCharsetHeader=false, allowAttachAudio=true, smsToMmsTextLengthThreshold=-1, recipientLimit=2147483647, uaProfTagName=x-wap-profile, aliasMaxChars=48, maxImageHeight=1944, enableMMSDeliveryReports=false, userAgent=, mmsCloseConnection=false, config_cellBroadcastAppLinks=true, maxSubjectLength=40, httpParams=, enableGroupMms=true, emailGatewayNumber=, maxMessageSize=1048576, naiSuffix=, enableMMSReadReports=false, maxImageWidth=2592, uaProfUrl=, enabledMMS=false, enabledNotifyWapMMSC=false, sendMultipartSmsAsSeparateMessages=false, enableMultipartSMS=true}] from resources+system for subId=1
+12-27 06:07:10.034  2929  2969 W MessagingApp: canonicalizeMccMnc: invalid mccmnc:null ,null
+12-27 06:07:10.037  1906  2142 D MmsService: getCarrierConfigValues
+12-27 06:07:10.037  1906  2142 I MmsService: mms config for sub 1: Bundle[{httpSocketTimeout=60000, aliasMinChars=2, smsToMmsTextThreshold=-1, enableSMSDeliveryReports=true, maxMessageTextSize=-1, supportMmsContentDisposition=true, enabledTransID=false, aliasEnabled=false, supportHttpCharsetHeader=false, allowAttachAudio=true, smsToMmsTextLengthThreshold=-1, recipientLimit=2147483647, uaProfTagName=x-wap-profile, aliasMaxChars=48, maxImageHeight=1944, enableMMSDeliveryReports=false, userAgent=, mmsCloseConnection=false, config_cellBroadcastAppLinks=true, maxSubjectLength=40, httpParams=, enableGroupMms=true, emailGatewayNumber=, maxMessageSize=1048576, naiSuffix=, enableMMSReadReports=false, maxImageWidth=2592, uaProfUrl=, enabledMMS=false, enabledNotifyWapMMSC=false, sendMultipartSmsAsSeparateMessages=false, enableMultipartSMS=true}]
+12-27 06:07:10.037  2929  2969 I MessagingApp: Carrier configs loaded: Bundle[{httpSocketTimeout=60000, aliasMinChars=2, smsToMmsTextThreshold=-1, enableSMSDeliveryReports=true, maxMessageTextSize=-1, supportMmsContentDisposition=true, enabledTransID=false, aliasEnabled=false, supportHttpCharsetHeader=false, allowAttachAudio=true, smsToMmsTextLengthThreshold=-1, recipientLimit=2147483647, uaProfTagName=x-wap-profile, aliasMaxChars=48, maxImageHeight=1944, enableMMSDeliveryReports=false, userAgent=, mmsCloseConnection=false, config_cellBroadcastAppLinks=true, maxSubjectLength=40, httpParams=, enableGroupMms=true, emailGatewayNumber=, maxMessageSize=1048576, naiSuffix=, enableMMSReadReports=false, maxImageWidth=2592, uaProfUrl=, enabledMMS=false, enabledNotifyWapMMSC=false, sendMultipartSmsAsSeparateMessages=false, enableMultipartSMS=true}] from resources+system for subId=1
+12-27 06:07:10.046  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f080128
+12-27 06:07:10.046  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f120dcc
+12-27 06:07:10.047  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f080127
+12-27 06:07:10.047  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f1203c5
+12-27 06:07:10.049  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f080126
+12-27 06:07:10.049  1671  1685 W ResourceType: No known package when getting value for resource number 0x7f12084e
+12-27 06:07:10.053  1800  1800 I InputAttributes: InputType.TYPE_NULL is specified
+12-27 06:07:10.115  2308  2318 I zygote64: Do partial code cache collection, code=59KB, data=51KB
+12-27 06:07:10.115  2308  2318 I zygote64: After code cache collection, code=59KB, data=51KB
+12-27 06:07:10.115  2308  2318 I zygote64: Increasing code cache capacity to 256KB
+12-27 06:07:10.124  2330  2330 W libc    : Unable to set property "sys.usb.ffs.mtp.ready" to "1": connection failed; errno=13 (Permission denied)
+12-27 06:07:10.153  2150  2150 D CellBroadcastReceiver: onReceive Intent { act=android.telephony.action.CARRIER_CONFIG_CHANGED flg=0x5000010 cmp=com.android.cellbroadcastreceiver/.CellBroadcastReceiver (has extras) }
+12-27 06:07:10.153  2150  2150 D CellBroadcastReceiver: Start Cell Broadcast configuration.
+12-27 06:07:10.159  2150  2150 D CellBroadcastReceiver: Default interval 0 did not change.
+12-27 06:07:10.161  1906  1906 D OtaspSimStateReceiver: Received intent: android.telephony.action.CARRIER_CONFIG_CHANGED
+12-27 06:07:10.161  1906  1906 D OtaspSimStateReceiver: otasp activation not needed: no supported carrier
+12-27 06:07:10.164  1906  1906 I VvmSimStateTracker: android.telephony.action.CARRIER_CONFIG_CHANGED
+12-27 06:07:10.165  1906  1906 I VvmSimStateTracker: Service connected on ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0}
+12-27 06:07:10.182  2150  3001 D CellBroadcastConfigService: Enable CellBroadcast on sub 1
+12-27 06:07:10.194  1906  1906 I RemoteVvmTaskManager: Binding to ComponentInfo{com.android.dialer/com.android.voicemail.impl.OmtpService}
+12-27 06:07:10.114  2330  2330 W d.process.media: type=1400 audit(0.0:35): avc: denied { write } for name="property_service" dev="tmpfs" ino=5540 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0
+12-27 06:07:10.223  2228  2228 I Dialer  : VvmOmtpService - onCellServiceConnected
+12-27 06:07:10.243  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+12-27 06:07:10.270  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add cdma broadcast subscription for MID range 4096 to 4096 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.273  2228  2228 I Dialer  : VvmTaskReceiver - task received
+12-27 06:07:10.273  2228  2228 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-27 06:07:10.274  2228  2228 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-27 06:07:10.274  2228  2228 I Dialer  : TaskQueue.add - duplicated task added
+12-27 06:07:10.274  2228  2228 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@d30144d added
+12-27 06:07:10.290  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+12-27 06:07:10.293  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add cdma broadcast subscription for MID range 4097 to 4097 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.308  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+12-27 06:07:10.320  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add cdma broadcast subscription for MID range 4098 to 4098 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.351  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setCdmaBroadcastConfig with 1 configurations
+12-27 06:07:10.354  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add cdma broadcast subscription for MID range 4099 to 4099 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.386  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to remove cdma broadcast subscription for MID range 4100 to 4100 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.394  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.395  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4352 to 4354 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.401  2330  2998 E SQLiteLog: (1) no such table: files
+12-27 06:07:10.407  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Beep_01.ogg since build fingerprint changed
+12-27 06:07:10.445  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.447  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4356 to 4356 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.455  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to remove GSM cell broadcast subscription for MID range 4355 to 4355 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.466  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.483  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4370 to 4370 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.519  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Beep_02.ogg since build fingerprint changed
+12-27 06:07:10.520  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.522  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4371 to 4372 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.543  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.551  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Beep_03.ogg since build fingerprint changed
+12-27 06:07:10.554  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4373 to 4378 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.571  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.577  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4379 to 4379 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.589  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Buzzer.ogg since build fingerprint changed
+12-27 06:07:10.592  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to remove GSM cell broadcast subscription for MID range 4380 to 4382 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.597  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.600  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4383 to 4383 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.657  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.663  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4384 to 4385 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.676  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.701  1906  2143 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4386 to 4391 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.722  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Calling setGsmBroadcastConfig with 1 configurations
+12-27 06:07:10.725  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to add GSM cell broadcast subscription for MID range 4392 to 4392 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.738  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to remove GSM cell broadcast subscription for MID range 4393 to 4395 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.739  2330  2998 W MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Classic.oggsince ringtone setting didn't finish
+12-27 06:07:10.767  1906  2142 D IccSmsInterfaceManager: [IccSmsInterfaceManager] Failed to remove GSM cell broadcast subscription for MID range 50 to 50 from client com.android.cellbroadcastreceiver
+12-27 06:07:10.801  2330  2998 W MediaProvider: Missing volume for /system; assuming invalid
+12-27 06:07:10.807  2330  2998 W MediaProvider: Missing volume for /system/media; assuming invalid
+12-27 06:07:10.807  2330  2998 W MediaProvider: Missing volume for /system/media/audio; assuming invalid
+12-27 06:07:10.808  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms; assuming invalid
+12-27 06:07:10.872  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_01.ogg; assuming invalid
+12-27 06:07:10.899  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_02.ogg; assuming invalid
+12-27 06:07:10.904  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Beep_03.ogg; assuming invalid
+12-27 06:07:10.906  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Buzzer.ogg; assuming invalid
+12-27 06:07:10.919  1524  1524 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:10.940  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Classic.ogg; assuming invalid
+12-27 06:07:10.984  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Alarm_Rooster_02.ogg since build fingerprint changed
+12-27 06:07:11.016  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Argon.ogg since build fingerprint changed
+12-27 06:07:11.058  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Barium.ogg since build fingerprint changed
+12-27 06:07:11.072  2308  2318 I zygote64: Do full code cache collection, code=125KB, data=91KB
+12-27 06:07:11.072  2308  2318 I zygote64: After code cache collection, code=109KB, data=69KB
+12-27 06:07:11.076  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Carbon.ogg since build fingerprint changed
+12-27 06:07:11.086  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Cesium.ogg since build fingerprint changed
+12-27 06:07:11.192  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Fermium.ogg since build fingerprint changed
+12-27 06:07:11.318  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Hassium.ogg since build fingerprint changed
+12-27 06:07:11.349  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Helium.ogg since build fingerprint changed
+12-27 06:07:11.382  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Krypton.ogg since build fingerprint changed
+12-27 06:07:11.405  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Neon.ogg since build fingerprint changed
+12-27 06:07:11.420  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Neptunium.ogg since build fingerprint changed
+12-27 06:07:11.426  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Nobelium.ogg since build fingerprint changed
+12-27 06:07:11.495  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Osmium.ogg since build fingerprint changed
+12-27 06:07:11.507  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Oxygen.ogg since build fingerprint changed
+12-27 06:07:11.529  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Platinum.ogg since build fingerprint changed
+12-27 06:07:11.573  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Plutonium.ogg since build fingerprint changed
+12-27 06:07:11.632  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Promethium.ogg since build fingerprint changed
+12-27 06:07:11.639  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/alarms/Scandium.ogg since build fingerprint changed
+12-27 06:07:11.643  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Adara.ogg since build fingerprint changed
+12-27 06:07:11.644  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Aldebaran.ogg since build fingerprint changed
+12-27 06:07:11.649  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Altair.ogg since build fingerprint changed
+12-27 06:07:11.652  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Alya.ogg since build fingerprint changed
+12-27 06:07:11.660  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Antares.ogg since build fingerprint changed
+12-27 06:07:11.662  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Antimony.ogg since build fingerprint changed
+12-27 06:07:11.667  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Arcturus.ogg since build fingerprint changed
+12-27 06:07:11.669  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Argon.ogg since build fingerprint changed
+12-27 06:07:11.671  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Beat_Box_Android.ogg since build fingerprint changed
+12-27 06:07:11.678  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Bellatrix.ogg since build fingerprint changed
+12-27 06:07:11.683  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Beryllium.ogg since build fingerprint changed
+12-27 06:07:11.697  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Betelgeuse.ogg since build fingerprint changed
+12-27 06:07:11.700  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/CaffeineSnake.ogg since build fingerprint changed
+12-27 06:07:11.705  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Canopus.ogg since build fingerprint changed
+12-27 06:07:11.707  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Capella.ogg since build fingerprint changed
+12-27 06:07:11.709  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Castor.ogg since build fingerprint changed
+12-27 06:07:11.712  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/CetiAlpha.ogg since build fingerprint changed
+12-27 06:07:11.714  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Cobalt.ogg since build fingerprint changed
+12-27 06:07:11.716  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Cricket.ogg since build fingerprint changed
+12-27 06:07:11.718  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/DearDeer.ogg since build fingerprint changed
+12-27 06:07:11.720  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Deneb.ogg since build fingerprint changed
+12-27 06:07:11.722  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Doink.ogg since build fingerprint changed
+12-27 06:07:11.724  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/DontPanic.ogg since build fingerprint changed
+12-27 06:07:11.726  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Drip.ogg since build fingerprint changed
+12-27 06:07:11.739  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Electra.ogg since build fingerprint changed
+12-27 06:07:11.741  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_MissedCall.ogg since build fingerprint changed
+12-27 06:07:11.743  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_New_MMS.ogg since build fingerprint changed
+12-27 06:07:11.748  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/F1_New_SMS.ogg since build fingerprint changed
+12-27 06:07:11.750  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Fluorine.ogg since build fingerprint changed
+12-27 06:07:11.761  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Fomalhaut.ogg since build fingerprint changed
+12-27 06:07:11.763  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Gallium.ogg since build fingerprint changed
+12-27 06:07:11.768  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Heaven.ogg since build fingerprint changed
+12-27 06:07:11.773  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Helium.ogg since build fingerprint changed
+12-27 06:07:11.775  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Highwire.ogg since build fingerprint changed
+12-27 06:07:11.777  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Hojus.ogg since build fingerprint changed
+12-27 06:07:11.782  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Iridium.ogg since build fingerprint changed
+12-27 06:07:11.785  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Krypton.ogg since build fingerprint changed
+12-27 06:07:11.787  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/KzurbSonar.ogg since build fingerprint changed
+12-27 06:07:11.793  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Lalande.ogg since build fingerprint changed
+12-27 06:07:11.795  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Merope.ogg since build fingerprint changed
+12-27 06:07:11.800  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Mira.ogg since build fingerprint changed
+12-27 06:07:11.803  2330  2998 W MediaScanner: forcing rescan of /system/media/audio/notifications/OnTheHunt.oggsince ringtone setting didn't finish
+12-27 06:07:11.809  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications; assuming invalid
+12-27 06:07:11.816  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Alarm_Rooster_02.ogg; assuming invalid
+12-27 06:07:11.817  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Argon.ogg; assuming invalid
+12-27 06:07:11.819  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Barium.ogg; assuming invalid
+12-27 06:07:11.820  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Carbon.ogg; assuming invalid
+12-27 06:07:11.824  2330  2335 I zygote64: Do partial code cache collection, code=28KB, data=25KB
+12-27 06:07:11.824  2330  2335 I zygote64: After code cache collection, code=28KB, data=25KB
+12-27 06:07:11.824  2330  2335 I zygote64: Increasing code cache capacity to 128KB
+12-27 06:07:11.825  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Cesium.ogg; assuming invalid
+12-27 06:07:11.826  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Fermium.ogg; assuming invalid
+12-27 06:07:11.827  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Hassium.ogg; assuming invalid
+12-27 06:07:11.829  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Helium.ogg; assuming invalid
+12-27 06:07:11.830  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Krypton.ogg; assuming invalid
+12-27 06:07:11.831  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Neon.ogg; assuming invalid
+12-27 06:07:11.832  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Neptunium.ogg; assuming invalid
+12-27 06:07:11.833  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Nobelium.ogg; assuming invalid
+12-27 06:07:11.834  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Osmium.ogg; assuming invalid
+12-27 06:07:11.835  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Oxygen.ogg; assuming invalid
+12-27 06:07:11.836  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Platinum.ogg; assuming invalid
+12-27 06:07:11.837  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Plutonium.ogg; assuming invalid
+12-27 06:07:11.839  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Promethium.ogg; assuming invalid
+12-27 06:07:11.840  2330  2998 W MediaProvider: Missing volume for /system/media/audio/alarms/Scandium.ogg; assuming invalid
+12-27 06:07:11.842  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Adara.ogg; assuming invalid
+12-27 06:07:11.847  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Aldebaran.ogg; assuming invalid
+12-27 06:07:11.848  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Altair.ogg; assuming invalid
+12-27 06:07:11.849  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Alya.ogg; assuming invalid
+12-27 06:07:11.850  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Antares.ogg; assuming invalid
+12-27 06:07:11.852  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Antimony.ogg; assuming invalid
+12-27 06:07:11.853  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Arcturus.ogg; assuming invalid
+12-27 06:07:11.854  1524  3010 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:11.855  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Argon.ogg; assuming invalid
+12-27 06:07:11.856  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Beat_Box_Android.ogg; assuming invalid
+12-27 06:07:11.857  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Bellatrix.ogg; assuming invalid
+12-27 06:07:11.859  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Beryllium.ogg; assuming invalid
+12-27 06:07:11.860  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Betelgeuse.ogg; assuming invalid
+12-27 06:07:11.861  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/CaffeineSnake.ogg; assuming invalid
+12-27 06:07:11.862  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Canopus.ogg; assuming invalid
+12-27 06:07:11.863  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Capella.ogg; assuming invalid
+12-27 06:07:11.864  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Castor.ogg; assuming invalid
+12-27 06:07:11.865  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/CetiAlpha.ogg; assuming invalid
+12-27 06:07:11.866  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Cobalt.ogg; assuming invalid
+12-27 06:07:11.868  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Cricket.ogg; assuming invalid
+12-27 06:07:11.869  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/DearDeer.ogg; assuming invalid
+12-27 06:07:11.870  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Deneb.ogg; assuming invalid
+12-27 06:07:11.871  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Doink.ogg; assuming invalid
+12-27 06:07:11.872  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/DontPanic.ogg; assuming invalid
+12-27 06:07:11.873  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Drip.ogg; assuming invalid
+12-27 06:07:11.874  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Electra.ogg; assuming invalid
+12-27 06:07:11.875  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_MissedCall.ogg; assuming invalid
+12-27 06:07:11.876  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_MMS.ogg; assuming invalid
+12-27 06:07:11.877  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/F1_New_SMS.ogg; assuming invalid
+12-27 06:07:11.878  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Fluorine.ogg; assuming invalid
+12-27 06:07:11.879  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Fomalhaut.ogg; assuming invalid
+12-27 06:07:11.881  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Gallium.ogg; assuming invalid
+12-27 06:07:11.882  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Heaven.ogg; assuming invalid
+12-27 06:07:11.883  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Helium.ogg; assuming invalid
+12-27 06:07:11.884  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Highwire.ogg; assuming invalid
+12-27 06:07:11.885  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Hojus.ogg; assuming invalid
+12-27 06:07:11.886  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Iridium.ogg; assuming invalid
+12-27 06:07:11.887  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Krypton.ogg; assuming invalid
+12-27 06:07:11.888  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/KzurbSonar.ogg; assuming invalid
+12-27 06:07:11.889  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Lalande.ogg; assuming invalid
+12-27 06:07:11.894  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Merope.ogg; assuming invalid
+12-27 06:07:11.895  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Mira.ogg; assuming invalid
+12-27 06:07:11.899  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/OnTheHunt.ogg; assuming invalid
+12-27 06:07:11.904  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Palladium.ogg since build fingerprint changed
+12-27 06:07:11.907  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Plastic_Pipe.ogg since build fingerprint changed
+12-27 06:07:11.915  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Polaris.ogg since build fingerprint changed
+12-27 06:07:11.920  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Pollux.ogg since build fingerprint changed
+12-27 06:07:11.931  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Procyon.ogg since build fingerprint changed
+12-27 06:07:11.937  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Proxima.ogg since build fingerprint changed
+12-27 06:07:11.940  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Radon.ogg since build fingerprint changed
+12-27 06:07:11.942  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Rubidium.ogg since build fingerprint changed
+12-27 06:07:11.944  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Selenium.ogg since build fingerprint changed
+12-27 06:07:11.946  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Shaula.ogg since build fingerprint changed
+12-27 06:07:11.949  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Sirrah.ogg since build fingerprint changed
+12-27 06:07:11.951  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/SpaceSeed.ogg since build fingerprint changed
+12-27 06:07:11.953  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Spica.ogg since build fingerprint changed
+12-27 06:07:11.955  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Strontium.ogg since build fingerprint changed
+12-27 06:07:11.958  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Syrma.ogg since build fingerprint changed
+12-27 06:07:11.962  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/TaDa.ogg since build fingerprint changed
+12-27 06:07:11.966  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Talitha.ogg since build fingerprint changed
+12-27 06:07:11.969  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Tejat.ogg since build fingerprint changed
+12-27 06:07:11.972  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Thallium.ogg since build fingerprint changed
+12-27 06:07:11.974  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Tinkerbell.ogg since build fingerprint changed
+12-27 06:07:11.977  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Upsilon.ogg since build fingerprint changed
+12-27 06:07:11.984  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Vega.ogg since build fingerprint changed
+12-27 06:07:11.994  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Voila.ogg since build fingerprint changed
+12-27 06:07:11.996  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Xenon.ogg since build fingerprint changed
+12-27 06:07:12.008  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/Zirconium.ogg since build fingerprint changed
+12-27 06:07:12.013  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/arcturus.ogg since build fingerprint changed
+12-27 06:07:12.017  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/moonbeam.ogg since build fingerprint changed
+12-27 06:07:12.019  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/pixiedust.ogg since build fingerprint changed
+12-27 06:07:12.022  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/pizzicato.ogg since build fingerprint changed
+12-27 06:07:12.024  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/regulus.ogg since build fingerprint changed
+12-27 06:07:12.027  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/sirius.ogg since build fingerprint changed
+12-27 06:07:12.029  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/tweeters.ogg since build fingerprint changed
+12-27 06:07:12.031  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/notifications/vega.ogg since build fingerprint changed
+12-27 06:07:12.034  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/ANDROMEDA.ogg since build fingerprint changed
+12-27 06:07:12.036  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones; assuming invalid
+12-27 06:07:12.039  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Palladium.ogg; assuming invalid
+12-27 06:07:12.039  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Plastic_Pipe.ogg; assuming invalid
+12-27 06:07:12.040  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Polaris.ogg; assuming invalid
+12-27 06:07:12.042  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Pollux.ogg; assuming invalid
+12-27 06:07:12.043  1524  1524 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:12.050  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Procyon.ogg; assuming invalid
+12-27 06:07:12.052  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Proxima.ogg; assuming invalid
+12-27 06:07:12.053  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Radon.ogg; assuming invalid
+12-27 06:07:12.055  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Rubidium.ogg; assuming invalid
+12-27 06:07:12.056  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Selenium.ogg; assuming invalid
+12-27 06:07:12.056  1800  1800 I LatinIME: Timeout waiting for dictionary load
+12-27 06:07:12.057  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Shaula.ogg; assuming invalid
+12-27 06:07:12.058  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Sirrah.ogg; assuming invalid
+12-27 06:07:12.059  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/SpaceSeed.ogg; assuming invalid
+12-27 06:07:12.060  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Spica.ogg; assuming invalid
+12-27 06:07:12.062  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Strontium.ogg; assuming invalid
+12-27 06:07:12.063  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Syrma.ogg; assuming invalid
+12-27 06:07:12.064  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/TaDa.ogg; assuming invalid
+12-27 06:07:12.065  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Talitha.ogg; assuming invalid
+12-27 06:07:12.066  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Tejat.ogg; assuming invalid
+12-27 06:07:12.068  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Thallium.ogg; assuming invalid
+12-27 06:07:12.070  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Tinkerbell.ogg; assuming invalid
+12-27 06:07:12.071  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Upsilon.ogg; assuming invalid
+12-27 06:07:12.072  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Vega.ogg; assuming invalid
+12-27 06:07:12.073  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Voila.ogg; assuming invalid
+12-27 06:07:12.074  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Xenon.ogg; assuming invalid
+12-27 06:07:12.076  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/Zirconium.ogg; assuming invalid
+12-27 06:07:12.077  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/moonbeam.ogg; assuming invalid
+12-27 06:07:12.079  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/pixiedust.ogg; assuming invalid
+12-27 06:07:12.080  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/pizzicato.ogg; assuming invalid
+12-27 06:07:12.081  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/regulus.ogg; assuming invalid
+12-27 06:07:12.082  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/sirius.ogg; assuming invalid
+12-27 06:07:12.083  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/tweeters.ogg; assuming invalid
+12-27 06:07:12.084  2330  2998 W MediaProvider: Missing volume for /system/media/audio/notifications/vega.ogg; assuming invalid
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: Error inserting title_key=S15) parent=10 is_music=false title=Vega _size=29476 duration=4383 bucket_id=-1608219629 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=true track=0 bucket_display_name=notifications _data=/system/media/audio/notifications/vega.ogg is_drm=false _display_name=vega.ogg composer=null format=47362 is_ringtone=false artist_id=2 is_podcast=false date_added=1798351632 date_modified=1533322091 mime_type=application/ogg album_id=3
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.endFile(MediaScanner.java:1051)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.doScanFile(MediaScanner.java:651)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner$MyMediaScannerClient.scanFile(MediaScanner.java:578)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.processDirectory(Native Method)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1351)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
+12-27 06:07:12.084  2330  2998 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
+12-27 06:07:12.088  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/ANDROMEDA.ogg; assuming invalid
+12-27 06:07:12.091  1524  3007 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:12.104  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Andromeda.ogg since build fingerprint changed
+12-27 06:07:12.111  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Aquila.ogg since build fingerprint changed
+12-27 06:07:12.114  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/ArgoNavis.ogg since build fingerprint changed
+12-27 06:07:12.125  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Atria.ogg since build fingerprint changed
+12-27 06:07:12.146  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BOOTES.ogg since build fingerprint changed
+12-27 06:07:12.162  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Backroad.ogg since build fingerprint changed
+12-27 06:07:12.175  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BeatPlucker.ogg since build fingerprint changed
+12-27 06:07:12.187  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BentleyDubs.ogg since build fingerprint changed
+12-27 06:07:12.200  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Big_Easy.ogg since build fingerprint changed
+12-27 06:07:12.215  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BirdLoop.ogg since build fingerprint changed
+12-27 06:07:12.228  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Bollywood.ogg since build fingerprint changed
+12-27 06:07:12.241  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/BussaMove.ogg since build fingerprint changed
+12-27 06:07:12.256  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CANISMAJOR.ogg since build fingerprint changed
+12-27 06:07:12.270  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CASSIOPEIA.ogg since build fingerprint changed
+12-27 06:07:12.282  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Cairo.ogg since build fingerprint changed
+12-27 06:07:12.295  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Calypso_Steel.ogg since build fingerprint changed
+12-27 06:07:12.299  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CanisMajor.ogg since build fingerprint changed
+12-27 06:07:12.302  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CaribbeanIce.ogg since build fingerprint changed
+12-27 06:07:12.305  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Carina.ogg since build fingerprint changed
+12-27 06:07:12.307  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Centaurus.ogg since build fingerprint changed
+12-27 06:07:12.310  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Champagne_Edition.ogg since build fingerprint changed
+12-27 06:07:12.317  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Club_Cubano.ogg since build fingerprint changed
+12-27 06:07:12.321  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CrayonRock.ogg since build fingerprint changed
+12-27 06:07:12.328  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CrazyDream.ogg since build fingerprint changed
+12-27 06:07:12.332  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/CurveBall.ogg since build fingerprint changed
+12-27 06:07:12.335  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Cygnus.ogg since build fingerprint changed
+12-27 06:07:12.339  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DancinFool.ogg since build fingerprint changed
+12-27 06:07:12.342  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ding.ogg since build fingerprint changed
+12-27 06:07:12.344  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DonMessWivIt.ogg since build fingerprint changed
+12-27 06:07:12.346  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Draco.ogg since build fingerprint changed
+12-27 06:07:12.349  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/DreamTheme.ogg since build fingerprint changed
+12-27 06:07:12.352  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Eastern_Sky.ogg since build fingerprint changed
+12-27 06:07:12.355  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Enter_the_Nexus.ogg since build fingerprint changed
+12-27 06:07:12.358  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Eridani.ogg since build fingerprint changed
+12-27 06:07:12.361  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/EtherShake.ogg since build fingerprint changed
+12-27 06:07:12.370  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/FreeFlight.ogg since build fingerprint changed
+12-27 06:07:12.388  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/FriendlyGhost.ogg since build fingerprint changed
+12-27 06:07:12.393  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Funk_Yall.ogg since build fingerprint changed
+12-27 06:07:12.395  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/GameOverGuitar.ogg since build fingerprint changed
+12-27 06:07:12.398  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Gimme_Mo_Town.ogg since build fingerprint changed
+12-27 06:07:12.402  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Girtab.ogg since build fingerprint changed
+12-27 06:07:12.415  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Glacial_Groove.ogg since build fingerprint changed
+12-27 06:07:12.422  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Growl.ogg since build fingerprint changed
+12-27 06:07:12.425  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/HalfwayHome.ogg since build fingerprint changed
+12-27 06:07:12.431  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Hydra.ogg since build fingerprint changed
+12-27 06:07:12.441  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/InsertCoin.ogg since build fingerprint changed
+12-27 06:07:12.443  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Kuma.ogg since build fingerprint changed
+12-27 06:07:12.473  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/LoopyLounge.ogg since build fingerprint changed
+12-27 06:07:12.479  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/LoveFlute.ogg since build fingerprint changed
+12-27 06:07:12.484  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Lyra.ogg since build fingerprint changed
+12-27 06:07:12.491  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Machina.ogg since build fingerprint changed
+12-27 06:07:12.494  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/MidEvilJaunt.ogg since build fingerprint changed
+12-27 06:07:12.497  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/MildlyAlarming.ogg since build fingerprint changed
+12-27 06:07:12.502  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Nairobi.ogg since build fingerprint changed
+12-27 06:07:12.509  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Nassau.ogg since build fingerprint changed
+12-27 06:07:12.516  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/NewPlayer.ogg since build fingerprint changed
+12-27 06:07:12.521  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/No_Limits.ogg since build fingerprint changed
+12-27 06:07:12.526  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises1.ogg since build fingerprint changed
+12-27 06:07:12.533  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises2.ogg since build fingerprint changed
+12-27 06:07:12.539  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Noises3.ogg since build fingerprint changed
+12-27 06:07:12.545  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/OrganDub.ogg since build fingerprint changed
+12-27 06:07:12.550  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Orion.ogg since build fingerprint changed
+12-27 06:07:12.556  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/PERSEUS.ogg since build fingerprint changed
+12-27 06:07:12.562  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Paradise_Island.ogg since build fingerprint changed
+12-27 06:07:12.568  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Pegasus.ogg since build fingerprint changed
+12-27 06:07:12.574  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Perseus.ogg since build fingerprint changed
+12-27 06:07:12.581  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Playa.ogg since build fingerprint changed
+12-27 06:07:12.587  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Pyxis.ogg since build fingerprint changed
+12-27 06:07:12.592  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Rasalas.ogg since build fingerprint changed
+12-27 06:07:12.600  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Revelation.ogg since build fingerprint changed
+12-27 06:07:12.605  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Rigel.ogg since build fingerprint changed
+12-27 06:07:12.611  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Classic_02.ogg since build fingerprint changed
+12-27 06:07:12.616  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Digital_02.ogg since build fingerprint changed
+12-27 06:07:12.622  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Synth_02.ogg since build fingerprint changed
+12-27 06:07:12.627  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Ring_Synth_04.ogg since build fingerprint changed
+12-27 06:07:12.633  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Road_Trip.ogg since build fingerprint changed
+12-27 06:07:12.639  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/RomancingTheTone.ogg since build fingerprint changed
+12-27 06:07:12.644  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Safari.ogg since build fingerprint changed
+12-27 06:07:12.649  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Savannah.ogg since build fingerprint changed
+12-27 06:07:12.654  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Scarabaeus.ogg since build fingerprint changed
+12-27 06:07:12.661  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Sceptrum.ogg since build fingerprint changed
+12-27 06:07:12.668  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Seville.ogg since build fingerprint changed
+12-27 06:07:12.674  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Shes_All_That.ogg since build fingerprint changed
+12-27 06:07:12.679  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SilkyWay.ogg since build fingerprint changed
+12-27 06:07:12.684  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SitarVsSitar.ogg since build fingerprint changed
+12-27 06:07:12.689  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Solarium.ogg since build fingerprint changed
+12-27 06:07:12.695  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/SpringyJalopy.ogg since build fingerprint changed
+12-27 06:07:12.700  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Steppin_Out.ogg since build fingerprint changed
+12-27 06:07:12.705  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Terminated.ogg since build fingerprint changed
+12-27 06:07:12.710  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Testudo.ogg since build fingerprint changed
+12-27 06:07:12.716  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Themos.ogg since build fingerprint changed
+12-27 06:07:12.723  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Third_Eye.ogg since build fingerprint changed
+12-27 06:07:12.728  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Thunderfoot.ogg since build fingerprint changed
+12-27 06:07:12.734  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/TwirlAway.ogg since build fingerprint changed
+12-27 06:07:12.739  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/URSAMINOR.ogg since build fingerprint changed
+12-27 06:07:12.745  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/UrsaMinor.ogg since build fingerprint changed
+12-27 06:07:12.752  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/VeryAlarmed.ogg since build fingerprint changed
+12-27 06:07:12.757  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Vespa.ogg since build fingerprint changed
+12-27 06:07:12.762  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/World.ogg since build fingerprint changed
+12-27 06:07:12.767  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/Zeta.ogg since build fingerprint changed
+12-27 06:07:12.773  2330  2998 I MediaScanner: forcing rescan of /system/media/audio/ringtones/hydra.ogg since build fingerprint changed
+12-27 06:07:12.861  2330  2998 W MediaScanner: Error opening directory '/oem/media/', skipping: No such file or directory.
+12-27 06:07:12.863  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui; assuming invalid
+12-27 06:07:12.866  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Aquila.ogg; assuming invalid
+12-27 06:07:12.867  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/ArgoNavis.ogg; assuming invalid
+12-27 06:07:12.868  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Atria.ogg; assuming invalid
+12-27 06:07:12.869  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/BOOTES.ogg; assuming invalid
+12-27 06:07:12.871  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Backroad.ogg; assuming invalid
+12-27 06:07:12.872  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/BeatPlucker.ogg; assuming invalid
+12-27 06:07:12.873  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/BentleyDubs.ogg; assuming invalid
+12-27 06:07:12.874  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Big_Easy.ogg; assuming invalid
+12-27 06:07:12.875  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/BirdLoop.ogg; assuming invalid
+12-27 06:07:12.876  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Bollywood.ogg; assuming invalid
+12-27 06:07:12.877  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/BussaMove.ogg; assuming invalid
+12-27 06:07:12.879  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CANISMAJOR.ogg; assuming invalid
+12-27 06:07:12.880  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CASSIOPEIA.ogg; assuming invalid
+12-27 06:07:12.881  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cairo.ogg; assuming invalid
+12-27 06:07:12.882  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Calypso_Steel.ogg; assuming invalid
+12-27 06:07:12.883  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CanisMajor.ogg; assuming invalid
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: Error inserting title_key=-)C9MA);EK parent=71 is_music=false title=Canis Major _size=31133 duration=3498 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/CanisMajor.ogg is_drm=false _display_name=CanisMajor.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798351632 date_modified=1533322091 mime_type=application/ogg album_id=4
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
+12-27 06:07:12.884  2330  2998 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
+12-27 06:07:12.885  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CaribbeanIce.ogg; assuming invalid
+12-27 06:07:12.886  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Carina.ogg; assuming invalid
+12-27 06:07:12.887  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Centaurus.ogg; assuming invalid
+12-27 06:07:12.888  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Champagne_Edition.ogg; assuming invalid
+12-27 06:07:12.889  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Club_Cubano.ogg; assuming invalid
+12-27 06:07:12.890  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrayonRock.ogg; assuming invalid
+12-27 06:07:12.892  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CrazyDream.ogg; assuming invalid
+12-27 06:07:12.893  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/CurveBall.ogg; assuming invalid
+12-27 06:07:12.894  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Cygnus.ogg; assuming invalid
+12-27 06:07:12.895  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/DancinFool.ogg; assuming invalid
+12-27 06:07:12.896  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ding.ogg; assuming invalid
+12-27 06:07:12.897  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/DonMessWivIt.ogg; assuming invalid
+12-27 06:07:12.899  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Draco.ogg; assuming invalid
+12-27 06:07:12.900  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/DreamTheme.ogg; assuming invalid
+12-27 06:07:12.901  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eastern_Sky.ogg; assuming invalid
+12-27 06:07:12.902  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Enter_the_Nexus.ogg; assuming invalid
+12-27 06:07:12.903  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Eridani.ogg; assuming invalid
+12-27 06:07:12.904  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/EtherShake.ogg; assuming invalid
+12-27 06:07:12.905  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/FreeFlight.ogg; assuming invalid
+12-27 06:07:12.906  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/FriendlyGhost.ogg; assuming invalid
+12-27 06:07:12.907  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Funk_Yall.ogg; assuming invalid
+12-27 06:07:12.909  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/GameOverGuitar.ogg; assuming invalid
+12-27 06:07:12.910  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Gimme_Mo_Town.ogg; assuming invalid
+12-27 06:07:12.912  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Girtab.ogg; assuming invalid
+12-27 06:07:12.913  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Glacial_Groove.ogg; assuming invalid
+12-27 06:07:12.914  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Growl.ogg; assuming invalid
+12-27 06:07:12.916  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/HalfwayHome.ogg; assuming invalid
+12-27 06:07:12.918  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Hydra.ogg; assuming invalid
+12-27 06:07:12.919  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/InsertCoin.ogg; assuming invalid
+12-27 06:07:12.920  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Kuma.ogg; assuming invalid
+12-27 06:07:12.921  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoopyLounge.ogg; assuming invalid
+12-27 06:07:12.922  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/LoveFlute.ogg; assuming invalid
+12-27 06:07:12.923  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Lyra.ogg; assuming invalid
+12-27 06:07:12.925  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Machina.ogg; assuming invalid
+12-27 06:07:12.926  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/MidEvilJaunt.ogg; assuming invalid
+12-27 06:07:12.927  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/MildlyAlarming.ogg; assuming invalid
+12-27 06:07:12.929  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nairobi.ogg; assuming invalid
+12-27 06:07:12.930  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Nassau.ogg; assuming invalid
+12-27 06:07:12.931  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/NewPlayer.ogg; assuming invalid
+12-27 06:07:12.932  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/No_Limits.ogg; assuming invalid
+12-27 06:07:12.933  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises1.ogg; assuming invalid
+12-27 06:07:12.934  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises2.ogg; assuming invalid
+12-27 06:07:12.935  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Noises3.ogg; assuming invalid
+12-27 06:07:12.937  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/OrganDub.ogg; assuming invalid
+12-27 06:07:12.938  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Orion.ogg; assuming invalid
+12-27 06:07:12.940  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/PERSEUS.ogg; assuming invalid
+12-27 06:07:12.941  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Paradise_Island.ogg; assuming invalid
+12-27 06:07:12.942  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pegasus.ogg; assuming invalid
+12-27 06:07:12.944  1524  3010 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:12.945  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Perseus.ogg; assuming invalid
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: Error inserting title_key=G1KM1QM parent=71 is_music=false title=Perseus _size=236343 duration=10170 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/Perseus.ogg is_drm=false _display_name=Perseus.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798351632 date_modified=1533322091 mime_type=application/ogg album_id=4
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
+12-27 06:07:12.945  2330  2998 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
+12-27 06:07:12.946  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Playa.ogg; assuming invalid
+12-27 06:07:12.948  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Pyxis.ogg; assuming invalid
+12-27 06:07:12.949  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rasalas.ogg; assuming invalid
+12-27 06:07:12.950  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Revelation.ogg; assuming invalid
+12-27 06:07:12.951  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Rigel.ogg; assuming invalid
+12-27 06:07:12.953  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Classic_02.ogg; assuming invalid
+12-27 06:07:12.954  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Digital_02.ogg; assuming invalid
+12-27 06:07:12.955  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_02.ogg; assuming invalid
+12-27 06:07:12.956  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Ring_Synth_04.ogg; assuming invalid
+12-27 06:07:12.957  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Road_Trip.ogg; assuming invalid
+12-27 06:07:12.959  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/RomancingTheTone.ogg; assuming invalid
+12-27 06:07:12.960  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Safari.ogg; assuming invalid
+12-27 06:07:12.961  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Savannah.ogg; assuming invalid
+12-27 06:07:12.962  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Scarabaeus.ogg; assuming invalid
+12-27 06:07:12.963  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Sceptrum.ogg; assuming invalid
+12-27 06:07:12.964  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Seville.ogg; assuming invalid
+12-27 06:07:12.966  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Shes_All_That.ogg; assuming invalid
+12-27 06:07:12.967  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/SilkyWay.ogg; assuming invalid
+12-27 06:07:12.969  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/SitarVsSitar.ogg; assuming invalid
+12-27 06:07:12.971  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Solarium.ogg; assuming invalid
+12-27 06:07:12.972  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/SpringyJalopy.ogg; assuming invalid
+12-27 06:07:12.973  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Steppin_Out.ogg; assuming invalid
+12-27 06:07:12.973  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Terminated.ogg; assuming invalid
+12-27 06:07:12.975  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Testudo.ogg; assuming invalid
+12-27 06:07:12.977  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Themos.ogg; assuming invalid
+12-27 06:07:12.978  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Third_Eye.ogg; assuming invalid
+12-27 06:07:12.979  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Thunderfoot.ogg; assuming invalid
+12-27 06:07:12.980  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/TwirlAway.ogg; assuming invalid
+12-27 06:07:12.981  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/URSAMINOR.ogg; assuming invalid
+12-27 06:07:12.983  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/UrsaMinor.ogg; assuming invalid
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: Error inserting title_key=QKM)A9CEK parent=71 is_music=false title=UrsaMinor _size=185005 duration=12800 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=0 bucket_display_name=ringtones _data=/system/media/audio/ringtones/UrsaMinor.ogg is_drm=false _display_name=UrsaMinor.ogg composer=null format=47362 is_ringtone=true artist_id=1 is_podcast=false date_added=1798351632 date_modified=1533322091 mime_type=application/ogg album_id=4
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
+12-27 06:07:12.983  2330  2998 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
+12-27 06:07:12.984  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/VeryAlarmed.ogg; assuming invalid
+12-27 06:07:12.985  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Vespa.ogg; assuming invalid
+12-27 06:07:12.986  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/World.ogg; assuming invalid
+12-27 06:07:12.987  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/Zeta.ogg; assuming invalid
+12-27 06:07:12.989  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ringtones/hydra.ogg; assuming invalid
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: Error inserting title_key=7Y/K) parent=71 is_music=false title=Hydra _size=22962 duration=5000 bucket_id=293500348 is_alarm=false album_artist=null media_type=2 storage_id=0 is_notification=false track=2 bucket_display_name=ringtones _data=/system/media/audio/ringtones/hydra.ogg is_drm=false _display_name=hydra.ogg composer=null format=47362 is_ringtone=true artist_id=2 is_podcast=false date_added=1798351632 date_modified=1533322091 mime_type=application/ogg album_id=4
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: android.database.sqlite.SQLiteConstraintException: UNIQUE constraint failed: files._data (code 2067)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.nativeExecuteForLastInsertedRowId(Native Method)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteConnection.executeForLastInsertedRowId(SQLiteConnection.java:782)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteSession.executeForLastInsertedRowId(SQLiteSession.java:788)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteStatement.executeInsert(SQLiteStatement.java:86)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insertWithOnConflict(SQLiteDatabase.java:1474)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.database.sqlite.SQLiteDatabase.insert(SQLiteDatabase.java:1343)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertFile(MediaProvider.java:2261)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.insertInternal(MediaProvider.java:2494)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaProvider.bulkInsert(MediaProvider.java:1867)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.content.ContentProvider$Transport.bulkInsert(ContentProvider.java:282)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.content.ContentProviderClient.bulkInsert(ContentProviderClient.java:290)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flush(MediaInserter.java:91)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.media.MediaInserter.flushAll(MediaInserter.java:74)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.media.MediaScanner.scanDirectories(MediaScanner.java:1356)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.scan(MediaScannerService.java:82)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.-wrap1(Unknown Source:0)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService$ServiceHandler.handleMessage(MediaScannerService.java:252)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.os.Handler.dispatchMessage(Handler.java:105)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at android.os.Looper.loop(Looper.java:164)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at com.android.providers.media.MediaScannerService.run(MediaScannerService.java:161)
+12-27 06:07:12.989  2330  2998 E SQLiteDatabase: 	at java.lang.Thread.run(Thread.java:764)
+12-27 06:07:12.992  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Dock.ogg; assuming invalid
+12-27 06:07:12.992  1524  3010 E MetadataRetrieverClient: failed to extract an album art
+12-27 06:07:12.994  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Effect_Tick.ogg; assuming invalid
+12-27 06:07:12.995  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressDelete.ogg; assuming invalid
+12-27 06:07:12.997  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressInvalid.ogg; assuming invalid
+12-27 06:07:12.998  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressReturn.ogg; assuming invalid
+12-27 06:07:13.000  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressSpacebar.ogg; assuming invalid
+12-27 06:07:13.001  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/KeypressStandard.ogg; assuming invalid
+12-27 06:07:13.002  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Lock.ogg; assuming invalid
+12-27 06:07:13.003  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/LowBattery.ogg; assuming invalid
+12-27 06:07:13.005  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Trusted.ogg; assuming invalid
+12-27 06:07:13.006  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Undock.ogg; assuming invalid
+12-27 06:07:13.007  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/Unlock.ogg; assuming invalid
+12-27 06:07:13.009  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/VideoRecord.ogg; assuming invalid
+12-27 06:07:13.010  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/VideoStop.ogg; assuming invalid
+12-27 06:07:13.011  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/WirelessChargingStarted.ogg; assuming invalid
+12-27 06:07:13.012  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/camera_click.ogg; assuming invalid
+12-27 06:07:13.014  2330  2998 W MediaProvider: Missing volume for /system/media/audio/ui/camera_focus.ogg; assuming invalid
+12-27 06:07:13.018  2330  2998 V MediaProvider: pruneThumbnails 
+12-27 06:07:13.019  2330  2998 V MediaProvider: /pruneDeadThumbnailFiles... 
+12-27 06:07:13.052  2330  2998 V MediaProvider: pruneThumbnails 
+12-27 06:07:13.053  2330  2998 V MediaProvider: /pruneDeadThumbnailFiles... 
 --------- beginning of system
-12-27 05:49:50.723  1650  1668 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
-12-27 05:49:51.616  1650  2449 I ActivityManager: START u0 {flg=0x10000000 cmp=org.pocketlab.soundlab/.MainActivity (has extras)} from uid 2000
-12-27 05:49:51.619  1650  1699 W System  : ClassLoader referenced unknown path: 
-12-27 05:49:51.632  3022  3022 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
-12-27 05:49:51.638  1650  1851 I ActivityManager: Start proc 3022:org.pocketlab.soundlab/u0a65 for activity org.pocketlab.soundlab/.MainActivity
-12-27 05:49:51.695  1386  1386 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-27 05:49:51.721  1650  1842 W ActivityManager: Slow operation: 62ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
-12-27 05:49:51.730  1650  1699 D         : HostConnection::get() New Host Connection established 0x7afbefedb300, tid 1699
-12-27 05:49:51.785  1396  1962 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-27 05:49:51.786  3022  3040 D OpenGLRenderer: HWUI GL Pipeline
-12-27 05:49:51.866  2321  2451 D EGL_emulation: eglMakeCurrent: 0x7afc06845c20: ver 3 0 (tinfo 0x7afc0680d820)
-12-27 05:49:51.881  1386  1386 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-27 05:49:51.883  3022  3040 D         : HostConnection::get() New Host Connection established 0x7afc10529680, tid 3040
-12-27 05:49:51.886  1396  1422 D         : HostConnection::get() New Host Connection established 0x7bc12f71a7e0, tid 1422
-12-27 05:49:51.924  1386  1386 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-27 05:49:51.927  3022  3040 I OpenGLRenderer: Initialized EGL, version 1.4
-12-27 05:49:51.927  3022  3040 D OpenGLRenderer: Swap behavior 1
-12-27 05:49:51.928  3022  3040 D EGL_emulation: eglCreateContext: 0x7afc104a77e0: maj 3 min 0 rcv 3
-12-27 05:49:51.929  3022  3040 D EGL_emulation: eglMakeCurrent: 0x7afc104a77e0: ver 3 0 (tinfo 0x7afc041af8e0)
-12-27 05:49:51.931  1386  1386 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-27 05:49:52.017  3022  3040 D EGL_emulation: eglMakeCurrent: 0x7afc104a77e0: ver 3 0 (tinfo 0x7afc041af8e0)
-12-27 05:49:52.250  1650  1672 I ActivityManager: Displayed org.pocketlab.soundlab/.MainActivity: +619ms
-12-27 05:49:54.959  1650  1664 E memtrack: Couldn't load memtrack module
-12-27 05:49:54.959  1650  1664 W android.os.Debug: failed to get memory consumption info: -1
-12-27 05:49:54.966  1650  2006 I ActivityManager: Killing 2307:com.android.sdksetup/u0a17 (adj 906): empty #17
-12-27 05:49:54.977  1650  2006 D AlarmManagerService: Kernel timezone updated to 0 minutes west of GMT
-12-27 05:49:54.978  1650  2006 D AlarmManagerService: Setting time of day to sec=1798350601
-12-27 05:50:01.001  1650  2006 W AlarmManagerService: Unable to set rtc to 1798350601: No such device
-12-27 05:50:01.002  1650  1650 D ConditionProviders.SCP: onReceive android.intent.action.TIME_SET
-12-27 05:50:01.002  1650  1650 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=6.7&start=23.30&end=10.0&exitAtAlarm=false STATE_TRUE reason=meetsSchedule
-12-27 05:50:01.002  1650  1650 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5&start=22.0&end=7.0&exitAtAlarm=false STATE_FALSE reason=!meetsSchedule
-12-27 05:50:01.002  1650  1650 D ConditionProviders.SCP: Scheduling evaluate for Sun Dec 27 07:00:00 UTC 2026 (1798354800000), in +1h9m58s998ms, now=Sun Dec 27 05:50:01 UTC 2026 (1798350601002)
-12-27 05:50:01.003  1650  1664 I UsageStatsService: Time changed in UsageStats by 6 seconds
-12-27 05:50:01.003  1650  1664 I UsageStatsService: User[0] Flushing usage stats to disk
-12-27 05:50:01.008  2086  2086 I AlarmClock: AlarmInitReceiver android.intent.action.TIME_SET
-12-27 05:50:01.010  2086  2109 I AlarmClock: Fixing alarm instances
-12-27 05:50:01.012  2086  2109 V AlarmClock: AlarmInitReceiver finished
-12-27 05:50:01.021  2086  2086 I DigitalWidgetProvider: onReceive: Intent { act=android.intent.action.TIME_SET flg=0x25200010 cmp=com.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider }
-12-27 05:50:01.024  1650  1664 I UsageStatsDatabase: Time changed by +6s23ms. files deleted: 0 files moved: 4
-12-27 05:50:01.026  1650  1664 I UsageStatsService: User[0] Rollover scheduled @ 2026-12-28 05:49:37(1798436977377)
-12-27 05:50:01.151  1650  1778 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-12-27 05:50:02.219  1650  1665 I ActivityManager: Waited long enough for: ServiceRecord{59ec16e u0 com.android.calendar/.alerts.InitAlarmsService}
-12-27 05:50:02.416  1650  1756 W AlarmManager: Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$1@4d9685b
-12-27 05:50:02.424  1650  1756 D WifiConfigStore: Writing to stores completed in 7 ms.
-12-27 05:50:05.391  1650  1851 D WificondControl: Scan result ready event
-12-27 05:50:06.004  1650  1664 E memtrack: Couldn't load memtrack module
-12-27 05:50:06.004  1650  1664 W android.os.Debug: failed to get memory consumption info: -1
-12-27 05:50:08.457  1396  1713 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
-12-27 05:50:08.458  1396  1713 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (619 us)
-12-27 05:50:08.463  1386  1386 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
-12-27 05:50:08.464  3053  3053 D         : HostConnection::get() New Host Connection established 0x73c9c122f780, tid 3053
-12-27 05:50:08.752  3058  3058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-27 05:50:08.753  3058  3058 I app_process: RelocateImage: /system/bin/patchoat --input-image-location=/system/framework/boot.art --output-image-file=/data/local/tmp/dalvik-cache/x86_64/system@framework@boot.art --instruction-set=x86_64 --base-offset-delta=-1122304
-12-27 05:50:08.922  3058  3058 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
-12-27 05:50:08.936  3058  3058 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-27 05:50:09.950  3058  3058 W AccessibilityNodeInfoDumper: Fetch time: 2ms
-12-27 05:50:09.950  1650  1851 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@879e6d3
-12-27 05:50:09.954  3058  3058 D AndroidRuntime: Shutting down VM
+12-27 06:07:14.812  1671  1682 I ActivityManager: Killing 1923:com.android.settings:CryptKeeper/1000 (adj 906): empty #17
+12-27 06:07:14.813  1671  1685 E memtrack: Couldn't load memtrack module
+12-27 06:07:14.813  1671  1685 W android.os.Debug: failed to get memory consumption info: -1
+12-27 06:07:15.607  1671  1840 I ActivityManager: START u0 {flg=0x10000000 cmp=org.pocketlab.soundlab/.MainActivity (has extras)} from uid 2000
+12-27 06:07:15.610  1671  1721 W System  : ClassLoader referenced unknown path: 
+12-27 06:07:15.678  1388  1388 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-27 06:07:15.682  3018  3018 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 06:07:15.682  1671  1866 I ActivityManager: Start proc 3018:org.pocketlab.soundlab/u0a65 for activity org.pocketlab.soundlab/.MainActivity
+12-27 06:07:15.752  1671  1721 D         : HostConnection::get() New Host Connection established 0x727d358fe380, tid 1721
+12-27 06:07:15.767  1671  1681 I zygote64: Background concurrent copying GC freed 68353(4MB) AllocSpace objects, 29(728KB) LOS objects, 42% free, 5MB/9MB, paused 5.040ms total 49.548ms
+12-27 06:07:15.779  1398  1421 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-27 06:07:15.779  3018  3036 D OpenGLRenderer: HWUI GL Pipeline
+12-27 06:07:15.812  2308  2433 D EGL_emulation: eglMakeCurrent: 0x727d4b1fbfa0: ver 3 0 (tinfo 0x727d419dd300)
+12-27 06:07:15.915  1388  1388 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-27 06:07:15.916  3018  3036 D         : HostConnection::get() New Host Connection established 0x727d574e56e0, tid 3036
+12-27 06:07:15.921  1388  1388 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-27 06:07:15.926  1388  1388 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-27 06:07:15.950  3018  3036 I OpenGLRenderer: Initialized EGL, version 1.4
+12-27 06:07:15.951  3018  3036 D OpenGLRenderer: Swap behavior 1
+12-27 06:07:15.968  3018  3036 D EGL_emulation: eglCreateContext: 0x727d574a7060: maj 3 min 0 rcv 3
+12-27 06:07:15.974  3018  3036 D EGL_emulation: eglMakeCurrent: 0x727d574a7060: ver 3 0 (tinfo 0x727d4afaf780)
+12-27 06:07:16.042  3018  3036 D EGL_emulation: eglMakeCurrent: 0x727d574a7060: ver 3 0 (tinfo 0x727d4afaf780)
+12-27 06:07:16.301  1671  1693 I ActivityManager: Displayed org.pocketlab.soundlab/.MainActivity: +632ms
+12-27 06:07:17.672  1671  1689 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-27 06:07:19.116  1671  1797 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-27 06:07:19.246  1671  1840 I ActivityManager: Killing 2167:android.ext.services/u0a10 (adj 906): empty #17
+12-27 06:07:21.620  1671  1840 D AlarmManagerService: Kernel timezone updated to 0 minutes west of GMT
+12-27 06:07:21.621  1671  1840 D AlarmManagerService: Setting time of day to sec=1798351649
+12-27 06:07:29.002  1671  1840 W AlarmManagerService: Unable to set rtc to 1798351649: No such device
+12-27 06:07:29.004  1671  1685 E memtrack: Couldn't load memtrack module
+12-27 06:07:29.004  1671  1685 W android.os.Debug: failed to get memory consumption info: -1
+12-27 06:07:29.005  1671  1671 D ConditionProviders.SCP: onReceive android.intent.action.TIME_SET
+12-27 06:07:29.005  1671  1671 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=6.7&start=23.30&end=10.0&exitAtAlarm=false STATE_TRUE reason=meetsSchedule
+12-27 06:07:29.005  1671  1671 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5&start=22.0&end=7.0&exitAtAlarm=false STATE_FALSE reason=!meetsSchedule
+12-27 06:07:29.006  1671  1671 D ConditionProviders.SCP: Scheduling evaluate for Sun Dec 27 07:00:00 UTC 2026 (1798354800000), in +52m30s995ms, now=Sun Dec 27 06:07:29 UTC 2026 (1798351649005)
+12-27 06:07:29.013  2112  2112 I AlarmClock: AlarmInitReceiver android.intent.action.TIME_SET
+12-27 06:07:29.016  2112  2131 I AlarmClock: Fixing alarm instances
+12-27 06:07:29.018  2112  2131 V AlarmClock: AlarmInitReceiver finished
+12-27 06:07:29.034  2112  2112 I DigitalWidgetProvider: onReceive: Intent { act=android.intent.action.TIME_SET flg=0x25200010 cmp=com.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider }
+12-27 06:07:29.047  1671  1685 I UsageStatsService: Time changed in UsageStats by 7 seconds
+12-27 06:07:29.047  1671  1685 I UsageStatsService: User[0] Flushing usage stats to disk
+12-27 06:07:29.093  1671  1685 I UsageStatsDatabase: Time changed by +7s380ms. files deleted: 0 files moved: 4
+12-27 06:07:29.094  1671  1685 I UsageStatsService: User[0] Rollover scheduled @ 2026-12-28 06:07:04(1798438024625)
+12-27 06:07:30.152  1671  1775 W AlarmManager: Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$1@9c32d3e
+12-27 06:07:30.160  1671  1775 D WifiConfigStore: Writing to stores completed in 7 ms.
+12-27 06:07:31.215  1671  1686 I ActivityManager: Waited long enough for: ServiceRecord{6ec7580 u0 com.android.calendar/.alerts.InitAlarmsService}
+12-27 06:07:33.129  1671  1840 D WificondControl: Scan result ready event
+12-27 06:07:33.738  1398  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-27 06:07:33.739  1398  1423 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=2000 => granted (135 us)
+12-27 06:07:33.746  1388  1388 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-27 06:07:33.747  3051  3051 D         : HostConnection::get() New Host Connection established 0x7433f142f780, tid 3051
+12-27 06:07:34.009  1671  1685 E memtrack: Couldn't load memtrack module
+12-27 06:07:34.009  1671  1685 W android.os.Debug: failed to get memory consumption info: -1
+12-27 06:07:34.066  3056  3056 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 06:07:34.068  3056  3056 I app_process: RelocateImage: /system/bin/patchoat --input-image-location=/system/framework/boot.art --output-image-file=/data/local/tmp/dalvik-cache/x86_64/system@framework@boot.art --instruction-set=x86_64 --base-offset-delta=-14135296
+12-27 06:07:34.271  3056  3056 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-27 06:07:34.284  3056  3056 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 06:07:35.296  3056  3056 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-27 06:07:35.297  1671  1840 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@da7f631
+12-27 06:07:35.307  3056  3056 D AndroidRuntime: Shutting down VM

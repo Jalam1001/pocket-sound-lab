@@ -1,0 +1,5 @@
+android 11 (API 30)
+device sdk_gphone_x86_64, abi x86_64
+screen Physical size: 1080x2400 density Physical density: 420
+  Current WebView package (name, version): (com.google.android.webview, 83.0.4103.106)
+    Valid package com.google.android.webview (versionName: 83.0.4103.106, versionCode: 410410686, targetSdkVersion: 30) is  installed/enabled for all users

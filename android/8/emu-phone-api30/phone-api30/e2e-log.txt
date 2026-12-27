@@ -1,0 +1,22 @@
+PASS  app starts with the native C engine (Google sdk_gphone_x86_64, Android 11, x86_64, WebView com.google.android.webview 83.0.4103.106)
+FAIL  engine consistency · page.evaluate: TypeError: wasm function signature contains illegal type
+PASS  native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source. · −84.2
+PASS  live level updates (−84.2) · −84.2
+PASS  recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-20.wav · 0:05.1 · mono 48.0 kHz)
+PASS  stereo WAV analysed, 13 chart kinds
+PASS  analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-40.json) · Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-40.json
+PASS  demonstration study: 20 recordings analysed with the native engine in 30.2 s (20 rows)
+PASS  statistics "corr" shows its result (All pairs, strongest first)
+PASS  statistics "corr" on the device
+PASS  statistics "scatter" shows its result (Linear regression)
+PASS  statistics "scatter" on the device
+PASS  statistics "groups" shows its result (Kruskal-Wallis (rank))
+PASS  statistics "groups" on the device
+PASS  statistics "pca" shows its result (Explained variance by component)
+PASS  statistics "pca" on the device
+PASS  statistics "describe" shows its result (Descriptive statistics)
+PASS  statistics "describe" on the device
+PASS  knowledge search on the device
+FAIL  benchmark · page.waitForSelector: Timeout 600000ms exceeded.
+SUMMARY {"pass":18,"fail":2,"page_errors":1}
+pageerror: wasm function signature contains illegal type

@@ -1,0 +1,57 @@
+{
+ "app": "0.1.0",
+ "measured_at": "2026-12-27T06:11:58.612Z",
+ "device": {
+  "manufacturer": "Google",
+  "model": "sdk_gphone64_x86_64",
+  "device": "emu64xa",
+  "android": "14",
+  "sdk": 34,
+  "abi": "x86_64",
+  "cores": 2,
+  "memory_gb": 4.1,
+  "webview": "com.google.android.webview 113.0.5672.136",
+  "app_version": "0.1.0",
+  "emulator": true
+ },
+ "results": [
+  {
+   "engine": "Native C (Android NDK)",
+   "kind": "native",
+   "fft4096_us": 161.03500000000003,
+   "corr_200x20_ms": 2.602418,
+   "analysis_60s_ms": 1768.368568,
+   "analysis_checksum": 454536,
+   "live_60s_ms": 249.114179,
+   "mp3_decode_4s_ms": 12.905387,
+   "batch_ms": 2474.600000000035,
+   "batch_files": 20,
+   "roundtrip_10s_ms": 795.2999999999884,
+   "result_json_kb": 222.326171875,
+   "wall_ms": 8110.900000000023,
+   "process_cpu_ms": 5657,
+   "cpu_utilisation_pct": 69.74565091420168,
+   "native_heap_mb": 24.434860229492188,
+   "battery_charge_used_uah": 0,
+   "battery_pct_after": 100
+  },
+  {
+   "engine": "WebAssembly",
+   "kind": "wasm",
+   "fft4096_us": 194.32,
+   "corr_200x20_ms": 34.51,
+   "analysis_60s_ms": 2027.5,
+   "analysis_checksum": 454531,
+   "live_60s_ms": 504.1,
+   "mp3_decode_4s_ms": 15.28,
+   "batch_ms": 3084.7000000000116,
+   "batch_files": 20,
+   "roundtrip_10s_ms": 899,
+   "result_json_kb": 222.3212890625,
+   "wall_ms": 9876.800000000047,
+   "wasm_memory_mb": 73.3125,
+   "battery_charge_used_uah": 0,
+   "battery_pct_after": 100
+  }
+ ]
+}

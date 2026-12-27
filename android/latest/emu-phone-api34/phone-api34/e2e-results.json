@@ -23,15 +23,15 @@
   {
    "name": "native microphone runs and reports its configuration: Android AudioRecord, VOICE_RECOGNITION source (this phone reports no unprocessed source) (sdk_gphone64_x86_64 (built-in microphone)), 48000 Hz, mono, 32-bit float. Echo cancellation not present, noise suppression not present, automatic gain not present. Android may apply its own filtering on this source.",
    "result": "PASS",
-   "detail": "−78.2"
+   "detail": "−78.1"
   },
   {
-   "name": "live level updates (−78.2)",
+   "name": "live level updates (−78.1)",
    "result": "PASS",
-   "detail": "−78.2"
+   "detail": "−78.1"
   },
   {
-   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-05-52-29.wav · 0:05.1 · mono 48.0 kHz)",
+   "name": "recording saved as WAV and opened in File Analysis (recording_2026-12-27-06-09-37.wav · 0:04.8 · mono 48.0 kHz)",
    "result": "PASS",
    "detail": ""
   },
@@ -41,18 +41,18 @@
    "detail": ""
   },
   {
-   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-52-49.json)",
+   "name": "analysis CSV and JSON saved (Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json)",
    "result": "PASS",
-   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-05-52-49.json"
+   "detail": "Saved to Download/SoundLab/stereo_birds_wind_analysis_2026-12-27-06-09-58.json"
   },
   {
-   "name": "demonstration study: 20 recordings analysed with the native engine in 61.6 s (20 rows)",
+   "name": "demonstration study: 20 recordings analysed with the native engine in 39.1 s (20 rows)",
    "result": "PASS",
    "detail": ""
   },
   {
    "name": "statistics \"corr\" shows its result (All pairs, strongest first)",
-   "result": "FAIL",
+   "result": "PASS",
    "detail": ""
   },
   {
@@ -82,7 +82,7 @@
   },
   {
    "name": "statistics \"pca\" shows its result (Explained variance by component)",
-   "result": "FAIL",
+   "result": "PASS",
    "detail": ""
   },
   {
@@ -108,12 +108,7 @@
   {
    "name": "native and WebAssembly benchmark measured on this device",
    "result": "PASS",
-   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1751.42\",\"2999.30\"],[\"Batch: 20 demonstration files (ms)\",\"2893.40\",\"4117.90\"],[\"Live analysis of 60 s of audio (ms)\",\"238.13\",\"606.20\"]]"
-  },
-  {
-   "name": "benchmark",
-   "result": "FAIL",
-   "detail": "locator.click: Timeout 60000ms exceeded."
+   "detail": "[[\"Measure\",\"Native C (Android NDK)\",\"WebAssembly\"],[\"Decode and analyse 60 s of 48 kHz audio (ms)\",\"1553.80\",\"2568.70\"],[\"Batch: 20 demonstration files (ms)\",\"2582.60\",\"3475.80\"],[\"Live analysis of 60 s of audio (ms)\",\"551.06\",\"560.00\"]]"
   }
  ],
  "errors": [],
@@ -134,7 +129,7 @@
   },
   "ua": "Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36"
  },
- "batch_seconds": 61.631,
+ "batch_seconds": 39.138,
  "benchmark_table": [
   [
    "Measure",
@@ -143,52 +138,52 @@
   ],
   [
    "Decode and analyse 60 s of 48 kHz audio (ms)",
-   "1751.42",
-   "2999.30"
+   "1553.80",
+   "2568.70"
   ],
   [
    "Batch: 20 demonstration files (ms)",
-   "2893.40",
-   "4117.90"
+   "2582.60",
+   "3475.80"
   ],
   [
    "Live analysis of 60 s of audio (ms)",
-   "238.13",
-   "606.20"
+   "551.06",
+   "560.00"
   ],
   [
    "Decode a 4 s MP3 (ms)",
-   "13.05",
-   "13.45"
+   "10.21",
+   "15.28"
   ],
   [
    "One 4096-point FFT (µs)",
-   "184.04",
-   "186.44"
+   "142.97",
+   "177.64"
   ],
   [
    "Correlation matrix, 200 × 20 (ms)",
-   "2.09",
-   "14.51"
+   "9.11",
+   "10.06"
   ],
   [
    "Analyse 10 s including results to screen (ms)",
-   "750.80",
-   "1014.60"
+   "674.60",
+   "902.00"
   ],
   [
    "Process CPU time (ms)",
-   "6482.00",
+   "5830.00",
    "—"
   ],
   [
    "CPU use during the test (% of one core)",
-   "76.78",
+   "77.76",
    "—"
   ],
   [
    "Native engine memory in use after (MB)",
-   "23.29",
+   "23.49",
    "—"
   ],
   [
@@ -208,8 +203,8 @@
   ]
  ],
  "summary": {
-  "pass": 20,
-  "fail": 3,
+  "pass": 22,
+  "fail": 0,
   "page_errors": 0
  }
 }
