@@ -1,11 +1,11 @@
 {
  "environment": {
   "label": "ci-runner",
-  "measured": "2026-12-27 05:59 UTC",
+  "measured": "2026-12-27 06:07 UTC",
   "machine": "x86_64",
-  "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
   "python": "3.13.18",
-  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
   "cores": 2,
   "node": "v22.23.5",
   "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
@@ -16,139 +16,139 @@
    "description": "One 4096-point FFT power spectrum",
    "unit": "\u00b5s per FFT",
    "native": {
-    "median": 41.026,
-    "min": 39.243,
-    "max": 50.514,
-    "process_cpu_ms_median": 820.6859999999999,
-    "process_wall_ms_median": 821.9122980000293,
-    "peak_rss_mb_max": 16.00390625,
+    "median": 29.689,
+    "min": 29.397,
+    "max": 32.476,
+    "process_cpu_ms_median": 594.713,
+    "process_wall_ms_median": 600.74883099999,
+    "peak_rss_mb_max": 15.953125,
     "checksum": 52361198.513
    },
    "wasm": {
-    "median": 55.628,
-    "min": 55.455,
-    "max": 58.126999999999995,
-    "process_cpu_ms_median": 1145.2830000000001,
-    "process_wall_ms_median": 1141.150955999933,
-    "peak_rss_mb_max": 53.6796875,
+    "median": 39.754,
+    "min": 39.557,
+    "max": 41.351,
+    "process_cpu_ms_median": 828.834,
+    "process_wall_ms_median": 825.0689039999912,
+    "peak_rss_mb_max": 51.8671875,
     "checksum": 52361198.513
    },
-   "wasm_over_native": 1.3559206356944375
+   "wasm_over_native": 1.3390144497962206
   },
   "corr200x20": {
    "description": "Correlation matrix 200 x 20 with p-values and FDR",
    "unit": "ms",
    "native": {
-    "median": 2.618815,
-    "min": 2.610016,
-    "max": 2.622809,
-    "process_cpu_ms_median": 53.089999999999996,
-    "process_wall_ms_median": 53.316771000027074,
-    "peak_rss_mb_max": 16.00390625,
+    "median": 1.893176,
+    "min": 1.872572,
+    "max": 1.930148,
+    "process_cpu_ms_median": 38.623,
+    "process_wall_ms_median": 38.773922999993715,
+    "peak_rss_mb_max": 15.953125,
     "checksum": 758140
    },
    "wasm": {
-    "median": 6.274993,
-    "min": 6.260211,
-    "max": 6.308255,
-    "process_cpu_ms_median": 202.02399999999997,
-    "process_wall_ms_median": 155.71866699997372,
-    "peak_rss_mb_max": 67.08203125,
+    "median": 5.058661,
+    "min": 4.996968,
+    "max": 5.172241,
+    "process_cpu_ms_median": 179.23999999999998,
+    "process_wall_ms_median": 129.9035889999942,
+    "peak_rss_mb_max": 65.31640625,
     "checksum": 758140
    },
-   "wasm_over_native": 2.3961192371358804
+   "wasm_over_native": 2.672050036552333
   },
   "analysis60s": {
    "description": "Decode and fully analyse 60 s of 48 kHz WAV",
    "unit": "ms",
    "native": {
-    "median": 1505.884728,
-    "min": 1497.573752,
-    "max": 1600.001226,
-    "process_cpu_ms_median": 4617.306,
-    "process_wall_ms_median": 4617.735162000031,
-    "peak_rss_mb_max": 27.16015625,
+    "median": 1199.175855,
+    "min": 1185.957822,
+    "max": 1224.177464,
+    "process_cpu_ms_median": 3683.881,
+    "process_wall_ms_median": 3684.4401660000017,
+    "peak_rss_mb_max": 27.109375,
     "checksum": 1363593
    },
    "wasm": {
-    "median": 1997.530776,
-    "min": 1986.300814,
-    "max": 2008.450244,
-    "process_cpu_ms_median": 6337.772,
-    "process_wall_ms_median": 6178.0370349999885,
-    "peak_rss_mb_max": 95.59375,
+    "median": 1583.274737,
+    "min": 1558.952877,
+    "max": 2043.993765,
+    "process_cpu_ms_median": 5046.334,
+    "process_wall_ms_median": 4897.184865000014,
+    "peak_rss_mb_max": 95.828125,
     "checksum": 1363593
    },
-   "wasm_over_native": 1.3264831888247957
+   "wasm_over_native": 1.32030238133839
   },
   "live60s": {
    "description": "Live analysis of 60 s audio, 600 snapshots",
    "unit": "ms per 60 s of audio",
    "native": {
-    "median": 182.214612,
-    "min": 181.731585,
-    "max": 183.275361,
-    "process_cpu_ms_median": 646.002,
-    "process_wall_ms_median": 646.2748269999565,
-    "peak_rss_mb_max": 19.1328125,
+    "median": 156.846916,
+    "min": 155.659556,
+    "max": 159.707616,
+    "process_cpu_ms_median": 556.637,
+    "process_wall_ms_median": 557.2297039999796,
+    "peak_rss_mb_max": 19.21484375,
     "checksum": 15931983
    },
    "wasm": {
-    "median": 401.225846,
-    "min": 399.471738,
-    "max": 401.285551,
-    "process_cpu_ms_median": 1428.465,
-    "process_wall_ms_median": 1387.528333999967,
-    "peak_rss_mb_max": 76.265625,
+    "median": 342.946372,
+    "min": 338.880839,
+    "max": 353.136881,
+    "process_cpu_ms_median": 1218.228,
+    "process_wall_ms_median": 1179.3937169999822,
+    "peak_rss_mb_max": 76.5390625,
     "checksum": 15931983
    },
-   "wasm_over_native": 2.2019411154578536
+   "wasm_over_native": 2.186503762687945
   },
   "mp3decode": {
    "description": "Decode a 4 s 192 kbit/s MP3",
    "unit": "ms",
    "native": {
-    "median": 2.538439,
-    "min": 2.534275,
-    "max": 2.565328,
-    "process_cpu_ms_median": 508.44,
-    "process_wall_ms_median": 508.6992400000554,
-    "peak_rss_mb_max": 16.00390625,
+    "median": 2.168288,
+    "min": 2.154623,
+    "max": 2.266009,
+    "process_cpu_ms_median": 434.556,
+    "process_wall_ms_median": 434.7633779999853,
+    "peak_rss_mb_max": 16.078125,
     "checksum": 12.49
    },
    "wasm": {
-    "median": 4.106281,
-    "min": 4.100995,
-    "max": 4.115757,
-    "process_cpu_ms_median": 894.137,
-    "process_wall_ms_median": 850.4005170000255,
-    "peak_rss_mb_max": 62.6171875,
+    "median": 4.067204,
+    "min": 4.018121,
+    "max": 4.082337,
+    "process_cpu_ms_median": 885.4,
+    "process_wall_ms_median": 843.0822400000011,
+    "peak_rss_mb_max": 63.640625,
     "checksum": 12.49
    },
-   "wasm_over_native": 1.6176402111691477
+   "wasm_over_native": 1.8757674257294235
   },
   "batchDemo": {
    "description": "Batch: open and analyse the 20 demonstration WAV files (4 s each)",
    "unit": "ms total",
    "native": {
-    "median": 1768.324,
-    "min": 1758.151,
-    "max": 1782.1039999999998,
-    "process_cpu_ms_median": 1772.47,
-    "process_wall_ms_median": 1772.753904999945,
-    "peak_rss_mb_max": 16.00390625,
+    "median": 1362.487,
+    "min": 1351.928,
+    "max": 1370.078,
+    "process_cpu_ms_median": 1366.6879999999999,
+    "process_wall_ms_median": 1367.0191090000117,
+    "peak_rss_mb_max": 16.078125,
     "checksum": 20
    },
    "wasm": {
-    "median": 2326.223516,
-    "min": 2307.1512880000005,
-    "max": 2489.9320210000005,
-    "process_cpu_ms_median": 2488.3219999999997,
-    "process_wall_ms_median": 2373.8053440000613,
-    "peak_rss_mb_max": 73.4921875,
+    "median": 1824.2482810000001,
+    "min": 1778.971872,
+    "max": 1857.4044740000002,
+    "process_cpu_ms_median": 1996.7079999999999,
+    "process_wall_ms_median": 1873.1252609999842,
+    "peak_rss_mb_max": 73.52734375,
     "checksum": 20
    },
-   "wasm_over_native": 1.3154962077085421
+   "wasm_over_native": 1.3389105958442173
   }
  }
 }
