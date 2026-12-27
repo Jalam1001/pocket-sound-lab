@@ -102,7 +102,8 @@ jobs:
         if: needs.emulator.result == 'success'
         run: |
           git switch main && git pull -q --ff-only origin main || true
-          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then echo "main moved on; the APK of $GITHUB_SHA is kept only as evidence"; exit 0; fi
+          # Later commits are fine if they changed nothing that goes into the APK.
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- android core research web/app samples/audio tools/build-android.sh tools/stage_web.py tools/build-wasm.sh; then echo "the app changed after $GITHUB_SHA; its APK is kept only as evidence"; exit 0; fi
           mkdir -p apk && cp /tmp/tested.apk apk/PocketSoundLab-v0.1.0.apk
           printf '%s  PocketSoundLab-v0.1.0.apk\n' "${{ needs.build.outputs.sha }}" > apk/SHA256SUMS.txt
           printf 'Built and tested by android workflow run %s from commit %s.\n' "$GITHUB_RUN_NUMBER" "$GITHUB_SHA" > apk/BUILD.txt
