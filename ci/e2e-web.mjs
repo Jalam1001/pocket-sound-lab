@@ -8,7 +8,7 @@ import { extname, join } from 'node:path';
 
 const DIST = process.argv[2] || 'dist';
 const OUT = process.argv[3] || 'evidence/web';
-mkdirSync(OUT + '/shots', { recursive: true }); mkdirSync(OUT + '/downloads', { recursive: true });
+mkdirSync(OUT + '/shots', { recursive: true }); mkdirSync(OUT + '/downloads', { recursive: true }); mkdirSync(OUT + '/site', { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.webmanifest': 'application/manifest+json' };
 const srv = createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
@@ -28,6 +28,11 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
   const page = await ctx.newPage();
   page.on('pageerror', (e) => log.errors.push(`${dev} pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') log.errors.push(`${dev} console: ${m.text()}`); });
+  const siteShot = async (canvasSel, name) => {
+    if (dev !== 'phone') return;
+    await page.locator(canvasSel).first().evaluate((c) => { const card = c.closest('.card') || c; window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - 76); });
+    await page.waitForTimeout(500); await page.screenshot({ path: `${OUT}/site/${name}.png` });
+  };
   const shot = async (n) => { await page.waitForTimeout(250); await page.screenshot({ path: `${OUT}/shots/${dev}_${n}.png`, fullPage: dev === 'tablet' }); };
   const nav = (v) => page.click(`#nav button[data-v="${v}"]`);
   const dl = async (fn, name, timeout = 60000) => { const [d] = await Promise.all([page.waitForEvent('download', { timeout }), fn()]); const p = `${OUT}/downloads/${dev}_${name || d.suggestedFilename()}`; await d.saveAs(p); return p; };
@@ -82,6 +87,7 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     const kinds = await page.$$eval('#view-file select[aria-label="Chart"] option', (o) => o.map((x) => x.value));
     for (const k of kinds) { await page.selectOption('#view-file select[aria-label="Chart"]', k); await page.waitForTimeout(400); await shot('06_chart_' + k); }
     check(`${dev}: all ${kinds.length} chart kinds drawn for a stereo WAV`, kinds.length >= 12, kinds.join(','));
+    await page.selectOption('#view-file select[aria-label="Chart"]', 'spectrogram'); await page.waitForTimeout(600); await siteShot('#view-file canvas', 'phone-file');
     const cv = page.locator('#view-file .chart-box canvas');
     await cv.scrollIntoViewIfNeeded();
     let box = await cv.boundingBox();
@@ -159,6 +165,7 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
       const shown = await page.waitForFunction((t) => document.querySelector('#view-lab').textContent.includes(t), EXPECT[a], { timeout: 60000 }).then(() => true, () => false);
       check(`${dev}: statistics "${a}" shows its result (${EXPECT[a]})`, shown, shown ? '' : (await page.locator('#view-lab .notice').allTextContents()).join(' | ').slice(0, 600) + ' || controls: ' + ((await page.locator('#view-lab button:has-text("Variables")').allTextContents()).join(',')));
       check(`${dev}: statistics "${a}" ran without error`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
+      if (a === 'corr') await siteShot('#view-lab canvas', 'phone-lab');
       await page.locator('#view-lab h2').last().scrollIntoViewIfNeeded().catch(() => {}); await shot('14_stats_' + a);
     }
     const rep = await dl(() => page.click('#view-lab button:has-text("HTML report")'), 'report.html');
