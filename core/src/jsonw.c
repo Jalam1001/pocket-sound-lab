@@ -77,7 +77,7 @@ void jw_numf(jw_t *w, double v, int decimals) {
   pre_value(w);
   char b[64];
   int n;
-  if (decimals < 0) n = snprintf(b, sizeof b, "%.10g", v);
+  if (decimals < 0) n = snprintf(b, sizeof b, "%.15g", v);
   else {
     double a = fabs(v);
     if (a != 0 && (a < 1e-4 || a >= 1e12)) n = snprintf(b, sizeof b, "%.*e", decimals > 2 ? decimals : 3, v);
