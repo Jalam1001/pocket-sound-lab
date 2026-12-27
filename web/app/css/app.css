@@ -196,7 +196,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px
 /* ---------- charts ---------- */
 .chart-card { padding: 10px; }
 .chart-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
-.chart-head select { width: auto; flex: 1; min-width: 180px; }
+.chart-head .field { flex: 1 1 220px; min-width: 0; }
+.chart-head select { width: 100%; min-width: 0; }
 .chart-box { position: relative; width: 100%; height: 260px; background: var(--bg); border-radius: 10px; border: 1px solid var(--line); overflow: hidden; touch-action: none; }
 .chart-box.tall { height: 340px; }
 .chart-box canvas { width: 100%; height: 100%; display: block; }

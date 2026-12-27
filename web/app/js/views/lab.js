@@ -355,9 +355,14 @@ function renderControls() {
   const a = st.analysis;
   if (a === 'corr' || a === 'pca') {
     if (!st.vars) {
-      const pref = DEFAULT_COLS.map((k) => 'f:' + k).filter((id) => nv.find((v) => v.id === id));
-      st.vars = [...pref, ...nv.filter((v) => v.id.startsWith('v:')).map((v) => v.id)];
-      if (st.vars.length < 2) st.vars = nv.slice(0, 6).map((v) => v.id);
+      // Default: the usual acoustic variables that most observations have
+      // (a variable missing for many sounds, like pitch for noise, would
+      // remove those observations from PCA), plus the user's own variables.
+      const an = R0.filter((r) => r.res).length || 1;
+      const mostly = (v) => has(v) && R0.filter((r) => Number.isFinite(num(v.get(r)))).length >= 0.8 * an;
+      const pref = DEFAULT_COLS.map((k) => nv.find((v) => v.id === 'f:' + k)).filter((v) => v && mostly(v)).map((v) => v.id);
+      st.vars = [...pref, ...nv.filter((v) => v.id.startsWith('v:') && has(v)).map((v) => v.id)];
+      if (st.vars.length < 2) st.vars = good.slice(0, 6).map((v) => v.id);
     }
     C.append(h('div', { class: 'row', style: { alignItems: 'flex-end' } },
       a === 'corr' ? h('label', { class: 'field' }, h('span', {}, 'Method'), h('select', { onchange: (e) => { st.method = +e.target.value; runStats(); } }, h('option', { value: 1, selected: st.method === 1 }, 'Spearman (rank)'), h('option', { value: 0, selected: st.method === 0 }, 'Pearson (linear)'))) : null,
@@ -461,7 +466,11 @@ async function runStats() {
       if (V.length < 2) return note('Choose at least two variables.');
       const X = []; for (const r of R) for (const v of V) X.push(num(v.get(r)));
       const res = await S.eng.call(OP.STATS_PCA, 0, [R.length, V.length, st.standardize, ...X]);
-      if (!res.ok) { chart.set({ x: { label: '', min: 0, max: 1 }, y: { label: '', min: 0, max: 1 }, empty: res.error }); chart2.set({ x: { label: '', min: 0, max: 1 }, y: { label: '', min: 0, max: 1 }, empty: '' }); return; }
+      if (!res.ok) {
+        el.c1title.textContent = 'Principal component analysis'; el.c2title.textContent = '';
+        const few = V.map((v) => [v, R.filter((r) => Number.isFinite(num(v.get(r)))).length]).filter(([, k]) => k < R.length).sort((a, b) => a[1] - b[1]);
+        note(`${res.error}. PCA uses only observations that have every chosen variable.${few.length ? ' Variables with missing values: ' + few.slice(0, 6).map(([v, k]) => `${v.name} (${k} of ${R.length})`).join(', ') + '. Remove them under Variables to include more observations.' : ''}`, 'bad');
+        chart.set({ x: { label: '', min: 0, max: 1 }, y: { label: '', min: 0, max: 1 }, empty: res.error }); chart2.set({ x: { label: '', min: 0, max: 1 }, y: { label: '', min: 0, max: 1 }, empty: '' }); return; }
       const Vu = res.variables_used.map((i) => V[i]);
       st.lastStats = { type: 'pca', variables: Vu.map((v) => v.name), result: res };
       el.c1title.textContent = 'Scores on the first two components';

@@ -152,9 +152,12 @@ for (const [dev, vp, dpr] of [['phone', { width: 412, height: 915 }, 2], ['table
     check(`${dev}: demo study built and analysed (${rows} rows)`, rows >= 18);
     await shot('13_lab_dataset');
     const ana = page.locator('#view-lab select').filter({ has: page.locator('option[value="pca"]') });
+    const EXPECT = { corr: 'All pairs, strongest first', scatter: 'Linear regression', groups: 'Kruskal-Wallis (rank)', pca: 'Explained variance by component', describe: 'Descriptive statistics' };
     for (const a of ['corr', 'scatter', 'groups', 'pca', 'describe']) {
       await ana.selectOption(a); await page.waitForTimeout(1500);
       const bad = await page.locator('#view-lab .notice.bad').count();
+      const shown = (await page.textContent('#view-lab')).includes(EXPECT[a]);
+      check(`${dev}: statistics "${a}" shows its result (${EXPECT[a]})`, shown);
       check(`${dev}: statistics "${a}" ran without error`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
       await shot('14_stats_' + a);
     }

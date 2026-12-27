@@ -129,9 +129,12 @@ await step('lab', async () => {
   check(`demonstration study: 20 recordings analysed with the native engine in ${log.batch_seconds.toFixed(1)} s (${rows} rows)`, rows >= 18);
   shot('07_lab');
   const ana = page.locator('#view-lab select').filter({ has: page.locator('option[value="pca"]') });
-  for (const a of ['corr', 'scatter', 'groups', 'pca', 'describe']) {
+  const EXPECT = { corr: 'All pairs, strongest first', scatter: 'Linear regression', groups: 'Kruskal-Wallis (rank)', pca: 'Explained variance by component', describe: 'Descriptive statistics' };
+    for (const a of ['corr', 'scatter', 'groups', 'pca', 'describe']) {
     await ana.selectOption(a); await page.waitForTimeout(2000);
     const bad = await page.locator('#view-lab .notice.bad').count();
+      const shown = (await page.textContent('#view-lab')).includes(EXPECT[a]);
+      check(`statistics "${a}" shows its result (${EXPECT[a]})`, shown);
     check(`statistics "${a}" on the device`, bad === 0, bad ? await page.locator('#view-lab .notice.bad').first().textContent() : '');
     await page.locator('#view-lab canvas').first().scrollIntoViewIfNeeded(); shot('08_stats_' + a);
   }
