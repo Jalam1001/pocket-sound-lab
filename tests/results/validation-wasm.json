@@ -1,0 +1,2876 @@
+{
+ "summary": {
+  "engine": "wasm",
+  "engine_command": "node tests/wasm_cli.mjs",
+  "checks": 284,
+  "passed": 284,
+  "failed": 0,
+  "seconds": 19.81,
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "python": "3.13.18",
+  "platform": "Linux x86_64",
+  "version": {
+   "ok": true,
+   "app_version": "0.1.0",
+   "algorithm_version": "1.0.0",
+   "stats_version": "1.0.0",
+   "build": "wasm32"
+  }
+ },
+ "checks": [
+  {
+   "area": "amplitude",
+   "id": "sine1k.rms",
+   "description": "RMS of sine1k",
+   "expected": 0.3535533867076709,
+   "actual": 0.353553,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.peak",
+   "description": "Peak of sine1k",
+   "expected": 0.5,
+   "actual": 0.5,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.mean",
+   "description": "Mean (DC) of sine1k",
+   "expected": 0.0,
+   "actual": 0,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.crest",
+   "description": "Crest factor of sine1k",
+   "expected": 1.4142135779155067,
+   "actual": 1.4142,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "sine1k.zcr",
+   "description": "Zero-crossing rate of sine1k",
+   "expected": 1999.9,
+   "actual": 1999.9,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "multi.rms",
+   "description": "RMS of multi",
+   "expected": 0.26457513078371553,
+   "actual": 0.264575,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "multi.peak",
+   "description": "Peak of multi",
+   "expected": 0.5151141285896301,
+   "actual": 0.515114,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "multi.mean",
+   "description": "Mean (DC) of multi",
+   "expected": -1.817004999471184e-14,
+   "actual": -1.8170044e-14,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "multi.crest",
+   "description": "Crest factor of multi",
+   "expected": 1.946948403894865,
+   "actual": 1.9469,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "multi.zcr",
+   "description": "Zero-crossing rate of multi",
+   "expected": 1839.9,
+   "actual": 1839.9,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "white.rms",
+   "description": "RMS of white",
+   "expected": 0.09999999999546673,
+   "actual": 0.1,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "white.peak",
+   "description": "Peak of white",
+   "expected": 0.47748327255249023,
+   "actual": 0.477483,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "white.mean",
+   "description": "Mean (DC) of white",
+   "expected": 5.003613516304173e-05,
+   "actual": 5.00361352e-05,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "white.crest",
+   "description": "Crest factor of white",
+   "expected": 4.7748327257413585,
+   "actual": 4.7748,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "white.zcr",
+   "description": "Zero-crossing rate of white",
+   "expected": 22032.15,
+   "actual": 22032.15,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "pink.rms",
+   "description": "RMS of pink",
+   "expected": 0.09999999999799161,
+   "actual": 0.1,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "pink.peak",
+   "description": "Peak of pink",
+   "expected": 0.5128293633460999,
+   "actual": 0.512829,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "pink.mean",
+   "description": "Mean (DC) of pink",
+   "expected": -0.0017840994287456355,
+   "actual": -0.0017841,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "pink.crest",
+   "description": "Crest factor of pink",
+   "expected": 5.128293633563994,
+   "actual": 5.1283,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "pink.zcr",
+   "description": "Zero-crossing rate of pink",
+   "expected": 8436.966666666667,
+   "actual": 8436.967,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "clipped.rms",
+   "description": "RMS of clipped",
+   "expected": 0.884298631563478,
+   "actual": 0.884299,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "clipped.peak",
+   "description": "Peak of clipped",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "clipped.mean",
+   "description": "Mean (DC) of clipped",
+   "expected": -1.0172526041666666e-05,
+   "actual": -1.0172526e-05,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "clipped.crest",
+   "description": "Crest factor of clipped",
+   "expected": 1.1308397008733995,
+   "actual": 1.1308,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "clipped.zcr",
+   "description": "Zero-crossing rate of clipped",
+   "expected": 879.8,
+   "actual": 879.8,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine16.rms",
+   "description": "RMS of sine16",
+   "expected": 0.3535549296666776,
+   "actual": 0.353555,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine16.peak",
+   "description": "Peak of sine16",
+   "expected": 0.5,
+   "actual": 0.5,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine16.mean",
+   "description": "Mean (DC) of sine16",
+   "expected": 0.0,
+   "actual": 0,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine16.crest",
+   "description": "Crest factor of sine16",
+   "expected": 1.4142074061062788,
+   "actual": 1.4142,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "sine16.zcr",
+   "description": "Zero-crossing rate of sine16",
+   "expected": 1999.8,
+   "actual": 1999.8,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "harm.rms",
+   "description": "RMS of harm",
+   "expected": 0.16077107294992263,
+   "actual": 0.160771,
+   "tolerance": "0.001% relative",
+   "reference": "NumPy sqrt(mean(x^2))",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "harm.peak",
+   "description": "Peak of harm",
+   "expected": 0.30798962712287903,
+   "actual": 0.30799,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy max|x|",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "harm.mean",
+   "description": "Mean (DC) of harm",
+   "expected": 6.734751632666715e-14,
+   "actual": 6.73475002e-14,
+   "tolerance": "\u00b11e-06",
+   "reference": "NumPy mean",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "harm.crest",
+   "description": "Crest factor of harm",
+   "expected": 1.9157030022360577,
+   "actual": 1.9157,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy peak/RMS",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "harm.zcr",
+   "description": "Zero-crossing rate of harm",
+   "expected": 439.9,
+   "actual": 439.9,
+   "tolerance": "0.1% relative",
+   "reference": "NumPy sign changes per second",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.rms_dbfs",
+   "description": "RMS level of a 0.5 amplitude sine",
+   "expected": -9.030899869919436,
+   "actual": -9.031,
+   "tolerance": "\u00b10.01",
+   "reference": "analytic: 20 log10(A/sqrt 2)",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.crest_db",
+   "description": "Crest factor of a sine",
+   "expected": 3.010299956639812,
+   "actual": 3.01,
+   "tolerance": "\u00b10.01",
+   "reference": "analytic: 3.01 dB",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "clipped.detect",
+   "description": "Clipping is detected in a clipped sine",
+   "expected": true,
+   "actual": 4400,
+   "tolerance": "condition",
+   "reference": "generator clips at full scale",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "sine1k.noclip",
+   "description": "No clipping reported for an unclipped sine",
+   "expected": true,
+   "actual": 0,
+   "tolerance": "condition",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "amplitude",
+   "id": "silence.na",
+   "description": "Levels of digital silence are marked not available",
+   "expected": true,
+   "actual": [
+    "na",
+    "na"
+   ],
+   "tolerance": "condition",
+   "reference": "definition",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "sine997.lufs",
+   "description": "Integrated loudness of a full-scale 997 Hz mono sine",
+   "expected": -3.01,
+   "actual": -3.01,
+   "tolerance": "\u00b10.05",
+   "reference": "ITU-R BS.1770 (full-scale 1 kHz sine = -3.01 LKFS in one channel)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "sine1k.lufs_ffmpeg",
+   "description": "Integrated loudness of sine1k vs FFmpeg ebur128",
+   "expected": -9.0,
+   "actual": -9.024,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "sine1k.truepeak_ffmpeg",
+   "description": "True peak of sine1k vs FFmpeg ebur128",
+   "expected": -6.0,
+   "actual": -6.021,
+   "tolerance": "\u00b10.25",
+   "reference": "FFmpeg ebur128 peak=true (shown to 0.1 dB)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "pink.lufs_ffmpeg",
+   "description": "Integrated loudness of pink vs FFmpeg ebur128",
+   "expected": -20.5,
+   "actual": -20.485,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "pink.lra_ffmpeg",
+   "description": "Loudness range of pink vs FFmpeg ebur128",
+   "expected": 0.1,
+   "actual": 0.081,
+   "tolerance": "\u00b10.6",
+   "reference": "FFmpeg ebur128 (histogram method, 0.1 LU display)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "white.lufs_ffmpeg",
+   "description": "Integrated loudness of white vs FFmpeg ebur128",
+   "expected": -16.9,
+   "actual": -16.877,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "multi.lufs_ffmpeg",
+   "description": "Integrated loudness of multi vs FFmpeg ebur128",
+   "expected": -11.6,
+   "actual": -11.625,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "multi.truepeak_ffmpeg",
+   "description": "True peak of multi vs FFmpeg ebur128",
+   "expected": -5.8,
+   "actual": -5.762,
+   "tolerance": "\u00b10.25",
+   "reference": "FFmpeg ebur128 peak=true (shown to 0.1 dB)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "clicks.lufs_ffmpeg",
+   "description": "Integrated loudness of clicks vs FFmpeg ebur128",
+   "expected": -31.9,
+   "actual": -31.862,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "clicks.truepeak_ffmpeg",
+   "description": "True peak of clicks vs FFmpeg ebur128",
+   "expected": -3.0,
+   "actual": -2.989,
+   "tolerance": "\u00b10.25",
+   "reference": "FFmpeg ebur128 peak=true (shown to 0.1 dB)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "st90.lufs_ffmpeg",
+   "description": "Integrated loudness of st90 vs FFmpeg ebur128",
+   "expected": -6.7,
+   "actual": -6.669,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "st90.truepeak_ffmpeg",
+   "description": "True peak of st90 vs FFmpeg ebur128",
+   "expected": -6.0,
+   "actual": -6.02,
+   "tolerance": "\u00b10.25",
+   "reference": "FFmpeg ebur128 peak=true (shown to 0.1 dB)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "am.lufs_ffmpeg",
+   "description": "Integrated loudness of am vs FFmpeg ebur128",
+   "expected": -12.0,
+   "actual": -12.032,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "am.lra_ffmpeg",
+   "description": "Loudness range of am vs FFmpeg ebur128",
+   "expected": 0.0,
+   "actual": 2.172e-11,
+   "tolerance": "\u00b10.6",
+   "reference": "FFmpeg ebur128 (histogram method, 0.1 LU display)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "chirp.lufs_ffmpeg",
+   "description": "Integrated loudness of chirp vs FFmpeg ebur128",
+   "expected": -7.9,
+   "actual": -7.901,
+   "tolerance": "\u00b10.15",
+   "reference": "FFmpeg ebur128 (shown to 0.1 LU)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "chirp.truepeak_ffmpeg",
+   "description": "True peak of chirp vs FFmpeg ebur128",
+   "expected": -6.0,
+   "actual": -6.021,
+   "tolerance": "\u00b10.25",
+   "reference": "FFmpeg ebur128 peak=true (shown to 0.1 dB)",
+   "result": "PASS"
+  },
+  {
+   "area": "loudness",
+   "id": "chirp.lra_ffmpeg",
+   "description": "Loudness range of chirp vs FFmpeg ebur128",
+   "expected": 4.0,
+   "actual": 3.958,
+   "tolerance": "\u00b10.6",
+   "reference": "FFmpeg ebur128 (histogram method, 0.1 LU display)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine1k.A",
+   "description": "A-weighting at 1000 Hz",
+   "expected": 0.0,
+   "actual": 0.0,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine1k.C",
+   "description": "C-weighting at 1000 Hz",
+   "expected": 0.0,
+   "actual": 0.0,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine100.A",
+   "description": "A-weighting at 100 Hz",
+   "expected": -19.1,
+   "actual": -19.086999999999996,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine100.C",
+   "description": "C-weighting at 100 Hz",
+   "expected": -0.3,
+   "actual": -0.30400000000000027,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine10k.A",
+   "description": "A-weighting at 10000 Hz",
+   "expected": -2.5,
+   "actual": -2.491999999999999,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "sine10k.C",
+   "description": "C-weighting at 10000 Hz",
+   "expected": -4.4,
+   "actual": -4.404999999999999,
+   "tolerance": "\u00b10.15",
+   "reference": "IEC 61672-1 table (0.1 dB rounding)",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "cal.spl",
+   "description": "Calibrated level = digital level + offset",
+   "expected": 90.969,
+   "actual": 90.97,
+   "tolerance": "\u00b10.001",
+   "reference": "definition of the calibration offset",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "uncal.spl",
+   "description": "SPL is not reported without calibration",
+   "expected": true,
+   "actual": "na",
+   "tolerance": "condition",
+   "reference": "PRD section 6",
+   "result": "PASS"
+  },
+  {
+   "area": "weighting",
+   "id": "cal.dose",
+   "description": "NIOSH dose for 10 s at the measured LAeq",
+   "expected": 0.13792951325514385,
+   "actual": 0.1379,
+   "tolerance": "0.1% relative",
+   "reference": "NIOSH 1998 formula",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.welch",
+   "description": "Welch PSD of multi: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.0004788064955931759,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.centroid",
+   "description": "Spectral centroid of multi",
+   "expected": 782.8571415938454,
+   "actual": 782.857,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.bandwidth",
+   "description": "Spectral bandwidth of multi",
+   "expected": 663.4771302768736,
+   "actual": 663.477,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.entropy",
+   "description": "Spectral entropy of multi (bits)",
+   "expected": 2.4495945197176208,
+   "actual": 2.4496,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.flatness",
+   "description": "Spectral flatness of multi",
+   "expected": 2.044374633123507e-14,
+   "actual": 2.044375e-14,
+   "tolerance": "100% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.rolloff",
+   "description": "Spectral roll-off 85% of multi",
+   "expected": 1001.2939453125,
+   "actual": 1001.294,
+   "tolerance": "\u00b110.7666",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.welch",
+   "description": "Welch PSD of white: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.0004997927019232407,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.centroid",
+   "description": "Spectral centroid of white",
+   "expected": 11034.400898041997,
+   "actual": 11034.401,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.bandwidth",
+   "description": "Spectral bandwidth of white",
+   "expected": 6365.604694276023,
+   "actual": 6365.605,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.entropy",
+   "description": "Spectral entropy of white (bits)",
+   "expected": 10.997362972165858,
+   "actual": 10.9974,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.flatness",
+   "description": "Spectral flatness of white",
+   "expected": 0.9986455599110916,
+   "actual": 0.998646,
+   "tolerance": "0.1% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.rolloff",
+   "description": "Spectral roll-off 85% of white",
+   "expected": 18744.6533203125,
+   "actual": 18744.653,
+   "tolerance": "\u00b110.7666",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.welch",
+   "description": "Welch PSD of pink: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.0004999590200043258,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.centroid",
+   "description": "Spectral centroid of pink",
+   "expected": 3024.3011927670555,
+   "actual": 3024.301,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.bandwidth",
+   "description": "Spectral bandwidth of pink",
+   "expected": 4925.668859949101,
+   "actual": 4925.669,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.entropy",
+   "description": "Spectral entropy of pink (bits)",
+   "expected": 8.593592604136475,
+   "actual": 8.5936,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.flatness",
+   "description": "Spectral flatness of pink",
+   "expected": 0.37041255488301256,
+   "actual": 0.370413,
+   "tolerance": "0.1% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.rolloff",
+   "description": "Spectral roll-off 85% of pink",
+   "expected": 7385.888671875,
+   "actual": 7385.889,
+   "tolerance": "\u00b110.7666",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.welch",
+   "description": "Welch PSD of harm: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.0004990733384531154,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.centroid",
+   "description": "Spectral centroid of harm",
+   "expected": 391.4625765118329,
+   "actual": 391.463,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.bandwidth",
+   "description": "Spectral bandwidth of harm",
+   "expected": 316.6934081196461,
+   "actual": 316.693,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.entropy",
+   "description": "Spectral entropy of harm (bits)",
+   "expected": 2.932478757348479,
+   "actual": 2.9325,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.flatness",
+   "description": "Spectral flatness of harm",
+   "expected": 1.9238931880055162e-14,
+   "actual": 1.923893e-14,
+   "tolerance": "100% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "harm.rolloff",
+   "description": "Spectral roll-off 85% of harm",
+   "expected": 656.7626953125,
+   "actual": 656.763,
+   "tolerance": "\u00b110.7666",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.welch",
+   "description": "Welch PSD of chirp: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.0004984171769208956,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.centroid",
+   "description": "Spectral centroid of chirp",
+   "expected": 1782.9621742442873,
+   "actual": 1782.962,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.bandwidth",
+   "description": "Spectral bandwidth of chirp",
+   "expected": 1980.7168421501444,
+   "actual": 1980.717,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.entropy",
+   "description": "Spectral entropy of chirp (bits)",
+   "expected": 8.496059477080966,
+   "actual": 8.4961,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.flatness",
+   "description": "Spectral flatness of chirp",
+   "expected": 4.836835245650538e-10,
+   "actual": 4.836835e-10,
+   "tolerance": "100% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "chirp.rolloff",
+   "description": "Spectral roll-off 85% of chirp",
+   "expected": 4091.30859375,
+   "actual": 4091.309,
+   "tolerance": "\u00b110.7666",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.welch",
+   "description": "Welch PSD of sine1k: largest difference over bins within 60 dB of the maximum (dB)",
+   "expected": 0.0,
+   "actual": 0.00046527112654004554,
+   "tolerance": "\u00b10.01",
+   "reference": "scipy.signal.welch(hann, 4096, 50%, no detrend)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.centroid",
+   "description": "Spectral centroid of sine1k",
+   "expected": 1000.0000000016082,
+   "actual": 1000,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, sum(f P)/sum(P)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.bandwidth",
+   "description": "Spectral bandwidth of sine1k",
+   "expected": 6.7658234374639425,
+   "actual": 6.766,
+   "tolerance": "0.01% relative",
+   "reference": "SciPy Welch PSD, second central moment",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.entropy",
+   "description": "Spectral entropy of sine1k (bits)",
+   "expected": 1.2479742452332019,
+   "actual": 1.248,
+   "tolerance": "0.01% relative",
+   "reference": "Shannon entropy of the normalised Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.flatness",
+   "description": "Spectral flatness of sine1k",
+   "expected": 1.600294697760044e-15,
+   "actual": 1.600295e-15,
+   "tolerance": "100% relative",
+   "reference": "geometric / arithmetic mean of the Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.rolloff",
+   "description": "Spectral roll-off 85% of sine1k",
+   "expected": 1007.8125,
+   "actual": 1007.812,
+   "tolerance": "\u00b111.7188",
+   "reference": "cumulative Welch PSD (one bin tolerance)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine1k.dominant",
+   "description": "Dominant frequency of a 1000 Hz sine",
+   "expected": 1000.0,
+   "actual": 1000.181,
+   "tolerance": "\u00b11",
+   "reference": "analytic (bin width 11.7 Hz, parabolic interpolation)",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "sine10k.dominant",
+   "description": "Dominant frequency of a 10 kHz sine",
+   "expected": 10000.0,
+   "actual": 10000.181,
+   "tolerance": "\u00b12",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.peak440",
+   "description": "Spectral peak at 440 Hz in a three-tone signal",
+   "expected": 440,
+   "actual": 439.891,
+   "tolerance": "\u00b12",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.peak1000",
+   "description": "Spectral peak at 1000 Hz in a three-tone signal",
+   "expected": 1000,
+   "actual": 999.9,
+   "tolerance": "\u00b12",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "multi.peak3000",
+   "description": "Spectral peak at 3000 Hz in a three-tone signal",
+   "expected": 3000,
+   "actual": 2999.844,
+   "tolerance": "\u00b12",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "pink.slope",
+   "description": "Spectral slope of pink noise (dB/octave)",
+   "expected": -3.01,
+   "actual": -3.0076,
+   "tolerance": "\u00b10.3",
+   "reference": "analytic: pink noise falls 3 dB per octave",
+   "result": "PASS"
+  },
+  {
+   "area": "spectral",
+   "id": "white.slope",
+   "description": "Spectral slope of white noise (dB/octave)",
+   "expected": 0.0,
+   "actual": -0.0034,
+   "tolerance": "\u00b10.3",
+   "reference": "analytic: flat",
+   "result": "PASS"
+  },
+  {
+   "area": "bands",
+   "id": "pink.octaves",
+   "description": "Pink noise: spread of octave-band levels 63 Hz-8 kHz (dB)",
+   "expected": 0.0,
+   "actual": 0.08999999999999986,
+   "tolerance": "\u00b11",
+   "reference": "equal energy per octave",
+   "result": "PASS"
+  },
+  {
+   "area": "bands",
+   "id": "white.mid",
+   "description": "White noise: 500-2000 Hz band power (dBFS)",
+   "expected": -31.680052561465253,
+   "actual": -31.67,
+   "tolerance": "\u00b10.05",
+   "reference": "integral of the SciPy Welch PSD",
+   "result": "PASS"
+  },
+  {
+   "area": "bands",
+   "id": "sine1k.share",
+   "description": "1 kHz sine: share of energy in the 500-2000 Hz band (%)",
+   "expected": 100.0,
+   "actual": 100,
+   "tolerance": "\u00b10.01",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "bands",
+   "id": "nyquist",
+   "description": "Bands above Nyquist are marked not available",
+   "expected": true,
+   "actual": [],
+   "tolerance": "condition",
+   "reference": "PRD section 8",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "harm.f0",
+   "description": "Fundamental of a 220 Hz harmonic tone",
+   "expected": 220.0,
+   "actual": 220.001,
+   "tolerance": "\u00b10.5",
+   "reference": "analytic (YIN)",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "sine1k.f0",
+   "description": "Fundamental of a 1000 Hz sine",
+   "expected": 1000.0,
+   "actual": 1000.208,
+   "tolerance": "\u00b12",
+   "reference": "analytic (YIN)",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "harm.count",
+   "description": "Number of harmonics in an 8-harmonic tone",
+   "expected": 8,
+   "actual": 8,
+   "tolerance": "\u00b10",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "harm.h2",
+   "description": "Second harmonic level relative to the first (1/k amplitudes)",
+   "expected": -6.020599913279624,
+   "actual": -6.019,
+   "tolerance": "\u00b10.1",
+   "reference": "analytic: -6.02 dB",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "harm.h4",
+   "description": "Fourth harmonic level relative to the first",
+   "expected": -12.041199826559248,
+   "actual": -12.04,
+   "tolerance": "\u00b10.1",
+   "reference": "analytic: -12.04 dB",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "white.unpitched",
+   "description": "White noise is reported as having no stable pitch",
+   "expected": true,
+   "actual": "na",
+   "tolerance": "condition",
+   "reference": "PRD section 9: do not force numbers",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "fm.sd",
+   "description": "Pitch variation of an FM tone (1000 +- 100 Hz, cents)",
+   "expected": 122.75676600560169,
+   "actual": 120.01,
+   "tolerance": "10% relative",
+   "reference": "analytic SD of the instantaneous frequency in cents",
+   "result": "PASS"
+  },
+  {
+   "area": "pitch",
+   "id": "harm.hnr",
+   "description": "Harmonics-to-noise ratio of a clean harmonic tone is at least 30 dB",
+   "expected": true,
+   "actual": 56.663,
+   "tolerance": "condition",
+   "reference": "clean synthetic tone",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "clicks.tempo",
+   "description": "Tempo of a 120 BPM click train",
+   "expected": 120.0,
+   "actual": 120,
+   "tolerance": "\u00b11.5",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "clicks.onsets",
+   "description": "Onsets in 20 s at 120 BPM",
+   "expected": 40,
+   "actual": 39,
+   "tolerance": "\u00b11",
+   "reference": "generator (first click at t=0 may be missed)",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "clicks.regularity",
+   "description": "Rhythm regularity of a metronome",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b10.02",
+   "reference": "generator: equal intervals",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "am.modulation",
+   "description": "Modulation frequency of a 4 Hz AM tone",
+   "expected": 4.0,
+   "actual": 3.9062,
+   "tolerance": "\u00b10.15",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "sine.notempo",
+   "description": "A steady tone reports no tempo",
+   "expected": true,
+   "actual": "na",
+   "tolerance": "condition",
+   "reference": "PRD section 9",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "silence.fraction",
+   "description": "Silence fraction of digital silence",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b10",
+   "reference": "definition",
+   "result": "PASS"
+  },
+  {
+   "area": "temporal",
+   "id": "chirp.rising",
+   "description": "Centroid of a rising chirp increases over time (Spearman rho)",
+   "expected": 1.0,
+   "actual": 1.0,
+   "tolerance": "\u00b10.02",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "st90.phase",
+   "description": "Phase difference of a 90 degree stereo pair",
+   "expected": 90.0,
+   "actual": 90,
+   "tolerance": "\u00b11",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "st90.corr",
+   "description": "Correlation of channels 90 degrees apart",
+   "expected": 0.0,
+   "actual": -1.47066e-14,
+   "tolerance": "\u00b10.001",
+   "reference": "analytic cos(90 deg)",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "st90.balance",
+   "description": "Balance of equal-level channels",
+   "expected": 0.0,
+   "actual": 1.929e-15,
+   "tolerance": "\u00b10.01",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "delay.corr",
+   "description": "Correlation of a 800 Hz pair delayed by 1 ms",
+   "expected": 0.3090169943749423,
+   "actual": 0.30902,
+   "tolerance": "\u00b10.0001",
+   "reference": "NumPy corrcoef",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "delay.phase",
+   "description": "Phase of left relative to right for a 1 ms delay at 800 Hz",
+   "expected": -72.0,
+   "actual": -72,
+   "tolerance": "\u00b12",
+   "reference": "analytic: 360*800*0.001 = 288 deg = -72 deg",
+   "result": "PASS"
+  },
+  {
+   "area": "stereo",
+   "id": "st90.lufs_ch",
+   "description": "Per-channel loudness is 3 dB below the two-channel total",
+   "expected": -9.6793,
+   "actual": -9.679,
+   "tolerance": "\u00b10.02",
+   "reference": "BS.1770 channel sum",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[0,1]",
+   "description": "Pearson r, variables x x positive (pairwise missing)",
+   "expected": 0.8244128076499607,
+   "actual": 0.824412807649961,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[0,1]",
+   "description": "Pearson p, x x positive",
+   "expected": 3.2700625260334903e-15,
+   "actual": 3.27006252603339e-15,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.ci_lo",
+   "description": "Pearson 95% CI lower bound (Fisher z)",
+   "expected": 0.7181051296026956,
+   "actual": 0.718105129602696,
+   "tolerance": "\u00b11e-06",
+   "reference": "scipy pearsonr().confidence_interval",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.ci_hi",
+   "description": "Pearson 95% CI upper bound (Fisher z)",
+   "expected": 0.8931237960581032,
+   "actual": 0.893123796058103,
+   "tolerance": "\u00b11e-06",
+   "reference": "scipy pearsonr().confidence_interval",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[0,2]",
+   "description": "Pearson r, variables x x negative (pairwise missing)",
+   "expected": -0.7397969363250444,
+   "actual": -0.739796936325044,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[0,2]",
+   "description": "Pearson p, x x negative",
+   "expected": 1.4519758672609176e-11,
+   "actual": 1.45197586726091e-11,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[0,3]",
+   "description": "Pearson r, variables x x uncorrelated (pairwise missing)",
+   "expected": -0.019941208847971265,
+   "actual": -0.0199412088479712,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[0,3]",
+   "description": "Pearson p, x x uncorrelated",
+   "expected": 0.8808364803426645,
+   "actual": 0.88083648034267,
+   "tolerance": "\u00b18.80836e-07",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[0,4]",
+   "description": "Pearson r, variables x x exp_x (pairwise missing)",
+   "expected": 0.8623678750662959,
+   "actual": 0.862367875066296,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[0,4]",
+   "description": "Pearson p, x x exp_x",
+   "expected": 8.609416612106809e-19,
+   "actual": 8.60941661210715e-19,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[0,5]",
+   "description": "Pearson r, variables x x x_squared (pairwise missing)",
+   "expected": -0.2585951111817503,
+   "actual": -0.25859511118175,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[0,5]",
+   "description": "Pearson p, x x x_squared",
+   "expected": 0.04604201998599495,
+   "actual": 0.0460420199859949,
+   "tolerance": "\u00b14.6042e-08",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[1,2]",
+   "description": "Pearson r, variables positive x negative (pairwise missing)",
+   "expected": -0.6233304553990534,
+   "actual": -0.623330455399053,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[1,2]",
+   "description": "Pearson p, positive x negative",
+   "expected": 2.2330005791923588e-07,
+   "actual": 2.23300057919237e-07,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[1,3]",
+   "description": "Pearson r, variables positive x uncorrelated (pairwise missing)",
+   "expected": -0.015620919751869515,
+   "actual": -0.0156209197518695,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[1,3]",
+   "description": "Pearson p, positive x uncorrelated",
+   "expected": 0.9090264154780024,
+   "actual": 0.909026415478006,
+   "tolerance": "\u00b19.09026e-07",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[1,4]",
+   "description": "Pearson r, variables positive x exp_x (pairwise missing)",
+   "expected": 0.6580038374790074,
+   "actual": 0.658003837479007,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[1,4]",
+   "description": "Pearson p, positive x exp_x",
+   "expected": 2.6684757347453625e-08,
+   "actual": 2.66847573474532e-08,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[1,5]",
+   "description": "Pearson r, variables positive x x_squared (pairwise missing)",
+   "expected": -0.338600967855579,
+   "actual": -0.338600967855579,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[1,5]",
+   "description": "Pearson p, positive x x_squared",
+   "expected": 0.009985276590854329,
+   "actual": 0.00998527659085413,
+   "tolerance": "\u00b19.98528e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[2,3]",
+   "description": "Pearson r, variables negative x uncorrelated (pairwise missing)",
+   "expected": 0.19700907862200157,
+   "actual": 0.197009078622002,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[2,3]",
+   "description": "Pearson p, negative x uncorrelated",
+   "expected": 0.13476362675391956,
+   "actual": 0.134763626753914,
+   "tolerance": "\u00b11.34764e-07",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[2,4]",
+   "description": "Pearson r, variables negative x exp_x (pairwise missing)",
+   "expected": -0.6355259860748111,
+   "actual": -0.635525986074811,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[2,4]",
+   "description": "Pearson p, negative x exp_x",
+   "expected": 4.89219963386933e-08,
+   "actual": 4.89219963386938e-08,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[2,5]",
+   "description": "Pearson r, variables negative x x_squared (pairwise missing)",
+   "expected": 0.24914258711841408,
+   "actual": 0.249142587118414,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[2,5]",
+   "description": "Pearson p, negative x x_squared",
+   "expected": 0.05490290485450645,
+   "actual": 0.0549029048545063,
+   "tolerance": "\u00b15.49029e-08",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[3,4]",
+   "description": "Pearson r, variables uncorrelated x exp_x (pairwise missing)",
+   "expected": -0.1251686580814585,
+   "actual": -0.125168658081458,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[3,4]",
+   "description": "Pearson p, uncorrelated x exp_x",
+   "expected": 0.34486850100084,
+   "actual": 0.344868501000835,
+   "tolerance": "\u00b13.44869e-07",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[3,5]",
+   "description": "Pearson r, variables uncorrelated x x_squared (pairwise missing)",
+   "expected": -0.12639789522385622,
+   "actual": -0.126397895223856,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[3,5]",
+   "description": "Pearson p, uncorrelated x x_squared",
+   "expected": 0.340113609962168,
+   "actual": 0.340113609962164,
+   "tolerance": "\u00b13.40114e-07",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.r[4,5]",
+   "description": "Pearson r, variables exp_x x x_squared (pairwise missing)",
+   "expected": 0.2291121838302319,
+   "actual": 0.229112183830232,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.p[4,5]",
+   "description": "Pearson p, exp_x x x_squared",
+   "expected": 0.07826073674577708,
+   "actual": 0.0782607367457769,
+   "tolerance": "\u00b17.82607e-08",
+   "reference": "scipy.stats.pearsonr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[0,1]",
+   "description": "Pearson Benjamini-Hochberg adjusted p x x positive",
+   "expected": 2.4525468945251178e-14,
+   "actual": 2.45254689452505e-14,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[0,2]",
+   "description": "Pearson Benjamini-Hochberg adjusted p x x negative",
+   "expected": 7.259879336304588e-11,
+   "actual": 7.25987933630454e-11,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[0,3]",
+   "description": "Pearson Benjamini-Hochberg adjusted p x x uncorrelated",
+   "expected": 0.9090264154780024,
+   "actual": 0.909026415478006,
+   "tolerance": "\u00b19.10026e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[0,4]",
+   "description": "Pearson Benjamini-Hochberg adjusted p x x exp_x",
+   "expected": 1.2914124918160214e-17,
+   "actual": 1.29141249181607e-17,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[0,5]",
+   "description": "Pearson Benjamini-Hochberg adjusted p x x x_squared",
+   "expected": 0.08632878747374052,
+   "actual": 0.0863287874737405,
+   "tolerance": "\u00b18.73288e-08",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[1,2]",
+   "description": "Pearson Benjamini-Hochberg adjusted p positive x negative",
+   "expected": 5.582501447980897e-07,
+   "actual": 5.58250144798092e-07,
+   "tolerance": "\u00b11.00056e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[1,3]",
+   "description": "Pearson Benjamini-Hochberg adjusted p positive x uncorrelated",
+   "expected": 0.9090264154780024,
+   "actual": 0.909026415478006,
+   "tolerance": "\u00b19.10026e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[1,4]",
+   "description": "Pearson Benjamini-Hochberg adjusted p positive x exp_x",
+   "expected": 1.000678400529511e-07,
+   "actual": 1.00067840052949e-07,
+   "tolerance": "\u00b11.0001e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[1,5]",
+   "description": "Pearson Benjamini-Hochberg adjusted p positive x x_squared",
+   "expected": 0.02139702126611642,
+   "actual": 0.021397021266116,
+   "tolerance": "\u00b12.2397e-08",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[2,3]",
+   "description": "Pearson Benjamini-Hochberg adjusted p negative x uncorrelated",
+   "expected": 0.18376858193716303,
+   "actual": 0.183768581937155,
+   "tolerance": "\u00b11.84769e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[2,4]",
+   "description": "Pearson Benjamini-Hochberg adjusted p negative x exp_x",
+   "expected": 1.467659890160799e-07,
+   "actual": 1.46765989016081e-07,
+   "tolerance": "\u00b11.00015e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[2,5]",
+   "description": "Pearson Benjamini-Hochberg adjusted p negative x x_squared",
+   "expected": 0.09150484142417742,
+   "actual": 0.0915048414241772,
+   "tolerance": "\u00b19.25048e-08",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[3,4]",
+   "description": "Pearson Benjamini-Hochberg adjusted p uncorrelated x exp_x",
+   "expected": 0.39792519346250765,
+   "actual": 0.397925193462502,
+   "tolerance": "\u00b13.98925e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[3,5]",
+   "description": "Pearson Benjamini-Hochberg adjusted p uncorrelated x x_squared",
+   "expected": 0.39792519346250765,
+   "actual": 0.397925193462502,
+   "tolerance": "\u00b13.98925e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pearson.bh[4,5]",
+   "description": "Pearson Benjamini-Hochberg adjusted p exp_x x x_squared",
+   "expected": 0.11739110511866561,
+   "actual": 0.117391105118665,
+   "tolerance": "\u00b11.18391e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[0,1]",
+   "description": "Spearman r, variables x x positive (pairwise missing)",
+   "expected": 0.7961498574021261,
+   "actual": 0.796149857402126,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[0,1]",
+   "description": "Spearman p, x x positive",
+   "expected": 1.3334130055883546e-13,
+   "actual": 1.33341300558835e-13,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[0,2]",
+   "description": "Spearman r, variables x x negative (pairwise missing)",
+   "expected": -0.6610169491525425,
+   "actual": -0.661016949152542,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[0,2]",
+   "description": "Spearman p, x x negative",
+   "expected": 9.021176621929084e-09,
+   "actual": 9.02117662192909e-09,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[0,3]",
+   "description": "Spearman r, variables x x uncorrelated (pairwise missing)",
+   "expected": 0.005318527177089422,
+   "actual": 0.00531852717708942,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[0,3]",
+   "description": "Spearman p, x x uncorrelated",
+   "expected": 0.9681102165797598,
+   "actual": 0.968110216579735,
+   "tolerance": "\u00b19.6811e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[0,4]",
+   "description": "Spearman r, variables x x exp_x (pairwise missing)",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[0,4]",
+   "description": "Spearman p, x x exp_x",
+   "expected": 0.0,
+   "actual": 0,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[0,5]",
+   "description": "Spearman r, variables x x x_squared (pairwise missing)",
+   "expected": 0.00022228396776882473,
+   "actual": 0.000222283967768825,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[0,5]",
+   "description": "Spearman p, x x x_squared",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.98655e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[1,2]",
+   "description": "Spearman r, variables positive x negative (pairwise missing)",
+   "expected": -0.5041483017889552,
+   "actual": -0.504148301788955,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[1,2]",
+   "description": "Spearman p, positive x negative",
+   "expected": 6.379707016624637e-05,
+   "actual": 6.3797070166246e-05,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[1,3]",
+   "description": "Spearman r, variables positive x uncorrelated (pairwise missing)",
+   "expected": -0.005263157894736842,
+   "actual": -0.00526315789473684,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[1,3]",
+   "description": "Spearman p, positive x uncorrelated",
+   "expected": 0.9692907946088704,
+   "actual": 0.969290794608899,
+   "tolerance": "\u00b19.69291e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[1,4]",
+   "description": "Spearman r, variables positive x exp_x (pairwise missing)",
+   "expected": 0.7961498574021261,
+   "actual": 0.796149857402126,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[1,4]",
+   "description": "Spearman p, positive x exp_x",
+   "expected": 1.3334130055883546e-13,
+   "actual": 1.33341300558835e-13,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[1,5]",
+   "description": "Spearman r, variables positive x x_squared (pairwise missing)",
+   "expected": -0.16210785584651285,
+   "actual": -0.162107855846513,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[1,5]",
+   "description": "Spearman p, positive x x_squared",
+   "expected": 0.22829567235696938,
+   "actual": 0.228295672356977,
+   "tolerance": "\u00b12.28296e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[2,3]",
+   "description": "Spearman r, variables negative x uncorrelated (pairwise missing)",
+   "expected": 0.11502045587375805,
+   "actual": 0.115020455873758,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[2,3]",
+   "description": "Spearman p, negative x uncorrelated",
+   "expected": 0.3856846998035317,
+   "actual": 0.385684699803527,
+   "tolerance": "\u00b13.85685e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[2,4]",
+   "description": "Spearman r, variables negative x exp_x (pairwise missing)",
+   "expected": -0.6610169491525425,
+   "actual": -0.661016949152542,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[2,4]",
+   "description": "Spearman p, negative x exp_x",
+   "expected": 9.021176621929084e-09,
+   "actual": 9.02117662192909e-09,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[2,5]",
+   "description": "Spearman r, variables negative x x_squared (pairwise missing)",
+   "expected": 0.10502917477076969,
+   "actual": 0.10502917477077,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[2,5]",
+   "description": "Spearman p, negative x x_squared",
+   "expected": 0.4244927851522863,
+   "actual": 0.424492785152289,
+   "tolerance": "\u00b14.24493e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[3,4]",
+   "description": "Spearman r, variables uncorrelated x exp_x (pairwise missing)",
+   "expected": 0.005318527177089422,
+   "actual": 0.00531852717708942,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[3,4]",
+   "description": "Spearman p, uncorrelated x exp_x",
+   "expected": 0.9681102165797598,
+   "actual": 0.968110216579735,
+   "tolerance": "\u00b19.6811e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[3,5]",
+   "description": "Spearman r, variables uncorrelated x x_squared (pairwise missing)",
+   "expected": -0.23343074225599067,
+   "actual": -0.233430742255991,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[3,5]",
+   "description": "Spearman p, uncorrelated x x_squared",
+   "expected": 0.07518681717672758,
+   "actual": 0.0751868171767278,
+   "tolerance": "\u00b17.51868e-08",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.r[4,5]",
+   "description": "Spearman r, variables exp_x x x_squared (pairwise missing)",
+   "expected": 0.00022228396776882473,
+   "actual": 0.000222283967768825,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.p[4,5]",
+   "description": "Spearman p, exp_x x x_squared",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.98655e-07",
+   "reference": "scipy.stats.spearmanr",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[0,1]",
+   "description": "Spearman Benjamini-Hochberg adjusted p x x positive",
+   "expected": 6.667065027941773e-13,
+   "actual": 6.66706502794173e-13,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[0,2]",
+   "description": "Spearman Benjamini-Hochberg adjusted p x x negative",
+   "expected": 2.706352986578725e-08,
+   "actual": 2.70635298657873e-08,
+   "tolerance": "\u00b11.00003e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[0,3]",
+   "description": "Spearman Benjamini-Hochberg adjusted p x x uncorrelated",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.99655e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[0,4]",
+   "description": "Spearman Benjamini-Hochberg adjusted p x x exp_x",
+   "expected": 0.0,
+   "actual": 0,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[0,5]",
+   "description": "Spearman Benjamini-Hochberg adjusted p x x x_squared",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.99655e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[1,2]",
+   "description": "Spearman Benjamini-Hochberg adjusted p positive x negative",
+   "expected": 0.00015949267541561594,
+   "actual": 0.000159492675415615,
+   "tolerance": "\u00b11.15949e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[1,3]",
+   "description": "Spearman Benjamini-Hochberg adjusted p positive x uncorrelated",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.99655e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[1,4]",
+   "description": "Spearman Benjamini-Hochberg adjusted p positive x exp_x",
+   "expected": 6.667065027941773e-13,
+   "actual": 6.66706502794173e-13,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[1,5]",
+   "description": "Spearman Benjamini-Hochberg adjusted p positive x x_squared",
+   "expected": 0.4280543856693176,
+   "actual": 0.428054385669333,
+   "tolerance": "\u00b14.29054e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[2,3]",
+   "description": "Spearman Benjamini-Hochberg adjusted p negative x uncorrelated",
+   "expected": 0.6367391777284295,
+   "actual": 0.636739177728433,
+   "tolerance": "\u00b16.37739e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[2,4]",
+   "description": "Spearman Benjamini-Hochberg adjusted p negative x exp_x",
+   "expected": 2.706352986578725e-08,
+   "actual": 2.70635298657873e-08,
+   "tolerance": "\u00b11.00003e-09",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[2,5]",
+   "description": "Spearman Benjamini-Hochberg adjusted p negative x x_squared",
+   "expected": 0.6367391777284295,
+   "actual": 0.636739177728433,
+   "tolerance": "\u00b16.37739e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[3,4]",
+   "description": "Spearman Benjamini-Hochberg adjusted p uncorrelated x exp_x",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.99655e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[3,5]",
+   "description": "Spearman Benjamini-Hochberg adjusted p uncorrelated x x_squared",
+   "expected": 0.1611146082358448,
+   "actual": 0.161114608235845,
+   "tolerance": "\u00b11.62115e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "spearman.bh[4,5]",
+   "description": "Spearman Benjamini-Hochberg adjusted p exp_x x x_squared",
+   "expected": 0.9986550995711686,
+   "actual": 0.998655099571605,
+   "tolerance": "\u00b19.99655e-07",
+   "reference": "scipy.stats.false_discovery_control(bh)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "nonlinear.spearman",
+   "description": "Spearman rho of a monotone curved relation is 1",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-12",
+   "reference": "definition",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "quadratic.pearson",
+   "description": "Pearson r of y = x^2 (non-monotone) vs SciPy",
+   "expected": -0.2585951111817503,
+   "actual": -0.25859511118175,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy pearsonr (near 0 although y depends on x)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[0,1]",
+   "description": "Holm-adjusted p x x positive",
+   "expected": 1.007214051902982e-14,
+   "actual": 1.00721405190298e-14,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[0,2]",
+   "description": "Holm-adjusted p x x negative",
+   "expected": 1.887568627439183e-10,
+   "actual": 1.88756862743918e-10,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[0,3]",
+   "description": "Holm-adjusted p x x uncorrelated",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[0,4]",
+   "description": "Holm-adjusted p x x exp_x",
+   "expected": 1.2914124918160725e-17,
+   "actual": 1.29141249181607e-17,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[0,5]",
+   "description": "Holm-adjusted p x x x_squared",
+   "expected": 0.3683361598879592,
+   "actual": 0.36833615988796,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[1,2]",
+   "description": "Holm-adjusted p positive x negative",
+   "expected": 1.5088135138966e-06,
+   "actual": 1.5088135138966e-06,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[1,3]",
+   "description": "Holm-adjusted p positive x uncorrelated",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[1,4]",
+   "description": "Holm-adjusted p positive x exp_x",
+   "expected": 1.4303831631239398e-07,
+   "actual": 1.43038316312393e-07,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[1,5]",
+   "description": "Holm-adjusted p positive x x_squared",
+   "expected": 0.0725897187223434,
+   "actual": 0.0725897187223434,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[2,3]",
+   "description": "Holm-adjusted p negative x uncorrelated",
+   "expected": 0.6519344558554251,
+   "actual": 0.651934455855426,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[2,4]",
+   "description": "Holm-adjusted p negative x exp_x",
+   "expected": 5.381419597256318e-07,
+   "actual": 5.38141959725632e-07,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[2,5]",
+   "description": "Holm-adjusted p negative x x_squared",
+   "expected": 0.3843203339815441,
+   "actual": 0.384320333981544,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[3,4]",
+   "description": "Holm-adjusted p uncorrelated x exp_x",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[3,5]",
+   "description": "Holm-adjusted p uncorrelated x x_squared",
+   "expected": 1.0,
+   "actual": 1,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "holm[4,5]",
+   "description": "Holm-adjusted p exp_x x x_squared",
+   "expected": 0.4695644204746614,
+   "actual": 0.469564420474661,
+   "tolerance": "\u00b11e-12",
+   "reference": "Holm (1979) step-down, computed in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "constant.warn",
+   "description": "A constant variable gives no correlation and a warning",
+   "expected": true,
+   "actual": null,
+   "tolerance": "condition",
+   "reference": "definition",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.slope",
+   "description": "Linear regression slope",
+   "expected": 2.008685416319928,
+   "actual": 2.00868541631993,
+   "tolerance": "\u00b12.01869e-07",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.intercept",
+   "description": "Linear regression intercept",
+   "expected": 0.9476532685404173,
+   "actual": 0.947653268540418,
+   "tolerance": "\u00b19.57653e-08",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.r",
+   "description": "Linear regression r",
+   "expected": 0.9700901051503689,
+   "actual": 0.970090105150369,
+   "tolerance": "\u00b19.8009e-08",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.slope_p",
+   "description": "Linear regression slope_p",
+   "expected": 9.736523994164228e-37,
+   "actual": 9.73652399416425e-37,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.slope_se",
+   "description": "Linear regression slope_se",
+   "expected": 0.06657526622443753,
+   "actual": 0.0665752662244375,
+   "tolerance": "\u00b17.65753e-09",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.intercept_se",
+   "description": "Linear regression intercept_se",
+   "expected": 0.061562586387914675,
+   "actual": 0.0615625863879146,
+   "tolerance": "\u00b17.15626e-09",
+   "reference": "scipy.stats.linregress",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.true_slope",
+   "description": "Recovered slope of y = 2x + 1 + noise",
+   "expected": 2.0,
+   "actual": 2.00868541631993,
+   "tolerance": "\u00b10.25",
+   "reference": "known generating model",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "regress.outlier",
+   "description": "An injected outlier is flagged",
+   "expected": true,
+   "actual": 1,
+   "tolerance": "condition",
+   "reference": "point at 40 on a line near 0",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.mean",
+   "description": "Descriptive mean",
+   "expected": 0.031336963327439724,
+   "actual": 0.0313369633274397,
+   "tolerance": "\u00b11.03134e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.sd",
+   "description": "Descriptive sd",
+   "expected": 1.0368116978067414,
+   "actual": 1.03681169780674,
+   "tolerance": "\u00b12.03681e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.median",
+   "description": "Descriptive median",
+   "expected": 0.2234439627746277,
+   "actual": 0.223443962774628,
+   "tolerance": "\u00b11.22344e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.skewness",
+   "description": "Descriptive skewness",
+   "expected": -0.6964913369247581,
+   "actual": -0.696491336924758,
+   "tolerance": "\u00b11.69649e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.excess_kurtosis",
+   "description": "Descriptive excess_kurtosis",
+   "expected": 1.4011706302355353,
+   "actual": 1.40117063023553,
+   "tolerance": "\u00b12.40117e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.iqr",
+   "description": "Descriptive iqr",
+   "expected": 1.4511602009381652,
+   "actual": 1.45116020093817,
+   "tolerance": "\u00b12.45116e-09",
+   "reference": "NumPy / scipy.stats",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.p90",
+   "description": "90th percentile",
+   "expected": 1.2731260564340374,
+   "actual": 1.27312605643404,
+   "tolerance": "\u00b11e-12",
+   "reference": "numpy.percentile (linear)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "describe.missing",
+   "description": "Missing-value count",
+   "expected": 3,
+   "actual": 3,
+   "tolerance": "\u00b10",
+   "reference": "dataset has 3 missing values",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "welch.t",
+   "description": "Welch t",
+   "expected": -4.041120549611575,
+   "actual": -4.04112054961158,
+   "tolerance": "\u00b11e-08",
+   "reference": "scipy.stats.ttest_ind(equal_var=False)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "welch.p",
+   "description": "Welch p",
+   "expected": 0.00025945011520554843,
+   "actual": 0.000259450115205547,
+   "tolerance": "\u00b11.25945e-09",
+   "reference": "scipy.stats.ttest_ind(equal_var=False)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "mw.u",
+   "description": "Mann-Whitney U",
+   "expected": 67.0,
+   "actual": 67,
+   "tolerance": "\u00b11e-09",
+   "reference": "scipy.stats.mannwhitneyu(asymptotic)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "mw.p",
+   "description": "Mann-Whitney p",
+   "expected": 0.0003381948100293378,
+   "actual": 0.000338194810029391,
+   "tolerance": "\u00b11.33819e-09",
+   "reference": "scipy.stats.mannwhitneyu(asymptotic)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "cohen.d",
+   "description": "Cohen's d (pooled SD)",
+   "expected": -1.2779145236084046,
+   "actual": -1.2779145236084,
+   "tolerance": "\u00b11e-09",
+   "reference": "textbook formula in NumPy",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "anova.f",
+   "description": "One-way ANOVA F",
+   "expected": 21.40344578228685,
+   "actual": 21.4034457822868,
+   "tolerance": "\u00b11e-08",
+   "reference": "scipy.stats.f_oneway",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "anova.p",
+   "description": "One-way ANOVA p",
+   "expected": 1.1650868058208261e-07,
+   "actual": 1.16508680582084e-07,
+   "tolerance": "\u00b11.00012e-09",
+   "reference": "scipy.stats.f_oneway",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "kruskal.h",
+   "description": "Kruskal-Wallis H",
+   "expected": 25.53180327868853,
+   "actual": 25.5318032786885,
+   "tolerance": "\u00b11e-08",
+   "reference": "scipy.stats.kruskal",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "kruskal.p",
+   "description": "Kruskal-Wallis p",
+   "expected": 2.8565337624231137e-06,
+   "actual": 2.85653376242311e-06,
+   "tolerance": "\u00b11.00286e-09",
+   "reference": "scipy.stats.kruskal",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "levene.f",
+   "description": "Brown-Forsythe F",
+   "expected": 1.5658966781698038,
+   "actual": 1.5658966781698,
+   "tolerance": "\u00b11e-08",
+   "reference": "scipy.stats.levene(center='median')",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.eig1",
+   "description": "PCA eigenvalue 1 (correlation matrix)",
+   "expected": 3.230806420712573,
+   "actual": 3.23080642071258,
+   "tolerance": "\u00b11e-09",
+   "reference": "numpy.linalg.eigvalsh",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.eig2",
+   "description": "PCA eigenvalue 2 (correlation matrix)",
+   "expected": 1.27606490168758,
+   "actual": 1.27606490168758,
+   "tolerance": "\u00b11e-09",
+   "reference": "numpy.linalg.eigvalsh",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.eig3",
+   "description": "PCA eigenvalue 3 (correlation matrix)",
+   "expected": 0.9354659115097795,
+   "actual": 0.93546591150978,
+   "tolerance": "\u00b11e-09",
+   "reference": "numpy.linalg.eigvalsh",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.explained1",
+   "description": "PCA explained variance of component 1 (%)",
+   "expected": 53.84677367854292,
+   "actual": 53.8467736785429,
+   "tolerance": "\u00b11e-06",
+   "reference": "numpy.linalg.eigvalsh",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.vec1",
+   "description": "PCA first eigenvector, largest absolute difference",
+   "expected": 0.0,
+   "actual": 5.273559366969494e-16,
+   "tolerance": "\u00b11e-07",
+   "reference": "numpy.linalg.eigh (same sign rule)",
+   "result": "PASS"
+  },
+  {
+   "area": "statistics",
+   "id": "pca.score1",
+   "description": "PCA scores on component 1, largest absolute difference",
+   "expected": 0.0,
+   "actual": 6.217248937900877e-15,
+   "tolerance": "\u00b11e-07",
+   "reference": "NumPy projection",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "mp3.rms",
+   "description": "MP3: RMS of decoded audio vs FFmpeg's decoder",
+   "expected": 0.2566437617514056,
+   "actual": 0.256644,
+   "tolerance": "0.2% relative",
+   "reference": "FFmpeg mp3 decoder",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "mp3.frames",
+   "description": "MP3: number of decoded samples vs FFmpeg (encoder delay may differ)",
+   "expected": 441000,
+   "actual": 441000,
+   "tolerance": "\u00b12400",
+   "reference": "FFmpeg mp3 decoder",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "mp3.dominant",
+   "description": "MP3: dominant frequency of the 440 Hz component",
+   "expected": 440.0,
+   "actual": 439.891,
+   "tolerance": "\u00b12",
+   "reference": "analytic",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "mp3.meta",
+   "description": "MP3 metadata: format, 44.1 kHz, 1 channel, bitrate near 192 kbps",
+   "expected": true,
+   "actual": {
+    "format": "MP3",
+    "sample_rate": 44100,
+    "channels": 1,
+    "bitrate_kbps": 192.6
+   },
+   "tolerance": "condition",
+   "reference": "FFmpeg encode settings",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "sha256",
+   "description": "File checksum matches SHA-256 of the file bytes",
+   "expected": true,
+   "actual": "c5a7562612d1140b",
+   "tolerance": "condition",
+   "reference": "Python hashlib",
+   "result": "PASS"
+  },
+  {
+   "area": "decoding",
+   "id": "wav.meta",
+   "description": "WAV metadata: PCM 16-bit, 44.1 kHz, 5 s",
+   "expected": true,
+   "actual": {
+    "codec": "PCM signed 16-bit",
+    "sample_rate": 44100,
+    "duration_s": 5
+   },
+   "tolerance": "condition",
+   "reference": "generator",
+   "result": "PASS"
+  },
+  {
+   "area": "reproducibility",
+   "id": "identical",
+   "description": "Re-running the same analysis gives byte-identical results",
+   "expected": true,
+   "actual": 314128,
+   "tolerance": "condition",
+   "reference": "determinism",
+   "result": "PASS"
+  },
+  {
+   "area": "reproducibility",
+   "id": "segment",
+   "description": "Segment 2.0-6.0 s is exactly 4 s long",
+   "expected": 4.0,
+   "actual": 4,
+   "tolerance": "\u00b11e-09",
+   "reference": "segment boundaries",
+   "result": "PASS"
+  }
+ ]
+}
