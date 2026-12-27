@@ -1,0 +1,334 @@
+{
+ "started": "2026-12-27T04:42:54.857Z",
+ "checks": [
+  {
+   "name": "phone: app starts with the wasm engine",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: live level shows a number (−106.8 dBFS) from the test microphone",
+   "result": "PASS",
+   "detail": "−106.8"
+  },
+  {
+   "name": "phone: microphone configuration is reported",
+   "result": "PASS",
+   "detail": "Web Audio getUserMedia (Fake Default Audio Input), 44100 Hz, mono, 32-bit float. Echo cancellation off, noise suppression off, automatic gain off. "
+  },
+  {
+   "name": "phone: live start, pause and stop work",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: a 3.5 s recording was saved as WAV and opened in File Analysis",
+   "result": "PASS",
+   "detail": "recording_2026-12-27-04-43-38.wav · 0:03.5 · mono 44.1 kHz"
+  },
+  {
+   "name": "phone: MP3 analysed, result groups shown",
+   "result": "PASS",
+   "detail": "Levels | Loudness | Weighted levels and exposure | Spectrum | Pitch and harmonics | Time and rhythm | Frequency bands | Analysis record | File details"
+  },
+  {
+   "name": "phone: all 13 chart kinds drawn for a stereo WAV",
+   "result": "PASS",
+   "detail": "spectrogram,waveform,spectrum,psd,bands,octaves,envelope,acf,pitch,loudness,stereo,harmonics,features"
+  },
+  {
+   "name": "phone: cursor reading",
+   "result": "PASS",
+   "detail": "Cursor: 0:01.7 · 1230.7 Hz"
+  },
+  {
+   "name": "phone: segment selected by dragging (Segment 0:00.8 – 0:02.2)",
+   "result": "PASS",
+   "detail": "Segment 0:00.8 – 0:02.2"
+  },
+  {
+   "name": "phone: chart PNG export",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: feature explanation opens",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: analysis CSV export",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: analysis JSON export with reproducibility record",
+   "result": "PASS",
+   "detail": "ok,engine,source,settings,segment,features,bands,peaks,harmonics,onsets,viz,warnings,run"
+  },
+  {
+   "name": "phone: test signal generated and analysed",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: knowledge topics listed (8 in first area)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: knowledge search finds cochlea topics (3)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: topic opens with references",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: demo study built and analysed (20 rows)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: statistics \"corr\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: statistics \"scatter\" ran without error",
+   "result": "FAIL",
+   "detail": "regression needs at least 3 complete pairs"
+  },
+  {
+   "name": "phone: statistics \"groups\" ran without error",
+   "result": "FAIL",
+   "detail": "need at least two groups with values"
+  },
+  {
+   "name": "phone: statistics \"pca\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: statistics \"describe\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: HTML report made (193 KB) with all sections",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: dataset CSV export",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: report opens on its own, explorer works",
+   "result": "PASS",
+   "detail": "n = 20 · Pearson r = −0.1987 · Spearman ρ = −0.2602 · line: y = −0.0763 + −0.0258 x"
+  },
+  {
+   "name": "phone: CSV of ratings imported as a variable",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: project ZIP export (7.6 MB)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: project ZIP import adds a project (2 listed)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "phone: light theme",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: app starts with the wasm engine",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: live level shows a number (−106.8 dBFS) from the test microphone",
+   "result": "PASS",
+   "detail": "−106.8"
+  },
+  {
+   "name": "tablet: microphone configuration is reported",
+   "result": "PASS",
+   "detail": "Web Audio getUserMedia (Fake Default Audio Input), 44100 Hz, mono, 32-bit float. Echo cancellation off, noise suppression off, automatic gain off. "
+  },
+  {
+   "name": "tablet: live start, pause and stop work",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: a 3.5 s recording was saved as WAV and opened in File Analysis",
+   "result": "PASS",
+   "detail": "recording_2026-12-27-04-45-09.wav · 0:03.5 · mono 44.1 kHz"
+  },
+  {
+   "name": "tablet: MP3 analysed, result groups shown",
+   "result": "PASS",
+   "detail": "Levels | Loudness | Weighted levels and exposure | Spectrum | Pitch and harmonics | Time and rhythm | Frequency bands | Analysis record | File details"
+  },
+  {
+   "name": "tablet: all 13 chart kinds drawn for a stereo WAV",
+   "result": "PASS",
+   "detail": "spectrogram,waveform,spectrum,psd,bands,octaves,envelope,acf,pitch,loudness,stereo,harmonics,features"
+  },
+  {
+   "name": "tablet: cursor reading",
+   "result": "FAIL",
+   "detail": " "
+  },
+  {
+   "name": "tablet: segment selected by dragging (Whole file)",
+   "result": "FAIL",
+   "detail": "Whole file"
+  },
+  {
+   "name": "tablet: open and analyse files",
+   "result": "FAIL",
+   "detail": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#view-file button:has-text(\"Analyse segment\")')\n    - locator resolved to <button disabled class=\"btn\">Analyse segment</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to "
+  },
+  {
+   "name": "tablet: test signal generated and analysed",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: knowledge topics listed (8 in first area)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: knowledge search finds cochlea topics (3)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: topic opens with references",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: demo study built and analysed (20 rows)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: statistics \"corr\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: statistics \"scatter\" ran without error",
+   "result": "FAIL",
+   "detail": "regression needs at least 3 complete pairs"
+  },
+  {
+   "name": "tablet: statistics \"groups\" ran without error",
+   "result": "FAIL",
+   "detail": "need at least two groups with values"
+  },
+  {
+   "name": "tablet: statistics \"pca\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: statistics \"describe\" ran without error",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: HTML report made (193 KB) with all sections",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: dataset CSV export",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: report opens on its own, explorer works",
+   "result": "PASS",
+   "detail": "n = 20 · Pearson r = −0.1987 · Spearman ρ = −0.2602 · line: y = −0.0763 + −0.0258 x"
+  },
+  {
+   "name": "tablet: CSV of ratings imported as a variable",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: project ZIP export (7.6 MB)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: project ZIP import adds a project (2 listed)",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "tablet: light theme",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "browser benchmark ran (WebAssembly in headless Chromium on the CI runner)",
+   "result": "PASS",
+   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":38.9,\"corr_200x20_ms\":3.88,\"analysis_60s_ms\":1382.9,\"analysis_checksum\":454531,\"live_60s_ms\":308.1,\"mp3_decode_4s_ms\":3.814,\"batch_ms\":1655.6000000000058,\"batch_files\":20,\"roundtrip_10s_ms\":251.60000000000582,\"result_json_kb\":222.3212890625,\"wall_m"
+  },
+  {
+   "name": "web app reloads and starts with the network off",
+   "result": "PASS",
+   "detail": "active"
+  }
+ ],
+ "errors": [],
+ "benchmark": {
+  "app": "0.1.0",
+  "measured_at": "2026-12-27T04:46:33.092Z",
+  "device": {
+   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+   "cores": 2,
+   "memory_gb": 8
+  },
+  "results": [
+   {
+    "engine": "WebAssembly",
+    "kind": "wasm",
+    "fft4096_us": 38.9,
+    "corr_200x20_ms": 3.88,
+    "analysis_60s_ms": 1382.9,
+    "analysis_checksum": 454531,
+    "live_60s_ms": 308.1,
+    "mp3_decode_4s_ms": 3.814,
+    "batch_ms": 1655.6000000000058,
+    "batch_files": 20,
+    "roundtrip_10s_ms": 251.60000000000582,
+    "result_json_kb": 222.3212890625,
+    "wall_ms": 4205.599999999977,
+    "js_heap_mb": 16.307830810546875
+   }
+  ]
+ },
+ "finished": "2026-12-27T04:46:36.904Z",
+ "summary": {
+  "pass": 52,
+  "fail": 7,
+  "page_errors": 0
+ }
+}
