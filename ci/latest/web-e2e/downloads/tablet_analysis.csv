@@ -132,7 +132,7 @@ stereo_birds_wind.wav,bands,mid_high_db,Mid/high energy ratio,-10.234,dB,ok,250-
 
 setting,value
 sha256,20d1cc8c7715ff260798e076bd745646b6173fcfa7e549007c48fd5198f36d62
-analysed_at,2026-12-27T06:55:52.376Z
+analysed_at,2026-12-27T07:07:26.790Z
 app_version,0.1.0
 algorithm_version,1.0.0
 engine,WebAssembly
