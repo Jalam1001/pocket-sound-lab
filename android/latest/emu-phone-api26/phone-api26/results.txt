@@ -1,0 +1,2 @@
+PASS  APK installs (adb install, permissions granted at install)
+PASS  App has no internet permission

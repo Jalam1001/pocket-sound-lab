@@ -1,0 +1,15 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserType.connectOverCDP: Protocol error (Browser.setDownloadBehavior): Browser context management is not supported.
+Call log:
+  - <ws preparing> retrieving websocket url from http://127.0.0.1:9222
+  - <ws connecting> ws://127.0.0.1:9222/devtools/browser
+  - <ws connected> ws://127.0.0.1:9222/devtools/browser
+
+    at /home/runner/work/pocket-sound-lab/pocket-sound-lab/ci/android-e2e.mjs:14:32 {
+  name: 'Error'
+}
+
+Node.js v22.24.0
