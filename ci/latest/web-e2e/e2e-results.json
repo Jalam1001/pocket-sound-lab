@@ -1,5 +1,5 @@
 {
- "started": "2026-12-27T06:04:47.942Z",
+ "started": "2026-12-27T06:25:27.072Z",
  "checks": [
   {
    "name": "phone: app starts with the wasm engine",
@@ -24,7 +24,7 @@
   {
    "name": "phone: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-06-05-30.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-06-26-09.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "phone: MP3 analysed, result groups shown",
@@ -39,7 +39,7 @@
   {
    "name": "phone: cursor reading",
    "result": "PASS",
-   "detail": "Cursor: 0:01.7 · 1230.7 Hz"
+   "detail": "Cursor: 0:01.9 · 498 Hz · -56.5 dB"
   },
   {
    "name": "phone: segment selected by dragging (Segment 0:00.8 – 0:02.2)",
@@ -177,6 +177,21 @@
    "detail": ""
   },
   {
+   "name": "phone: calibration profile with an offset typed by hand becomes active (Calibrated +100.0 d)",
+   "result": "PASS",
+   "detail": "\n      Settings and CalibrationPocket Sound Lab 0.1.0\n      Calibrated +100.0 dB\n    "
+  },
+  {
+   "name": "phone: live level is shown in dB SPL when calibrated (77.5dB SPL)",
+   "result": "PASS",
+   "detail": "77.5dB SPL"
+  },
+  {
+   "name": "phone: deleting the profile returns to uncalibrated (dBFS)",
+   "result": "PASS",
+   "detail": "\n      Settings and CalibrationPocket Sound Lab 0.1.0\n      Uncalibrated\n    "
+  },
+  {
    "name": "phone: light theme",
    "result": "PASS",
    "detail": ""
@@ -204,7 +219,7 @@
   {
    "name": "tablet: a 3.5 s recording was saved as WAV and opened in File Analysis",
    "result": "PASS",
-   "detail": "recording_2026-12-27-06-07-07.wav · 0:03.5 · mono 44.1 kHz"
+   "detail": "recording_2026-12-27-06-27-55.wav · 0:03.5 · mono 44.1 kHz"
   },
   {
    "name": "tablet: MP3 analysed, result groups shown",
@@ -219,7 +234,7 @@
   {
    "name": "tablet: cursor reading",
    "result": "PASS",
-   "detail": "Cursor: 0:01.8 · 2675.0 Hz"
+   "detail": "Cursor: 0:02.0 · 504 Hz · -56.5 dB"
   },
   {
    "name": "tablet: segment selected by dragging (Segment 0:00.9 – 0:02.3)",
@@ -357,6 +372,21 @@
    "detail": ""
   },
   {
+   "name": "tablet: calibration profile with an offset typed by hand becomes active (Calibrated +100.0 d)",
+   "result": "PASS",
+   "detail": "\n      Settings and CalibrationPocket Sound Lab 0.1.0\n      Calibrated +100.0 dB\n    "
+  },
+  {
+   "name": "tablet: live level is shown in dB SPL when calibrated (77.5dB SPL)",
+   "result": "PASS",
+   "detail": "77.5dB SPL"
+  },
+  {
+   "name": "tablet: deleting the profile returns to uncalibrated (dBFS)",
+   "result": "PASS",
+   "detail": "\n      Settings and CalibrationPocket Sound Lab 0.1.0\n      Uncalibrated\n    "
+  },
+  {
    "name": "tablet: light theme",
    "result": "PASS",
    "detail": ""
@@ -364,7 +394,7 @@
   {
    "name": "browser benchmark ran (WebAssembly in headless Chromium on the CI runner)",
    "result": "PASS",
-   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":71.3,\"corr_200x20_ms\":6.54,\"analysis_60s_ms\":2280.8,\"analysis_checksum\":454531,\"live_60s_ms\":472.6,\"mp3_decode_4s_ms\":5.048,\"batch_ms\":2815.5999999999767,\"batch_files\":20,\"roundtrip_10s_ms\":419.70000000001164,\"result_json_kb\":222.3212890625,\"wall_m"
+   "detail": "[{\"engine\":\"WebAssembly\",\"kind\":\"wasm\",\"fft4096_us\":81.9,\"corr_200x20_ms\":7.54,\"analysis_60s_ms\":2659.3,\"analysis_checksum\":454531,\"live_60s_ms\":607.7,\"mp3_decode_4s_ms\":6.22,\"batch_ms\":3306.7999999999884,\"batch_files\":20,\"roundtrip_10s_ms\":493.20000000001164,\"result_json_kb\":222.3212890625,\"wall_ms"
   },
   {
    "name": "web app reloads and starts with the network off",
@@ -375,7 +405,7 @@
  "errors": [],
  "benchmark": {
   "app": "0.1.0",
-  "measured_at": "2026-12-27T06:08:15.448Z",
+  "measured_at": "2026-12-27T06:29:12.696Z",
   "device": {
    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
    "cores": 2,
@@ -385,25 +415,25 @@
    {
     "engine": "WebAssembly",
     "kind": "wasm",
-    "fft4096_us": 71.3,
-    "corr_200x20_ms": 6.54,
-    "analysis_60s_ms": 2280.8,
+    "fft4096_us": 81.9,
+    "corr_200x20_ms": 7.54,
+    "analysis_60s_ms": 2659.3,
     "analysis_checksum": 454531,
-    "live_60s_ms": 472.6,
-    "mp3_decode_4s_ms": 5.048,
-    "batch_ms": 2815.5999999999767,
+    "live_60s_ms": 607.7,
+    "mp3_decode_4s_ms": 6.22,
+    "batch_ms": 3306.7999999999884,
     "batch_files": 20,
-    "roundtrip_10s_ms": 419.70000000001164,
+    "roundtrip_10s_ms": 493.20000000001164,
     "result_json_kb": 222.3212890625,
-    "wall_ms": 6925.400000000023,
+    "wall_ms": 8161.700000000012,
     "wasm_memory_mb": 77.6875,
-    "js_heap_mb": 16.307830810546875
+    "js_heap_mb": 17.35687255859375
    }
   ]
  },
- "finished": "2026-12-27T06:08:19.386Z",
+ "finished": "2026-12-27T06:29:16.675Z",
  "summary": {
-  "pass": 74,
+  "pass": 80,
   "fail": 0,
   "page_errors": 0
  }

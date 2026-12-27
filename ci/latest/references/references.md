@@ -1,6 +1,6 @@
 # Reference check
 
-Checked 2026-12-27 06:04 UTC from GitHub Actions. DOIs were looked up in Crossref and the registered title and year compared with ours; other references were fetched from their official page.
+Checked 2026-12-27 06:25 UTC from GitHub Actions. DOIs were looked up in Crossref and the registered title and year compared with ours; other references were fetched from their official page.
 
 PASS 74, FAIL 0, CHECK BY HAND 0 of 74.
 
