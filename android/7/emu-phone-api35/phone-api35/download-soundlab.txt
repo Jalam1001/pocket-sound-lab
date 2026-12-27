@@ -1,0 +1,5 @@
+total 504
+-rwxrwx--- 1 u0_a199 media_rw  16314 2026-12-27 05:54 Demonstration_study_natural_and_mechanical_sounds_dataset_2026-12-27-05-54-39.csv
+-rwxrwx--- 1 u0_a199 media_rw 199575 2026-12-27 05:54 Demonstration_study_natural_and_mechanical_sounds_report_2026-12-27-05-54-33.html
+-rwxrwx--- 1 u0_a199 media_rw  13564 2026-12-27 05:53 stereo_birds_wind_analysis_2026-12-27-05-53-10.csv
+-rwxrwx--- 1 u0_a199 media_rw 264714 2026-12-27 05:53 stereo_birds_wind_analysis_2026-12-27-05-53-14.json

@@ -1,0 +1,3 @@
+PASS  APK installs (adb install, permissions granted at install)
+PASS  App has no internet permission
+PASS  App opens and keeps running (pid 3719)
