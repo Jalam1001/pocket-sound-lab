@@ -132,7 +132,7 @@ char *psl_live_snapshot(psl_live *L) {
   double dur = L->n / L->fs;
   jw_obj(&w);
   jw_kb(&w, "ok", 1);
-  jw_knf(&w, "duration_s", dur, 3);
+  jw_knf(&w, "duration_s", dur, 3); jw_knf(&w, "fs", L->fs, 1);
   jw_knf(&w, "fast_dbfs", fast, 2); jw_knf(&w, "slow_dbfs", slow, 2);
   jw_knf(&w, "min_dbfs", L->have_fast ? L->fast_min : NAN, 2); jw_knf(&w, "max_dbfs", L->have_fast ? L->fast_max : NAN, 2);
   jw_knf(&w, "leq_dbfs", leq, 2); jw_knf(&w, "laeq_dbfs", la, 2); jw_knf(&w, "lceq_dbfs", lc, 2);
